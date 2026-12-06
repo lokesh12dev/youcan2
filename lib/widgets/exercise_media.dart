@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:video_player/video_player.dart';
 
+import '../catalog/exercise_demos.dart';
 import '../models/exercise.dart';
 import '../services/media_store.dart';
 import '../state/fit_state.dart';
@@ -39,24 +40,55 @@ class ExerciseMedia extends StatelessWidget {
     final media = fit.mediaFor(ex.id);
     final path = media.isEmpty ? null : MediaStore.pathFor(media);
     if (path == null) {
-      return ExerciseArt(
-          slug: ex.art,
-          icon: sportIcon(ex.id),
+      final demo = exerciseDemoVideo(ex.id);
+      if (demo == null) {
+        return ExerciseArt(
+            slug: ex.art,
+            icon: sportIcon(ex.id),
+            height: height,
+            radius: radius,
+            live: live,
+            bordered: bordered,
+            loops: loops);
+      }
+      if (live) {
+        return _VideoTile(
+            key: ValueKey('demo-$demo'),
+            source: demo,
+            asset: true,
+            height: height,
+            radius: radius,
+            short: loops != null);
+      }
+      return Stack(children: [
+        _MediaFrame(
           height: height,
           radius: radius,
-          live: live,
           bordered: bordered,
-          loops: loops);
+          child: Image.asset(
+            exerciseDemoPoster(ex.id)!,
+            key: ValueKey('poster-$demo'),
+            fit: BoxFit.contain,
+            gaplessPlayback: true,
+            cacheHeight: (height * MediaQuery.devicePixelRatioOf(context))
+                .round()
+                .clamp(48, 480)
+                .toInt(),
+            errorBuilder: (_, _, _) => _fallbackIcon(context, height),
+          ),
+        ),
+        Positioned(right: 6, bottom: 6, child: _PlayBadge(height: height)),
+      ]);
     }
     final isVideo = MediaStore.isVideo(media);
     if (isVideo && live) {
       return _VideoTile(
-          key: ValueKey(path), path: path, height: height, radius: radius, short: loops != null);
+          key: ValueKey(path), source: path, height: height, radius: radius, short: loops != null);
     }
     if (isVideo) {
       return Stack(children: [
         _VideoTile(
-            key: ValueKey('still-$path'), path: path, height: height, radius: radius, bordered: bordered, still: true),
+            key: ValueKey('still-$path'), source: path, height: height, radius: radius, bordered: bordered, still: true),
         Positioned(right: 6, bottom: 6, child: _PlayBadge(height: height)),
       ]);
     }
@@ -128,13 +160,15 @@ class _PlayBadge extends StatelessWidget {
 class _VideoTile extends StatefulWidget {
   const _VideoTile(
       {super.key,
-      required this.path,
+      required this.source,
       required this.height,
       required this.radius,
+      this.asset = false,
       this.short = false,
       this.still = false,
       this.bordered = true});
-  final String path;
+  final String source;
+  final bool asset;
   final double height;
   final double radius;
   final bool short;
@@ -159,7 +193,10 @@ class _VideoTileState extends State<_VideoTile> {
 
   Future<void> _load() async {
     try {
-      final c = localVideo(widget.path, options: VideoPlayerOptions(mixWithOthers: true));
+      final options = VideoPlayerOptions(mixWithOthers: true);
+      final c = widget.asset
+          ? bundledVideo(widget.source, options: options)
+          : localVideo(widget.source, options: options);
       await c.initialize();
       await c.setVolume(0);
       if (widget.still) {

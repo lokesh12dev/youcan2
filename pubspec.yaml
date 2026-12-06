@@ -61,6 +61,7 @@ flutter:
     - assets/data/
     - assets/food/
     - assets/icon/variants/
+    - assets/exercise_videos/
 
   shaders:
     - assets/shaders/medal.frag

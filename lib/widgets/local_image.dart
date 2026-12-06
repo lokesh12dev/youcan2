@@ -9,3 +9,7 @@ ImageProvider localImage(String path) => kIsWeb ? NetworkImage(path) : FileImage
 VideoPlayerController localVideo(String path, {VideoPlayerOptions? options}) => kIsWeb
     ? VideoPlayerController.networkUrl(Uri.parse(path), videoPlayerOptions: options)
     : VideoPlayerController.file(File(path), videoPlayerOptions: options);
+
+/// Video bundled with the app (built-in exercise demo).
+VideoPlayerController bundledVideo(String asset, {VideoPlayerOptions? options}) =>
+    VideoPlayerController.asset(asset, videoPlayerOptions: options);

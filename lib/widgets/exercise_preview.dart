@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:video_player/video_player.dart';
 
+import '../catalog/exercise_demos.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../services/media_store.dart';
@@ -49,11 +50,17 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
     super.initState();
     final media = fit.mediaFor(ex.id);
     final path = media.isEmpty ? null : MediaStore.pathFor(media);
-    if (path != null && MediaStore.isVideo(media)) _load(path);
+    if (path != null && MediaStore.isVideo(media)) {
+      _load(localVideo(path, options: VideoPlayerOptions(mixWithOthers: true)));
+    } else if (path == null) {
+      final demo = exerciseDemoVideo(ex.id);
+      if (demo != null) {
+        _load(bundledVideo(demo, options: VideoPlayerOptions(mixWithOthers: true)));
+      }
+    }
   }
 
-  Future<void> _load(String path) async {
-    final c = localVideo(path, options: VideoPlayerOptions(mixWithOthers: true));
+  Future<void> _load(VideoPlayerController c) async {
     setState(() => _video = c);
     try {
       await c.initialize();
