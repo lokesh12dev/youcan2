@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "YouCan は進捗写真の撮影にカメラを使います。";
+"NSPhotoLibraryUsageDescription" = "YouCan は進捗写真、種目のメディア、背景を選ぶために写真ライブラリを開きます。";
+"NSPhotoLibraryAddUsageDescription" = "YouCan は共有したカードを写真ライブラリに保存します。";
