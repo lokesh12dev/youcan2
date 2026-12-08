@@ -5,10 +5,9 @@ import 'app_colors.dart';
 class AppTheme {
   AppTheme._();
 
-  static const String disp = 'Nunito';
-  static const String sans = 'Nunito';
-  static const String round = 'Nunito';
-  static const String serif = 'InstrumentSerif';
+  static const String disp = 'Inter';
+  static const String sans = 'Inter';
+  static const String round = 'Inter';
 
   static ThemeData get dark => _build(Brightness.dark, GymColors.dark);
   static ThemeData get amoled => _build(Brightness.dark, GymColors.amoled);
@@ -104,20 +103,18 @@ class AppTheme {
         height: height,
       );
 
-  /// Editorial display face for the single main heading on a Skin view.
-  /// Keep this to one heading per view; UI headings stay in Nunito.
-  static TextStyle serifHeading(
+  /// Shared screen heading style using the application's Inter typeface.
+  static TextStyle heading(
     double size, {
     Color? color,
-    double height = 1.02,
-    FontStyle style = FontStyle.normal,
+    double height = 1.04,
   }) =>
       TextStyle(
-        fontFamily: serif,
+        fontFamily: sans,
         fontSize: size,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w700,
         color: color,
         height: height,
-        fontStyle: style,
+        letterSpacing: -size * 0.025,
       );
 }

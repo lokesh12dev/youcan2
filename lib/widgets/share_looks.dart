@@ -222,16 +222,20 @@ class ShareLook extends StatelessWidget {
       );
 
   TextStyle _anton(double size, {double alpha = 1}) =>
-      _base(size, alpha: alpha, height: 0.98).copyWith(fontFamily: 'Anton', letterSpacing: size * -0.01);
+      _base(size, alpha: alpha, height: 0.98).copyWith(
+        fontFamily: 'Inter',
+        fontWeight: FontWeight.w800,
+        letterSpacing: size * -0.035,
+      );
 
   TextStyle _wide(double size, {double weight = 800, double alpha = 1, double spacing = 0}) => _base(size, alpha: alpha, height: 1, spacing: spacing)
-      .copyWith(fontFamily: 'Archivo', fontVariations: [const ui.FontVariation('wdth', 125), ui.FontVariation('wght', weight)]);
+      .copyWith(fontFamily: 'Inter', fontVariations: [ui.FontVariation('wght', weight)]);
 
   TextStyle _mono(double size, {bool bold = false, double alpha = 1, double height = 1.25}) => _base(size, alpha: alpha, height: height)
-      .copyWith(fontFamily: 'SpaceMono', fontWeight: bold ? FontWeight.w700 : FontWeight.w400);
+      .copyWith(fontFamily: 'Inter', fontWeight: bold ? FontWeight.w700 : FontWeight.w400);
 
   TextStyle _serif(double size, {bool italic = false, double alpha = 1, double height = 1.1}) => _base(size, alpha: alpha, height: height)
-      .copyWith(fontFamily: 'InstrumentSerif', fontStyle: italic ? FontStyle.italic : FontStyle.normal);
+      .copyWith(fontFamily: 'Inter', fontStyle: italic ? FontStyle.italic : FontStyle.normal);
 
   Widget _rise(double p, Widget child, {double lift = 0.55}) {
     if (p >= 1) return child;
@@ -457,7 +461,7 @@ class ShareLook extends StatelessWidget {
       );
 
   TextStyle _plain(double size, {double weight = 500, double alpha = 1}) => _base(size, alpha: alpha, height: 1)
-      .copyWith(fontFamily: 'Archivo', fontVariations: [const ui.FontVariation('wdth', 100), ui.FontVariation('wght', weight)]);
+      .copyWith(fontFamily: 'Inter', fontVariations: [ui.FontVariation('wght', weight)]);
 
   Widget _cells(List<(String, String, String)> items, {int columns = 2, double size = 26}) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,

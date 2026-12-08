@@ -127,7 +127,7 @@ class _PlanDoc {
 
   TextStyle _st(double size, {FontWeight weight = FontWeight.w600, Color color = _ink, double spacing = 0, double? height}) =>
       TextStyle(
-        fontFamily: 'Nunito',
+        fontFamily: 'Inter',
         fontSize: size,
         fontWeight: weight,
         color: color,

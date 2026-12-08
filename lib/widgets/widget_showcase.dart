@@ -92,7 +92,7 @@ class WidgetShowcase extends StatelessWidget {
           top: VesselWidgetGeometry.valueBaseline - VesselWidgetGeometry.valueSize - 2,
           child: Text(value,
               style: TextStyle(
-                  fontFamily: 'Nunito',
+                  fontFamily: 'Inter',
                   fontSize: VesselWidgetGeometry.valueSize,
                   height: 1.1,
                   fontWeight: FontWeight.w800,

@@ -14,8 +14,14 @@ Future<void> openConnect(BuildContext context) => _connectRoute ??= Navigator.of
     .push<void>(MaterialPageRoute(builder: (_) => const ConnectEntry()))
     .whenComplete(() => _connectRoute = null);
 
-TextStyle connectTitle(BuildContext context, [double size = 42]) =>
-    TextStyle(fontFamily: 'InstrumentSerif', fontSize: size, height: 1.02, color: context.gc.text);
+TextStyle connectTitle(BuildContext context, [double size = 42]) => TextStyle(
+  fontFamily: 'Inter',
+  fontSize: size,
+  fontWeight: FontWeight.w700,
+  height: 1.04,
+  letterSpacing: -size * 0.025,
+  color: context.gc.text,
+);
 
 void connectNotice(BuildContext context, String message) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

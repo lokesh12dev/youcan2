@@ -162,6 +162,44 @@ class _SkinExploreScreenState extends State<SkinExploreScreen> {
           SliverToBoxAdapter(child: _BuildRoutineEntry(onOpenRoutine: widget.onOpenRoutine)),
           SliverToBoxAdapter(
             child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+              child: Text(t.skinBrowseTopics, style: Theme.of(context).textTheme.titleLarge),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                  return Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1080),
+                      child: LayoutBuilder(
+                        builder: (context, grid) {
+                          final columns = (grid.maxWidth / (166 * scale)).floor().clamp(1, 4);
+                          final width = (grid.maxWidth - (columns - 1) * 12) / columns;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              for (final tile in _catalog.getExploreTiles())
+                                SizedBox(
+                                  width: width,
+                                  child: _CategoryTile(tile: tile),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,31 +212,7 @@ class _SkinExploreScreenState extends State<SkinExploreScreen> {
                         padding: const EdgeInsets.only(bottom: 8),
                         child: _SearchResultLessonTile(result: SearchResult(lesson: lesson, score: 0)),
                       ),
-                  const SizedBox(height: 12),
-                  Text(t.skinBrowseTopics, style: Theme.of(context).textTheme.titleLarge),
                 ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-                  final columns = (constraints.maxWidth / (300 * scale)).floor().clamp(1, 3);
-                  final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
-                  return Wrap(
-                    spacing: 12,
-                    children: [
-                      for (final tile in _catalog.getExploreTiles())
-                        SizedBox(
-                          width: width,
-                          child: _CategoryTile(tile: tile),
-                        ),
-                    ],
-                  );
-                },
               ),
             ),
           ),
@@ -478,76 +492,145 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cat = tile.category;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Pressable(
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => switch (cat) {
-              SkinCategory.ingredients => const SkinIngredientIndexScreen(),
-              SkinCategory.products => const SkinProductShelfScreen(),
-              SkinCategory.plans => const SkinPlanScreen(),
-              _ => SkinCategoryScreen(category: cat),
-            },
-          ),
+    final catalog = SkinCatalog.instance;
+    final image = _imageFor(cat);
+    final contentCount = switch (cat) {
+      SkinCategory.ingredients => catalog.ingredients.length,
+      SkinCategory.products => catalog.products.length,
+      SkinCategory.plans => catalog.plans.length,
+      _ => catalog.lessonsIn(cat).length,
+    };
+    final countLabel = switch (cat) {
+      SkinCategory.ingredients when contentCount > 0 => '$contentCount ${t.skinIngredients.toLowerCase()}',
+      SkinCategory.products when contentCount > 0 => '$contentCount ${t.skinSkincareProducts.toLowerCase()}',
+      SkinCategory.plans when contentCount > 0 => '$contentCount ${t.skinDietPlans.toLowerCase()}',
+      SkinCategory.products || SkinCategory.plans => t.lessonPlural(catalog.lessonsIn(cat).length),
+      _ => t.lessonPlural(contentCount),
+    };
+    return Pressable(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => switch (cat) {
+            SkinCategory.ingredients => const SkinIngredientIndexScreen(),
+            SkinCategory.products => const SkinProductShelfScreen(),
+            SkinCategory.plans => const SkinPlanScreen(),
+            _ => SkinCategoryScreen(category: cat),
+          },
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: _TextCategoryTile(cat: cat),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: AspectRatio(
+          aspectRatio: 1.18,
+          child: _CategoryArtwork(cat: cat, image: image, countLabel: countLabel),
         ),
       ),
     );
   }
+
+  String? _imageFor(SkinCategory category) => switch (category) {
+    SkinCategory.routines => 'assets/skin/editorial/daily-routines.jpg',
+    SkinCategory.food => 'assets/skin/editorial/food-recipes.jpg',
+    SkinCategory.drinks => 'assets/skin/editorial/glow-drinks.jpg',
+    SkinCategory.plans => 'assets/skin/editorial/diet-plans.jpg',
+    SkinCategory.homemade => 'assets/skin/editorial/homemade-masks.jpg',
+    SkinCategory.ingredients => 'assets/skin/editorial/ingredients.jpg',
+    _ => null,
+  };
 }
 
-class _TextCategoryTile extends StatelessWidget {
-  const _TextCategoryTile({required this.cat});
+class _CategoryArtwork extends StatelessWidget {
+  const _CategoryArtwork({required this.cat, required this.image, required this.countLabel});
 
   final SkinCategory cat;
+  final String? image;
+  final String countLabel;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final toneColor = cat == SkinCategory.ingredients ? gc.sage : gc.accent;
-    final toneBg = cat == SkinCategory.ingredients ? gc.sageSoft : gc.accentSoft;
-
-    return Container(
-      color: gc.bgRaised,
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(color: toneBg, borderRadius: BorderRadius.circular(14)),
-            child: Center(child: Icon(cat.iconName.phosphorIcon, size: 22, color: toneColor)),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  cat.localizedTitle,
-                  style: AppTheme.f(16.5, weight: FontWeight.w700, color: gc.text, height: 1.2),
-                ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (image case final String asset)
+          Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, _, _) => _artFallback(gc, toneColor))
+        else
+          _artFallback(gc, toneColor),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.black.withValues(alpha: 0.08),
+                Colors.black.withValues(alpha: 0.18),
+                Colors.black.withValues(alpha: 0.82),
               ],
+              stops: const [0, 0.42, 1],
             ),
           ),
-          Container(
-            width: 36,
-            height: 36,
+        ),
+        Positioned(
+          top: 12,
+          left: 12,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
             decoration: BoxDecoration(
-              color: gc.bgRaised2,
-              shape: BoxShape.circle,
-              border: Border.all(color: gc.border),
+              color: Colors.black.withValues(alpha: 0.54),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
             ),
-            child: Center(child: Icon(PhosphorIconsRegular.arrowRight, size: 16, color: gc.textSecondary)),
+            child: Text(
+              countLabel,
+              style: AppTheme.s(11, weight: FontWeight.w600, color: Colors.white),
+            ),
           ),
-        ],
-      ),
+        ),
+        Positioned(
+          left: 14,
+          right: 12,
+          bottom: 14,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Text(
+                  cat.localizedTitle,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(16, weight: FontWeight.w700, color: Colors.white, height: 1.12),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(PhosphorIconsRegular.arrowUpRight, size: 19, color: Colors.white),
+            ],
+          ),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
+
+  Widget _artFallback(GymColors gc, Color toneColor) => DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [toneColor.withValues(alpha: 0.62), gc.bgRaised, gc.bg],
+      ),
+    ),
+    child: Center(child: Icon(cat.iconName.phosphorIcon, size: 58, color: toneColor.withValues(alpha: 0.7))),
+  );
 }
 
 class _BuildRoutineEntry extends StatelessWidget {

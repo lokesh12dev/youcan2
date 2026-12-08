@@ -29,7 +29,7 @@ class SkinHeading extends StatelessWidget {
     header: true,
     child: Text(
       title,
-      style: AppTheme.serifHeading(
+      style: AppTheme.heading(
         size ?? (MediaQuery.sizeOf(context).width >= 800 ? 60 : 44),
         color: context.gc.text,
       ),

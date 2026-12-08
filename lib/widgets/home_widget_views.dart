@@ -10,8 +10,8 @@ import 'body_map.dart';
 import 'nutrition_art.dart';
 import 'ui_kit.dart';
 
-const _kDisplay = 'Nunito';
-const _kBody = 'Nunito';
+const _kDisplay = 'Inter';
+const _kBody = 'Inter';
 const _kBorder = 1.0;
 
 Color _heat(int level, GymColors gc) => level < 0

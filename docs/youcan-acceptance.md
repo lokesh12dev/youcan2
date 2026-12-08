@@ -1,6 +1,12 @@
-# YouCan acceptance — December 8, 2026
+# YouCan acceptance — December 9, 2026
 
 **Local acceptance is partial.** Skin & Nutrition's member catalog, personal checklist and recipe diary workflow have app evidence. Connect passed native messaging with Clerk development accounts and OpenWA stopped. Production authentication, delivery and physical-device checks remain open.
+
+**December 9 interface update:** The shared Flutter typography now uses the bundled Inter 4.1 variable font, including headings, Connect, generated workout cards, widgets, share cards, PDFs and the web loading screen. Skin & Nutrition Explore now presents a responsive photo-led category grid using the supplied editorial references, with guide counts when a category has no structured products or plans. The app retains its graphite and warm peach palette.
+
+**iPhone 17 simulator check:** The current Explore build opened all eight Skin collections; routine completion and Undo, 2× recipe diary logging and Undo, and fixture-video playback with chapter seeking passed. Screenshots are in `build/skin-screenshots-inter-final/`. This does not verify the full source-video library, production authentication, physical-device behavior or a production relaunch.
+
+**Source-video inventory:** The owner-only audit contains 94 original MP4s across Food Recipes (28), Glow Drinks (21), Homemade Face Masks (18), DIY Topical (6), Body Care (4), Skincare Products (11), Hair Care (2) and Daily Routines (4). All 94 local files match their audited byte counts and SHA-256 hashes (537,474,203 bytes total). Publication remains **BLOCKED**: rights are unverified for all 94, and 34 have additional technique or claim holds. The member catalog therefore still has zero approved source videos. The public GitHub repository and static Vercel output are not media storage; no Vercel Blob store is configured. Add the library through authenticated or otherwise rights-cleared media storage after publication clearance.
 
 ## Web deployment
 

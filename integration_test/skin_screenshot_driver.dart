@@ -38,6 +38,9 @@ Future<void> main() async {
     await driver.tap(skinEntry, timeout: timeout);
     await driver.waitFor(find.text('Start assessment'), timeout: timeout);
     await screenshot('iphone17-skin-rebuild-explore');
+    await reveal(find.text('Explore by topic'));
+    await screenshot('iphone17-skin-explore-grid');
+    await reveal(find.text('Make sense of a morning and evening routine'));
     await driver.tap(find.text('Make sense of a morning and evening routine'), timeout: timeout);
     await driver.waitFor(find.text('Take stock'), timeout: timeout);
     await screenshot('iphone17-skin-rebuild-article');
@@ -119,7 +122,9 @@ Future<void> main() async {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
     await screenshot('iphone17-test-video');
-    stdout.writeln('iOS member: eight categories, routine completion and Undo, and 2× recipe diary write and Undo passed.');
+    stdout.writeln(
+      'iOS member: eight categories, routine completion and Undo, and 2× recipe diary write and Undo passed.',
+    );
     stdout.writeln('iOS fixture: player and chapter seeking passed.');
   } finally {
     await driver.close();
