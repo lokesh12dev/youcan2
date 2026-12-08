@@ -9,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../services/skin_reminder.dart';
+import '../state/skin_state.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
 import '../screens/compare_screen.dart';
@@ -47,6 +49,7 @@ import '../services/incoming_share.dart';
 import '../services/meal_ai.dart';
 import '../services/nutrition_widgets.dart';
 import '../services/local_store.dart';
+import '../connect/connect_entry.dart';
 import '../services/server/server_link.dart';
 import '../services/supplement_reminder.dart';
 import '../state/fit_state.dart';
@@ -411,6 +414,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
     if (state == AppLifecycleState.paused) AutoBackup.instance.onLeave();
     if (state == AppLifecycleState.resumed) {
+      if (SkinState.instance.reminderEnabled) unawaited(SkinReminder.instance.sync());
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();
@@ -523,8 +527,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                   ),
                 if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
                   Positioned(
-                    left: 24,
-                    right: 24,
+                    left: MediaQuery.sizeOf(context).width < 360 ? 12 : 24,
+                    right: MediaQuery.sizeOf(context).width < 360 ? 12 : 24,
                     bottom: 18 + MediaQuery.viewPaddingOf(context).bottom,
                     child: RepaintBoundary(
                       child: Directionality(textDirection: TextDirection.ltr, child: _NavBar()),
@@ -738,6 +742,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return HistoryScreen();
       case 'workout':
         return const WorkoutViewScreen();
+      case 'connect':
+        return const _ConnectEntryWrapper();
       case 'nutrition':
         return NutritionScreen();
       case 'recovery':
@@ -938,15 +944,16 @@ class _NavBar extends StatefulWidget {
 
 class _NavBarState extends State<_NavBar> {
   static const height = 68.0;
-  static const _iw = 58.0;
+  static const _maxItemWidth = 50.0;
   static const _fabW = 48.0;
-  static const _routes = ['home', 'progress', 'exercises', 'settings'];
+  static const _routes = ['home', 'progress', 'exercises', 'connect', 'settings'];
 
   double? _dragX;
   int? _hover;
   int? _pressed;
   double _slotW = 0;
   double _gap = 0;
+  double _iw = _maxItemWidth;
 
   int get _selectedIndex {
     if (_hover != null) return _hover!;
@@ -958,14 +965,16 @@ class _NavBarState extends State<_NavBar> {
         0 => 0,
         1 => _iw + _gap,
         2 => 2 * _iw + 3 * _gap + _fabW,
-        _ => 3 * _iw + 4 * _gap + _fabW,
+        3 => 3 * _iw + 4 * _gap + _fabW,
+        4 => 4 * _iw + 5 * _gap + _fabW,
+        _ => 5 * _iw + 6 * _gap + _fabW,
       };
 
-  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goSettings][i]();
+  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goConnect, fit.goSettings][i]();
 
   int _nearest(double x) {
     var best = 0;
-    for (var i = 1; i < 4; i++) {
+    for (var i = 1; i < 5; i++) {
       if ((_slotX(i) + _iw / 2 - x).abs() < (_slotX(best) + _iw / 2 - x).abs()) best = i;
     }
     return best;
@@ -1000,7 +1009,8 @@ class _NavBarState extends State<_NavBar> {
     return LayoutBuilder(
         builder: (context, c) {
           _slotW = c.maxWidth - 28;
-          _gap = ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, 40.0);
+          _iw = ((_slotW - _fabW) / 5).clamp(0.0, _maxItemWidth);
+          _gap = ((_slotW - 5 * _iw - _fabW) / 5).clamp(0.0, 40.0);
           final drag = _dragX;
 
           return Stack(
@@ -1065,7 +1075,9 @@ class _NavBarState extends State<_NavBar> {
                       _fab(context),
                       _item(context, 2, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises,
                           fit.goExercises),
-                      _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
+                       _item(context, 3, PhosphorIconsRegular.chatCentered, PhosphorIconsFill.chatCentered, t.connect,
+                          fit.goConnect),
+                      _item(context, 4, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
                           fit.goSettings),
                     ],
                   ),
@@ -1308,13 +1320,21 @@ class _SoftCopy extends CustomPainter {
   bool shouldRepaint(_SoftCopy old) => old.image != image || old.amount != amount;
 }
 
+class _ConnectEntryWrapper extends StatelessWidget {
+  const _ConnectEntryWrapper();
+
+  @override
+  Widget build(BuildContext context) => ConnectEntry(onExit: fit.goHome);
+}
+
 class _Sidebar extends StatelessWidget {
   const _Sidebar();
 
-  static const _main = [
+  static final _main = [
     ('home', PhosphorIconsRegular.house, PhosphorIconsFill.house),
     ('progress', PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp),
     ('exercises', PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell),
+    ('connect', PhosphorIconsRegular.chatCentered, PhosphorIconsFill.chatCentered),
     ('settings', PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle),
   ];
 
@@ -1322,6 +1342,7 @@ class _Sidebar extends StatelessWidget {
         'home' => sentenceCase(t.home),
         'progress' => titleCase(t.progress),
         'exercises' => titleCase(t.exercises),
+        'connect' => t.connect,
         'settings' => sentenceCase(t.profile),
         'routines' => titleCase(t.routines),
         'notes' => titleCase(t.journal),
@@ -1340,6 +1361,8 @@ class _Sidebar extends StatelessWidget {
         fit.goProgress();
       case 'exercises':
         fit.goExercises();
+      case 'connect':
+        fit.goConnect();
       case 'settings':
         fit.goSettings();
       case 'routines':

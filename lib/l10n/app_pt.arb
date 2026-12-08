@@ -2164,7 +2164,6 @@
   "mealAiAmount": "Quantidade",
   "mealAiTargetLine": "Meta: {kcal}",
   "mealAiNothingChosen": "Selecione pelo menos um alimento",
-
   "cholesterolLabel": "Colesterol",
   "mealAiFlagMatched": "Igual a um alimento que você salvou",
   "mealAiNotSame": "Não é o mesmo",
@@ -2234,10 +2233,8 @@
   "webPhoneOffHow": "Para ativar, remova YOUCAN_SYNC=off do arquivo .env do servidor e reinicie.",
   "webPhoneDevices": "{n, plural, =0{Nenhum celular sincronizou ainda} =1{1 celular sincronizado} other{{n} celulares sincronizados}}",
   "webPhoneError": "Não foi possível ler a pasta: {error}",
-
   "duplicateExercise": "Duplicar",
   "exerciseCopyName": "{name} (cópia)",
-
   "appIcon": "Ícone do app",
   "appIconColors": "Cores",
   "appIconDefault": "Original",
@@ -2300,7 +2297,6 @@
   "routineNotesAdded": "Notas da rotina adicionadas",
   "todayNotNow": "Agora não",
   "todayRestBody": "Descansar também faz parte do plano. Os músculos crescem enquanto você se recupera.",
-
   "webSignOut": "Sair",
   "wearSyncTitle": "Celular",
   "wearSyncNever": "Ainda não sincronizado",
@@ -2387,7 +2383,6 @@
   "watchLast": "Sincronizado em {when}.",
   "watchLastWith": "Sincronizado com {name} em {when}.",
   "watchTip": "Beta: ainda não testado em todos os relógios. Se falhar, conte no GitHub.",
-
   "bfAbdomen": "Abdômen (na altura do umbigo)",
   "bfHipWide": "Quadril (parte mais larga)",
   "bfNeckBelow": "Pescoço (abaixo do pomo de Adão)",
@@ -2419,7 +2414,6 @@
   "qsTitle": "Blocos nas configurações rápidas",
   "qsToday": "Treino de hoje",
   "qsTodayHint": "Como o adesivo NFC: abre o que está planejado para hoje",
-
   "jumpSet": "Série em salto",
   "jumpSetHint": "Descanse também depois de cada exercício encadeado e passe ao próximo.",
   "jumpSetLink": "Transformar em série em salto",
@@ -2587,5 +2581,6 @@
   "dayTapHint": "Toque em um exercício ou na duração para corrigir.",
   "forgotEndTitle": "Esqueceu de terminar?",
   "forgotEndBody": "A sua última série foi às {time}. Se você parou aí, termine o treino a essa hora para a duração ficar certa.",
-  "forgotEndAction": "Terminar às {time}"
+  "forgotEndAction": "Terminar às {time}",
+  "connect": "Connect"
 }

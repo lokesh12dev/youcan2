@@ -1520,7 +1520,6 @@
   "momentsDays": "Fotoğraflı günler",
   "awardsPick": "Profil için seç",
   "awardsPickHint": "Profilinde görmek istediklerine dokun",
-
   "gymPassPicture": "Kodun fotoğrafını kaydet",
   "gymPassPictureHint": "Uygulamanın okuyamadığı kodlar için: fotoğrafını tam parlaklıkta gösterir",
   "gymPassPictureFormat": "Fotoğraf",
@@ -1531,7 +1530,6 @@
   "rotatePhoto": "Döndür",
   "cardioNoSets": "Kardiyo, haftalık kas başına setlerine sayılmaz",
   "estOneRm": "tahmini 1RM",
-
   "newInWorkout": "Bu antrenmanda yeni",
   "newInWorkoutHint": "Az önce yaptığın setlerle {routine} rutinine ekle. Rutinin geri kalanı aynı kalır.",
   "addedToRoutine": "Eklendi",
@@ -1604,7 +1602,6 @@
   "healthLinkDenied": "Health Connect izin vermedi",
   "healthOpenSettings": "Aç",
   "hrMaxShort": "maks {bpm}",
-
   "setNote": "Bu sete not",
   "setNoteHint": "Tutuş, bir ağrı, işe yarayan bir ipucu…",
   "setNoteLast": "Geçen sefer: {note}",
@@ -1663,17 +1660,13 @@
   "circuitNoSteps": "En az bir egzersiz ekle",
   "circuitPrevious": "Önceki",
   "circuitUpNext": "Şimdi geliyor",
-
   "onbHello": "Merhaba, {name}",
   "onbPlaceHero": "yapabileceğin egzersiz",
-
   "settingsRests": "Dinlenme",
   "settingsDuring": "Antrenman sırasında",
   "settingsLook": "Görünüm",
-
   "importCardTitle": "Antrenmanlarını buraya getir",
   "importCardBody": "Hevy, Strong, FitNotes ve diğerlerinden",
-
   "homeCardsTitle": "Ana sayfa kartları",
   "homeCardsHint": "Açtığın şeyler ana sayfada görünür",
   "homeCardFocus": "Bugün",
@@ -1745,12 +1738,9 @@
   "reportSharePdf": "PDF paylaş",
   "reportShareCsv": "CSV dışa aktar",
   "reportShareCsvBoth": "CSV dışa aktar (antrenmanlar ve beslenme)",
-
   "newExerciseHint": "Sadece ad zorunlu. Gerisi yardımcı olur ama sonra da ekleyebilirsin.",
-
   "supportThanksTitle": "Burada olduğun için teşekkürler 🤍",
   "supportThanksBody": "YouCan ücretsiz ve hep öyle kalacak; reklam yok, gizli bir şey yok.\n\nAntrenmanına yardımcı oluyorsa bana bir kahve ısmarlamak günümü güzelleştirir ☕\nOlmazsa sorun değil: GitHub’da bir yıldız da yeter ⭐",
-
   "recapPull": "{month} ayını görmek için çekmeye devam et",
   "recapRelease": "Bırak",
   "recapHi": "Merhaba, {name}",
@@ -1826,7 +1816,6 @@
   "recapFoodWaterLabel": "Su/gün",
   "recapFoodTimes": "{n, plural, =1{1 gün} other{{n} gün}}",
   "recapFoodStarKicker": "Ayın yemeği",
-
   "quickAddAmount": "Ne kadar yediğin",
   "dishArchive": "Arşivle",
   "dishUnarchive": "Geri yükle",
@@ -2244,10 +2233,8 @@
   "webPhoneOffHow": "Açmak için sunucunun .env dosyasından YOUCAN_SYNC=off satırını kaldır ve yeniden başlat.",
   "webPhoneDevices": "{n, plural, =0{Henüz hiçbir telefon eşitlenmedi} =1{1 telefon eşitlendi} other{{n} telefon eşitlendi}}",
   "webPhoneError": "Klasör okunamadı: {error}",
-
   "duplicateExercise": "Çoğalt",
   "exerciseCopyName": "{name} (kopya)",
-
   "appIcon": "Uygulama simgesi",
   "appIconColors": "Renkler",
   "appIconDefault": "Orijinal",
@@ -2310,7 +2297,6 @@
   "routineNotesAdded": "Rutin notları eklendi",
   "todayNotNow": "Şimdi değil",
   "todayRestBody": "Dinlenmek de planın bir parçası. Kasların sen toparlanırken büyür.",
-
   "webSignOut": "Çıkış yap",
   "wearSyncTitle": "Telefon",
   "wearSyncNever": "Henüz eşitlenmedi",
@@ -2397,7 +2383,6 @@
   "watchLast": "Eşitlendi: {when}.",
   "watchLastWith": "{name} ile eşitlendi: {when}.",
   "watchTip": "Beta: henüz her saatte denenmedi. Çalışmazsa GitHub'da bize yaz.",
-
   "bfAbdomen": "Karın (göbek hizasında)",
   "bfHipWide": "Kalça (en geniş yer)",
   "bfNeckBelow": "Boyun (âdemelmasının altı)",
@@ -2429,7 +2414,6 @@
   "qsTitle": "Hızlı ayarlar kutucukları",
   "qsToday": "Bugünün antrenmanı",
   "qsTodayHint": "NFC etiketi gibi: bugün planlananı açar",
-
   "jumpSet": "Atlamalı set",
   "jumpSetHint": "Bağlı her egzersizden sonra da dinlen, sonra sıradakine geç.",
   "jumpSetLink": "Atlamalı set yap",
@@ -2597,5 +2581,6 @@
   "dayTapHint": "Düzeltmek için bir egzersize ya da süreye dokun.",
   "forgotEndTitle": "Bitirmeyi mi unuttun?",
   "forgotEndBody": "Son setin {time} saatindeydi. Orada bıraktıysan, süre doğru olsun diye antrenmanı o saatte bitir.",
-  "forgotEndAction": "{time} saatinde bitir"
+  "forgotEndAction": "{time} saatinde bitir",
+  "connect": "Connect"
 }

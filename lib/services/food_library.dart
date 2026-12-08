@@ -13,6 +13,7 @@ class LibraryFood {
     this.cat,
     this.approx = false,
     this.cookedYield = 0,
+    this.completeMacros = false,
   });
 
   final String id;
@@ -24,6 +25,7 @@ class LibraryFood {
   final FoodCat? cat;
   final bool approx;
   final double cookedYield;
+  final bool completeMacros;
 
   String get slug => id.substring(kLibraryPrefix.length);
 
@@ -144,6 +146,10 @@ class FoodLibrary {
       final hasAmino = amino.length == Amino.values.length;
       final f = LibraryFood(
         id: c[0],
+        completeMacros: ['k', 'p', 'c', 'f'].every((key) {
+          final value = double.tryParse(cell(c, key));
+          return value != null && value.isFinite && value >= 0;
+        }),
         names: {
           for (final e in langs.entries)
             if (c[e.value].isNotEmpty) e.key: c[e.value],

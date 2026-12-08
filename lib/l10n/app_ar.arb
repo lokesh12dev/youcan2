@@ -1520,7 +1520,6 @@
   "momentsDays": "أيام فيها صورة",
   "awardsPick": "اختر لملفك الشخصي",
   "awardsPickHint": "اضغط على ما تريده في ملفك الشخصي",
-
   "gymPassPicture": "احفظ صورة للرمز",
   "gymPassPictureHint": "للرموز التي لا يقرؤها التطبيق: يعرض صورتك بأقصى سطوع",
   "gymPassPictureFormat": "صورة",
@@ -1531,7 +1530,6 @@
   "rotatePhoto": "تدوير",
   "cardioNoSets": "الكارديو لا يُحتسب في مجموعاتك الأسبوعية لكل عضلة",
   "estOneRm": "1RM تقديري",
-
   "newInWorkout": "جديد في هذا التمرين",
   "newInWorkoutHint": "أضفه إلى {routine} بالمجموعات التي أنهيتها للتو. يبقى باقي الروتين كما هو.",
   "addedToRoutine": "أُضيف",
@@ -1604,7 +1602,6 @@
   "healthLinkDenied": "لم يمنح Health Connect الإذن",
   "healthOpenSettings": "فتح",
   "hrMaxShort": "الأقصى {bpm}",
-
   "setNote": "ملاحظة لهذه المجموعة",
   "setNoteHint": "القبضة، ألم، نصيحة نفعت…",
   "setNoteLast": "المرة الماضية: {note}",
@@ -1663,17 +1660,13 @@
   "circuitNoSteps": "أضف تمرينًا واحدًا على الأقل",
   "circuitPrevious": "السابق",
   "circuitUpNext": "الآن",
-
   "onbHello": "أهلًا، {name}",
   "onbPlaceHero": "تمرينًا يمكنك أداؤه",
-
   "settingsRests": "الراحة",
   "settingsDuring": "أثناء التمرين",
   "settingsLook": "المظهر",
-
   "importCardTitle": "انقل تمارينك إلى هنا",
   "importCardBody": "من Hevy وStrong وFitNotes وغيرها",
-
   "homeCardsTitle": "بطاقات الرئيسية",
   "homeCardsHint": "ما تفعّله يظهر في الرئيسية",
   "homeCardFocus": "اليوم",
@@ -1745,12 +1738,9 @@
   "reportSharePdf": "مشاركة PDF",
   "reportShareCsv": "تصدير CSV",
   "reportShareCsvBoth": "تصدير CSV (التمارين والتغذية)",
-
   "newExerciseHint": "الاسم وحده مطلوب. الباقي يساعد، لكن يمكنك إضافته لاحقًا.",
-
   "supportThanksTitle": "شكرًا لوجودك هنا 🤍",
   "supportThanksBody": "YouCan مجاني وسيبقى مجانيًا دائمًا، بلا إعلانات ولا شيء مخفي.\n\nإن كان يساعدك في التمرين، فدعوتي إلى قهوة تُسعد يومي ☕\nوإن لم تستطع فلا بأس: نجمة على GitHub تكفي أيضًا ⭐",
-
   "recapPull": "واصل السحب لرؤية شهر {month}",
   "recapRelease": "اترك",
   "recapHi": "مرحبًا، {name}",
@@ -1826,7 +1816,6 @@
   "recapFoodWaterLabel": "الماء/يوم",
   "recapFoodTimes": "{n, plural, =1{يوم واحد} other{{n} أيام}}",
   "recapFoodStarKicker": "طعامك لهذا الشهر",
-
   "quickAddAmount": "الكمية التي تناولتها",
   "dishArchive": "أرشفة",
   "dishUnarchive": "استعادة",
@@ -2244,10 +2233,8 @@
   "webPhoneOffHow": "لتفعيلها، احذف YOUCAN_SYNC=off من ملف ‎.env الخاص بالخادم وأعد تشغيله.",
   "webPhoneDevices": "{n, plural, =0{لم يزامن أي هاتف بعد} =1{تمت مزامنة هاتف واحد} =2{تمت مزامنة هاتفين} few{تمت مزامنة {n} هواتف} many{تمت مزامنة {n} هاتفًا} other{تمت مزامنة {n} هاتف}}",
   "webPhoneError": "تعذّرت قراءة المجلد: {error}",
-
   "duplicateExercise": "تكرار",
   "exerciseCopyName": "{name} (نسخة)",
-
   "appIcon": "أيقونة التطبيق",
   "appIconColors": "الألوان",
   "appIconDefault": "الأصلية",
@@ -2310,7 +2297,6 @@
   "routineNotesAdded": "أُضيفت ملاحظات الروتين",
   "todayNotNow": "ليس الآن",
   "todayRestBody": "الراحة جزء من الخطة. عضلاتك تنمو وأنت تتعافى.",
-
   "webSignOut": "تسجيل الخروج",
   "wearSyncTitle": "الهاتف",
   "wearSyncNever": "لم تتم المزامنة بعد",
@@ -2397,7 +2383,6 @@
   "watchLast": "تمت المزامنة {when}.",
   "watchLastWith": "تمت المزامنة مع {name} {when}.",
   "watchTip": "تجريبي: لم يُجرَّب على كل الساعات بعد. إن لم يعمل، أخبرنا على GitHub.",
-
   "bfAbdomen": "البطن (عند السرة)",
   "bfHipWide": "الورك (أعرض نقطة)",
   "bfNeckBelow": "الرقبة (أسفل تفاحة آدم)",
@@ -2429,7 +2414,6 @@
   "qsTitle": "مربعات الإعدادات السريعة",
   "qsToday": "تمرين اليوم",
   "qsTodayHint": "مثل ملصق NFC: يفتح ما هو مقرر لليوم",
-
   "jumpSet": "مجموعة قفز",
   "jumpSetHint": "استرح أيضًا بعد كل تمرين مرتبط، ثم انتقل إلى التالي.",
   "jumpSetLink": "اجعلها مجموعة قفز",
@@ -2597,5 +2581,6 @@
   "dayTapHint": "اضغط على تمرين أو على الوقت لتصحيحه.",
   "forgotEndTitle": "نسيت الإنهاء؟",
   "forgotEndBody": "كانت آخر مجموعة لك عند {time}. إذا توقفت هناك، فأنهِ التمرين في ذلك الوقت لتكون المدة صحيحة.",
-  "forgotEndAction": "إنهاء عند {time}"
+  "forgotEndAction": "إنهاء عند {time}",
+  "connect": "Connect"
 }

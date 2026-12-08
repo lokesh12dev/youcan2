@@ -1520,7 +1520,6 @@
   "momentsDays": "사진이 있는 날",
   "awardsPick": "프로필용으로 고르기",
   "awardsPickHint": "프로필에 보이고 싶은 것을 탭하세요",
-
   "gymPassPicture": "코드 사진 저장",
   "gymPassPictureHint": "앱이 읽지 못하는 코드용: 사진을 최대 밝기로 보여 줘요",
   "gymPassPictureFormat": "사진",
@@ -1531,7 +1530,6 @@
   "rotatePhoto": "회전",
   "cardioNoSets": "유산소는 부위별 주간 세트에 포함되지 않아요",
   "estOneRm": "예상 1RM",
-
   "newInWorkout": "이번 운동에 새로 추가",
   "newInWorkoutHint": "방금 한 세트 그대로 {routine}에 추가해요. 나머지 루틴은 그대로예요.",
   "addedToRoutine": "추가됨",
@@ -1604,7 +1602,6 @@
   "healthLinkDenied": "Health Connect가 권한을 주지 않았어요",
   "healthOpenSettings": "열기",
   "hrMaxShort": "최대 {bpm}",
-
   "setNote": "이 세트 메모",
   "setNoteHint": "그립, 통증, 효과 있던 팁…",
   "setNoteLast": "지난번: {note}",
@@ -1663,17 +1660,13 @@
   "circuitNoSteps": "운동을 하나 이상 추가하세요",
   "circuitPrevious": "이전",
   "circuitUpNext": "이제",
-
   "onbHello": "안녕하세요, {name}",
   "onbPlaceHero": "할 수 있는 운동",
-
   "settingsRests": "휴식",
   "settingsDuring": "운동 중",
   "settingsLook": "보기",
-
   "importCardTitle": "운동 기록을 여기로 가져오세요",
   "importCardBody": "Hevy, Strong, FitNotes 등에서",
-
   "homeCardsTitle": "홈 카드",
   "homeCardsHint": "켠 항목이 홈에 표시돼요",
   "homeCardFocus": "오늘",
@@ -1745,12 +1738,9 @@
   "reportSharePdf": "PDF 공유",
   "reportShareCsv": "CSV 내보내기",
   "reportShareCsvBoth": "CSV 내보내기 (운동과 영양)",
-
   "newExerciseHint": "이름만 있으면 돼요. 나머지는 나중에 추가해도 돼요.",
-
   "supportThanksTitle": "함께해 줘서 고마워요 🤍",
   "supportThanksBody": "YouCan은 앞으로도 계속 무료예요. 광고도, 숨겨진 것도 없어요.\n\n운동에 도움이 된다면 커피 한 잔 사 주시면 하루가 즐거워져요 ☕\n어렵다면 괜찮아요. GitHub 별 하나도 충분히 기뻐요 ⭐",
-
   "recapPull": "계속 당겨서 {month} 보기",
   "recapRelease": "놓으세요",
   "recapHi": "안녕하세요, {name}님",
@@ -1826,7 +1816,6 @@
   "recapFoodWaterLabel": "물/일",
   "recapFoodTimes": "{n, plural, other{{n}일}}",
   "recapFoodStarKicker": "이달의 음식",
-
   "quickAddAmount": "먹은 양",
   "dishArchive": "보관",
   "dishUnarchive": "복원",
@@ -2244,10 +2233,8 @@
   "webPhoneOffHow": "켜려면 서버의 .env 파일에서 YOUCAN_SYNC=off를 지우고 다시 시작하세요.",
   "webPhoneDevices": "{n, plural, =0{아직 동기화한 휴대폰이 없어요} other{휴대폰 {n}대 동기화됨}}",
   "webPhoneError": "폴더를 읽지 못했어요: {error}",
-
   "duplicateExercise": "복제",
   "exerciseCopyName": "{name} (사본)",
-
   "appIcon": "앱 아이콘",
   "appIconColors": "색상",
   "appIconDefault": "기본",
@@ -2310,7 +2297,6 @@
   "routineNotesAdded": "루틴 메모를 추가했어요",
   "todayNotNow": "나중에",
   "todayRestBody": "쉬는 것도 계획의 일부예요. 회복하는 동안 근육이 자라요.",
-
   "webSignOut": "로그아웃",
   "wearSyncTitle": "휴대폰",
   "wearSyncNever": "아직 동기화하지 않음",
@@ -2397,7 +2383,6 @@
   "watchLast": "{when} 동기화됨.",
   "watchLastWith": "{name}와 {when} 동기화됨.",
   "watchTip": "베타: 아직 모든 워치에서 시험하지 않았어요. 안 되면 GitHub에 알려 주세요.",
-
   "bfAbdomen": "복부 (배꼽 높이)",
   "bfHipWide": "엉덩이 (가장 넓은 곳)",
   "bfNeckBelow": "목 (울대뼈 아래)",
@@ -2429,7 +2414,6 @@
   "qsTitle": "빠른 설정 타일",
   "qsToday": "오늘의 운동",
   "qsTodayHint": "NFC 스티커처럼 오늘 예정된 운동을 엽니다",
-
   "jumpSet": "점프 세트",
   "jumpSetHint": "연결된 각 운동 뒤에도 쉬고 다음 운동으로 넘어가요.",
   "jumpSetLink": "점프 세트로 만들기",
@@ -2597,5 +2581,6 @@
   "dayTapHint": "운동이나 시간을 탭해 고칠 수 있어요.",
   "forgotEndTitle": "종료하는 걸 잊으셨나요?",
   "forgotEndBody": "마지막 세트는 {time}였어요. 거기서 멈췄다면 그 시간에 운동을 종료해야 시간이 정확해요.",
-  "forgotEndAction": "{time}에 종료"
+  "forgotEndAction": "{time}에 종료",
+  "connect": "Connect"
 }

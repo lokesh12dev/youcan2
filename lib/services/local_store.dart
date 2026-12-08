@@ -44,6 +44,8 @@ class Store {
 
   void setNote(String key, String value) => _prefs?.setString('gm_$key', value);
 
+  SharedPreferences? get prefs => _prefs;
+
   Future<void> save(Map<String, dynamic> data, {Map<String, String> raw = const {}}) async {
     try {
       var text = encode(data);

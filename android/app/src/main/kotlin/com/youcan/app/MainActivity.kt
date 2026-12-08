@@ -39,6 +39,11 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
 
+        MethodChannel(messenger, "youcan/time_zone").setMethodCallHandler { call, result ->
+            if (call.method == "local") result.success(java.util.TimeZone.getDefault().id)
+            else result.notImplemented()
+        }
+
         MethodChannel(messenger, "youcan/graphics").setMethodCallHandler { call, result ->
             when (call.method) {
                 "state" -> result.success(

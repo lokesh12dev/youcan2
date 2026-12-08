@@ -5216,6 +5216,18 @@ abstract class AppLocalizations {
   /// **'Import routines'**
   String get importRoutines;
 
+  /// No description provided for @connectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'YouCan Connect'**
+  String get connectTitle;
+
+  /// No description provided for @connectSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private coaching and trainer workspace'**
+  String get connectSettingsSubtitle;
+
   /// No description provided for @importPasteHint.
   ///
   /// In en, this message translates to:
@@ -16489,6 +16501,1536 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top-level targets met. Keep building clean reps or add resistance.'**
   String get progLevelMasteredBody;
+
+  /// No description provided for @scanBarcodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get scanBarcodeTitle;
+
+  /// No description provided for @scanBarcodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a product barcode. Works best in good light.'**
+  String get scanBarcodeHint;
+
+  /// No description provided for @scanErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot access camera'**
+  String get scanErrorTitle;
+
+  /// No description provided for @scanErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check camera permissions in settings.'**
+  String get scanErrorGeneric;
+
+  /// No description provided for @torchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Torch on'**
+  String get torchOn;
+
+  /// No description provided for @torchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Torch off'**
+  String get torchOff;
+
+  /// No description provided for @scanFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get scanFromGallery;
+
+  /// No description provided for @scanGalleryNotImplemented.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery scanning coming soon.'**
+  String get scanGalleryNotImplemented;
+
+  /// No description provided for @manualBarcodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter barcode manually'**
+  String get manualBarcodeTitle;
+
+  /// No description provided for @barcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get barcodeLabel;
+
+  /// No description provided for @barcodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'EAN-13, EAN-8, UPC-A or UPC-E'**
+  String get barcodeHint;
+
+  /// No description provided for @barcodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid barcode. Check digits and check digit.'**
+  String get barcodeInvalid;
+
+  /// No description provided for @lookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get lookup;
+
+  /// No description provided for @scannerHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history'**
+  String get scannerHistoryTitle;
+
+  /// No description provided for @scannerHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No scanned products yet.'**
+  String get scannerHistoryEmpty;
+
+  /// No description provided for @loggedFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get loggedFood;
+
+  /// No description provided for @skinNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin & Nutrition'**
+  String get skinNutrition;
+
+  /// No description provided for @connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get connect;
+
+  /// No description provided for @log.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get log;
+
+  /// No description provided for @skinNoSavedGuidesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved guides yet'**
+  String get skinNoSavedGuidesYet;
+
+  /// No description provided for @skinBuildRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my routine'**
+  String get skinBuildRoutine;
+
+  /// No description provided for @skinDailyCareTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily care, made personal.'**
+  String get skinDailyCareTagline;
+
+  /// No description provided for @skinStartAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Start assessment'**
+  String get skinStartAssessment;
+
+  /// No description provided for @skinTodayRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your routine today'**
+  String get skinTodayRoutine;
+
+  /// No description provided for @skinStartLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get skinStartLearning;
+
+  /// No description provided for @skinBrowseTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore by topic'**
+  String get skinBrowseTopics;
+
+  /// No description provided for @skinReferenceArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference article'**
+  String get skinReferenceArticle;
+
+  /// No description provided for @skinReferenceScope.
+  ///
+  /// In en, this message translates to:
+  /// **'General education based on public guidance. It is not a personal recommendation.'**
+  String get skinReferenceScope;
+
+  /// No description provided for @skinSourceOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the source.'**
+  String get skinSourceOpenFailed;
+
+  /// No description provided for @skinSkipAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip assessment'**
+  String get skinSkipAssessment;
+
+  /// No description provided for @skinSkipQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this question'**
+  String get skinSkipQuestion;
+
+  /// No description provided for @skinSkinTypeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure? Read about daily care'**
+  String get skinSkinTypeHelp;
+
+  /// No description provided for @skinManualRoutineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your own checklist'**
+  String get skinManualRoutineTitle;
+
+  /// No description provided for @skinManualRoutineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewed recommendation isn’t available for these answers. Add an AM or PM step you already do and YouCan will help you track it.'**
+  String get skinManualRoutineBody;
+
+  /// No description provided for @skinOwnMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your morning step'**
+  String get skinOwnMorning;
+
+  /// No description provided for @skinOwnEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Your evening step'**
+  String get skinOwnEvening;
+
+  /// No description provided for @skinSelfChosenStep.
+  ///
+  /// In en, this message translates to:
+  /// **'A step you chose to track.'**
+  String get skinSelfChosenStep;
+
+  /// No description provided for @skinRoutineSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the routine. Please try again.'**
+  String get skinRoutineSaveFailed;
+
+  /// No description provided for @skinResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get skinResetFilters;
+
+  /// No description provided for @skinNoStepsThisPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no steps for this time of day. Switch periods or edit your routine.'**
+  String get skinNoStepsThisPeriod;
+
+  /// No description provided for @skinComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get skinComfortable;
+
+  /// No description provided for @skinEditRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get skinEditRoutine;
+
+  /// No description provided for @skinBuildRoutineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer optional questions or make a checklist of the care you already do.'**
+  String get skinBuildRoutineHint;
+
+  /// No description provided for @skinEditRoutineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your routine preferences.'**
+  String get skinEditRoutineHint;
+
+  /// No description provided for @skinNoRoutineYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No routine created yet'**
+  String get skinNoRoutineYet;
+
+  /// No description provided for @skinBuildMyRoutineButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my routine'**
+  String get skinBuildMyRoutineButton;
+
+  /// No description provided for @skinDailyRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Routines'**
+  String get skinDailyRoutines;
+
+  /// No description provided for @skinFoodRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Recipes'**
+  String get skinFoodRecipes;
+
+  /// No description provided for @skinGlowDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow Drinks'**
+  String get skinGlowDrinks;
+
+  /// No description provided for @skinDietPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet Plans'**
+  String get skinDietPlans;
+
+  /// No description provided for @skinHomemadeFaceMasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Homemade Face Masks'**
+  String get skinHomemadeFaceMasks;
+
+  /// No description provided for @skinCommercialFaceMasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial Face Masks'**
+  String get skinCommercialFaceMasks;
+
+  /// No description provided for @skinSkincareProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Skincare Products'**
+  String get skinSkincareProducts;
+
+  /// No description provided for @skinIngredientLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient Library'**
+  String get skinIngredientLibrary;
+
+  /// No description provided for @guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get guide;
+
+  /// No description provided for @lessonPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 guide} other{{n} guides}}'**
+  String lessonPlural(num n);
+
+  /// No description provided for @guides.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides'**
+  String get guides;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @video.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get video;
+
+  /// No description provided for @readable.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable'**
+  String get readable;
+
+  /// No description provided for @caution.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution'**
+  String get caution;
+
+  /// No description provided for @coachingExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for coaching'**
+  String get coachingExcluded;
+
+  /// No description provided for @chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter'**
+  String get chapter;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @ingredientsAndAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and amounts'**
+  String get ingredientsAndAmounts;
+
+  /// No description provided for @nutritionPer100g.
+  ///
+  /// In en, this message translates to:
+  /// **'Per 100g'**
+  String get nutritionPer100g;
+
+  /// No description provided for @nutritionPerServing.
+  ///
+  /// In en, this message translates to:
+  /// **'Per serving'**
+  String get nutritionPerServing;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minutesShort;
+
+  /// No description provided for @tooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long'**
+  String get tooLong;
+
+  /// No description provided for @skipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip today'**
+  String get skipToday;
+
+  /// No description provided for @irritation.
+  ///
+  /// In en, this message translates to:
+  /// **'I had irritation'**
+  String get irritation;
+
+  /// No description provided for @completedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today'**
+  String get completedToday;
+
+  /// No description provided for @skippedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped today'**
+  String get skippedToday;
+
+  /// No description provided for @completion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion'**
+  String get completion;
+
+  /// No description provided for @continueWhereLeftOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off'**
+  String get continueWhereLeftOff;
+
+  /// No description provided for @savedGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved guides'**
+  String get savedGuides;
+
+  /// No description provided for @noSavedGuidesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved guides yet'**
+  String get noSavedGuidesYet;
+
+  /// No description provided for @saveGuidesToFindThemHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a recipe or everyday guide to find it here again.'**
+  String get saveGuidesToFindThemHere;
+
+  /// No description provided for @buildRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Build routine'**
+  String get buildRoutine;
+
+  /// No description provided for @setupSkinType.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin type'**
+  String get setupSkinType;
+
+  /// No description provided for @setupSensitivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitivity'**
+  String get setupSensitivity;
+
+  /// No description provided for @setupAgeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Age range'**
+  String get setupAgeRange;
+
+  /// No description provided for @setupTimeBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Time budget'**
+  String get setupTimeBudget;
+
+  /// No description provided for @setupDietaryRestrictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary restrictions'**
+  String get setupDietaryRestrictions;
+
+  /// No description provided for @setupAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get setupAllergies;
+
+  /// No description provided for @setupComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup complete'**
+  String get setupComplete;
+
+  /// No description provided for @setupPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview routine'**
+  String get setupPreview;
+
+  /// No description provided for @setupSaveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save routine'**
+  String get setupSaveRoutine;
+
+  /// No description provided for @skinRoutineTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This routine is too long for your time budget'**
+  String get skinRoutineTooLong;
+
+  /// No description provided for @skinRoutinePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview routine'**
+  String get skinRoutinePreview;
+
+  /// No description provided for @skinRoutineBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your {budget} minutes'**
+  String skinRoutineBasedOn(Object budget);
+
+  /// No description provided for @buildMyRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my routine'**
+  String get buildMyRoutine;
+
+  /// No description provided for @editRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get editRoutine;
+
+  /// No description provided for @buildRoutineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions and preview your daily skin care routine.'**
+  String get buildRoutineHint;
+
+  /// No description provided for @editRoutineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your routine preferences.'**
+  String get editRoutineHint;
+
+  /// No description provided for @noRoutineYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No routine created yet'**
+  String get noRoutineYet;
+
+  /// No description provided for @buildYourFirstRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions to build your daily routine.'**
+  String get buildYourFirstRoutine;
+
+  /// No description provided for @buildMyRoutineButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my routine'**
+  String get buildMyRoutineButton;
+
+  /// No description provided for @skinComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today'**
+  String get skinComplete;
+
+  /// No description provided for @skinSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped today'**
+  String get skinSkipped;
+
+  /// No description provided for @skinCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion'**
+  String get skinCompletion;
+
+  /// No description provided for @skinContinueWhereLeftOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off'**
+  String get skinContinueWhereLeftOff;
+
+  /// No description provided for @skinSavedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get skinSavedForLater;
+
+  /// No description provided for @skinLessonNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide not found'**
+  String get skinLessonNotFound;
+
+  /// No description provided for @skinIngredientsAndAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and amounts'**
+  String get skinIngredientsAndAmounts;
+
+  /// No description provided for @skinSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the catalog'**
+  String get skinSearchHint;
+
+  /// No description provided for @skinRoutineCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning and evening care'**
+  String get skinRoutineCategoryNote;
+
+  /// No description provided for @skinFoodCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and guided steps'**
+  String get skinFoodCategoryNote;
+
+  /// No description provided for @skinDrinkCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Infusions, juices and blends'**
+  String get skinDrinkCategoryNote;
+
+  /// No description provided for @skinNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides match'**
+  String get skinNoResults;
+
+  /// No description provided for @skinNoResultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a related ingredient or clear the search.'**
+  String get skinNoResultsHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @skinIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get skinIngredients;
+
+  /// No description provided for @skinNoReviewedContent.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviewed content available yet'**
+  String get skinNoReviewedContent;
+
+  /// No description provided for @skinNoGuidesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides available in this category'**
+  String get skinNoGuidesYet;
+
+  /// No description provided for @skinInternalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal records are not published. This content is for development/testing only.'**
+  String get skinInternalOnly;
+
+  /// No description provided for @skinMediaUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Media unavailable'**
+  String get skinMediaUnavailable;
+
+  /// No description provided for @skinMediaUnavailableSub.
+  ///
+  /// In en, this message translates to:
+  /// **'This guide is available in written form only.'**
+  String get skinMediaUnavailableSub;
+
+  /// No description provided for @skinSafetyBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This guide has safety restrictions and cannot be used in coaching routines.'**
+  String get skinSafetyBlocked;
+
+  /// No description provided for @skinMediaUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video unavailable'**
+  String get skinMediaUnavailableTitle;
+
+  /// No description provided for @skinFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get skinFeedbackTitle;
+
+  /// No description provided for @skinSkipDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip today'**
+  String get skinSkipDay;
+
+  /// No description provided for @skinPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · Excluded from reminders'**
+  String get skinPaused;
+
+  /// No description provided for @step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get step;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get pm;
+
+  /// No description provided for @skinSavedAndResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved & resume'**
+  String get skinSavedAndResume;
+
+  /// No description provided for @skinSavedGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved guides'**
+  String get skinSavedGuides;
+
+  /// No description provided for @skinNutritionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore guides and routines for healthy skin and balanced nutrition'**
+  String get skinNutritionSubtitle;
+
+  /// No description provided for @skinExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get skinExplore;
+
+  /// No description provided for @skinExploreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse categories and search guides'**
+  String get skinExploreHint;
+
+  /// No description provided for @skinMyRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'My Routine'**
+  String get skinMyRoutine;
+
+  /// No description provided for @skinSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get skinSaved;
+
+  /// No description provided for @scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get scale;
+
+  /// No description provided for @logFeatureComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Log feature coming soon'**
+  String get logFeatureComingSoon;
+
+  /// No description provided for @lessonNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide not found'**
+  String get lessonNotFound;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @logServing.
+  ///
+  /// In en, this message translates to:
+  /// **'Log serving'**
+  String get logServing;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of'**
+  String get stepOf;
+
+  /// No description provided for @myRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'My Routine'**
+  String get myRoutine;
+
+  /// No description provided for @skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get skipped;
+
+  /// No description provided for @exploreGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore guides'**
+  String get exploreGuides;
+
+  /// No description provided for @skinSearchStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing to search guides, recipes, or ingredients'**
+  String get skinSearchStart;
+
+  /// No description provided for @setupStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get setupStep;
+
+  /// No description provided for @setupSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get setupSkip;
+
+  /// No description provided for @setupSkinTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps filter education for your skin'**
+  String get setupSkinTypeHint;
+
+  /// No description provided for @setupSensitivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How your skin reacts to new products'**
+  String get setupSensitivityHint;
+
+  /// No description provided for @setupAgeRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider-neutral age bracket'**
+  String get setupAgeRangeHint;
+
+  /// No description provided for @setupMorningBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning time budget'**
+  String get setupMorningBudget;
+
+  /// No description provided for @setupEveningBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening time budget'**
+  String get setupEveningBudget;
+
+  /// No description provided for @setupMinutesBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes you want to spend'**
+  String get setupMinutesBudget;
+
+  /// No description provided for @skinTypeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get skinTypeNormal;
+
+  /// No description provided for @skinTypeNormalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced, few concerns'**
+  String get skinTypeNormalHint;
+
+  /// No description provided for @skinTypeDry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry'**
+  String get skinTypeDry;
+
+  /// No description provided for @skinTypeDryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Often feels tight or flaky'**
+  String get skinTypeDryHint;
+
+  /// No description provided for @skinTypeOily.
+  ///
+  /// In en, this message translates to:
+  /// **'Oily'**
+  String get skinTypeOily;
+
+  /// No description provided for @skinTypeOilyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine, visible pores'**
+  String get skinTypeOilyHint;
+
+  /// No description provided for @skinTypeCombination.
+  ///
+  /// In en, this message translates to:
+  /// **'Combination'**
+  String get skinTypeCombination;
+
+  /// No description provided for @skinTypeCombinationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Oily T-zone, dry cheeks'**
+  String get skinTypeCombinationHint;
+
+  /// No description provided for @skinTypeSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive'**
+  String get skinTypeSensitive;
+
+  /// No description provided for @skinTypeSensitiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reacts easily to products'**
+  String get skinTypeSensitiveHint;
+
+  /// No description provided for @sensitivityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get sensitivityNone;
+
+  /// No description provided for @sensitivityNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarely react to products'**
+  String get sensitivityNoneHint;
+
+  /// No description provided for @sensitivityMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get sensitivityMild;
+
+  /// No description provided for @sensitivityMildHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes sting or redden'**
+  String get sensitivityMildHint;
+
+  /// No description provided for @sensitivityReactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactive'**
+  String get sensitivityReactive;
+
+  /// No description provided for @sensitivityReactiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Often react, need fragrance-free'**
+  String get sensitivityReactiveHint;
+
+  /// No description provided for @skinLogServingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log to Nutrition'**
+  String get skinLogServingTitle;
+
+  /// No description provided for @skinPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion'**
+  String get skinPortion;
+
+  /// No description provided for @skinNutritionPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition preview'**
+  String get skinNutritionPreview;
+
+  /// No description provided for @skinMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal'**
+  String get skinMeal;
+
+  /// No description provided for @skinLogDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get skinLogDate;
+
+  /// No description provided for @skinPortionBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: measured edible grams scaled from FoodLibrary values per 100 g. Missing values stay unknown, not zero.'**
+  String get skinPortionBasis;
+
+  /// No description provided for @skinConfirmLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm log'**
+  String get skinConfirmLog;
+
+  /// No description provided for @skinServingLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving logged'**
+  String get skinServingLogged;
+
+  /// No description provided for @skinViewLog.
+  ///
+  /// In en, this message translates to:
+  /// **'View log'**
+  String get skinViewLog;
+
+  /// No description provided for @skinLogging.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging…'**
+  String get skinLogging;
+
+  /// No description provided for @skinLogUnavailableReason.
+  ///
+  /// In en, this message translates to:
+  /// **'This guide has no verified yield, portion or cooking-fat measurement, so scaling and logging are disabled.'**
+  String get skinLogUnavailableReason;
+
+  /// No description provided for @skinLogRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Nutrition'**
+  String get skinLogRemoved;
+
+  /// No description provided for @skinIngredientLibraryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edible and topical uses are separate. A mention in a source does not establish safety, efficacy, or a topical use.'**
+  String get skinIngredientLibraryNote;
+
+  /// No description provided for @skinAlsoKnownAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Also known as'**
+  String get skinAlsoKnownAs;
+
+  /// No description provided for @skinLinkedGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides using this'**
+  String get skinLinkedGuides;
+
+  /// No description provided for @skinNoLinkedGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviewed guide links this ingredient yet.'**
+  String get skinNoLinkedGuides;
+
+  /// No description provided for @skinFoundInProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Found in these example profiles'**
+  String get skinFoundInProducts;
+
+  /// No description provided for @skinNoProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No example product profile lists this ingredient.'**
+  String get skinNoProducts;
+
+  /// No description provided for @skinProductShelfNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Representative profiles for reading labels and directions. These are not brand listings, reviews, or recommendations.'**
+  String get skinProductShelfNote;
+
+  /// No description provided for @skinExampleProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Example profile'**
+  String get skinExampleProfile;
+
+  /// No description provided for @skinNotARecommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a representative example, not a real product listing, review, or recommendation. Always read the actual label and patch test.'**
+  String get skinNotARecommendation;
+
+  /// No description provided for @skinLabelIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Label ingredients'**
+  String get skinLabelIngredients;
+
+  /// No description provided for @skinLabelDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Label directions'**
+  String get skinLabelDirections;
+
+  /// No description provided for @skinAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get skinAllergens;
+
+  /// No description provided for @skinNoneListed.
+  ///
+  /// In en, this message translates to:
+  /// **'None listed in this example'**
+  String get skinNoneListed;
+
+  /// No description provided for @skinFragranceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Fragrance-free'**
+  String get skinFragranceFree;
+
+  /// No description provided for @skinEssentialOilFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential-oil-free'**
+  String get skinEssentialOilFree;
+
+  /// No description provided for @skinIngredientNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient not found'**
+  String get skinIngredientNotFound;
+
+  /// No description provided for @skinProductNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Product profile not found'**
+  String get skinProductNotFound;
+
+  /// No description provided for @skinNoNutritionLink.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified FoodLibrary record is linked to this ingredient.'**
+  String get skinNoNutritionLink;
+
+  /// No description provided for @skinNutritionSource.
+  ///
+  /// In en, this message translates to:
+  /// **'FoodLibrary values per 100 g. This is not a recipe or a portion recommendation.'**
+  String get skinNutritionSource;
+
+  /// No description provided for @skinProductMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask'**
+  String get skinProductMask;
+
+  /// No description provided for @skinProductCleanser.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleanser'**
+  String get skinProductCleanser;
+
+  /// No description provided for @skinProductMoisturizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Moisturizer'**
+  String get skinProductMoisturizer;
+
+  /// No description provided for @skinProductSunscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunscreen'**
+  String get skinProductSunscreen;
+
+  /// No description provided for @skinRoutineReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine reminders'**
+  String get skinRoutineReminders;
+
+  /// No description provided for @skinReminderSheetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One reminder per period. Steps you pause or finish are not mentioned in the notification body.'**
+  String get skinReminderSheetNote;
+
+  /// No description provided for @skinReminderMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning reminder'**
+  String get skinReminderMorning;
+
+  /// No description provided for @skinReminderEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening reminder'**
+  String get skinReminderEvening;
+
+  /// No description provided for @skinReminderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at'**
+  String get skinReminderAt;
+
+  /// No description provided for @skinReminderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder saved'**
+  String get skinReminderSaved;
+
+  /// No description provided for @skinReminderOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder off'**
+  String get skinReminderOff;
+
+  /// No description provided for @skinReminderPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are not allowed on this device. Enable them in system settings.'**
+  String get skinReminderPermission;
+
+  /// No description provided for @skinReminderNoRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a routine before setting reminders.'**
+  String get skinReminderNoRoutine;
+
+  /// No description provided for @skinReminderMorningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your morning skin routine is waiting.'**
+  String get skinReminderMorningBody;
+
+  /// No description provided for @skinReminderEveningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your evening skin routine is waiting.'**
+  String get skinReminderEveningBody;
+
+  /// No description provided for @skinReminderChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin routine'**
+  String get skinReminderChannel;
+
+  /// No description provided for @skinReminderChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle reminder for your morning or evening routine.'**
+  String get skinReminderChannelWhy;
+
+  /// No description provided for @skinFeedbackRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback saved locally'**
+  String get skinFeedbackRecorded;
+
+  /// No description provided for @feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedback;
+
+  /// No description provided for @skinReviewedEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 reviewed entry} other{{n} reviewed entries}}'**
+  String skinReviewedEntries(num n);
+
+  /// No description provided for @skinClearPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Skin & Nutrition data'**
+  String get skinClearPrivate;
+
+  /// No description provided for @skinClearPrivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your routine, reminders, saved guides, activity and preferences on this device? Confirmed food diary entries are kept.'**
+  String get skinClearPrivateBody;
+
+  /// No description provided for @skinSessionOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'On the web, routine and saved guide activity last only for this session.'**
+  String get skinSessionOnly;
+
+  /// No description provided for @skinNoRoutineSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no reviewed steps available to build a routine yet.'**
+  String get skinNoRoutineSteps;
+
+  /// No description provided for @skinReminderNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine reminder'**
+  String get skinReminderNeutral;
+
+  /// No description provided for @skinExportPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Skin & Nutrition data'**
+  String get skinExportPrivate;
+
+  /// No description provided for @skinExportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This separate file includes your routine, preferences and private activity. Choose where to save it.'**
+  String get skinExportBody;
+
+  /// No description provided for @skinChapterList.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get skinChapterList;
+
+  /// No description provided for @skinPlaybackSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback speed'**
+  String get skinPlaybackSpeed;
+
+  /// No description provided for @skinRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get skinRetry;
+
+  /// No description provided for @skinPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get skinPause;
+
+  /// No description provided for @skinPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get skinPlay;
+
+  /// No description provided for @skinCaptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions'**
+  String get skinCaptions;
+
+  /// No description provided for @skinTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptive transcript'**
+  String get skinTranscript;
+
+  /// No description provided for @skinFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get skinFullscreen;
+
+  /// No description provided for @skinOpenNutritionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings to enable the Nutrition diary'**
+  String get skinOpenNutritionSettings;
+
+  /// No description provided for @skinRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {n}'**
+  String skinRevision(int n);
+
+  /// No description provided for @skinExcludeWheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude wheat'**
+  String get skinExcludeWheat;
+
+  /// No description provided for @skinExcludeDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude dairy'**
+  String get skinExcludeDairy;
+
+  /// No description provided for @skinExcludeTreeNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude tree nuts'**
+  String get skinExcludeTreeNuts;
+
+  /// No description provided for @skinCheckedExclusions.
+  ///
+  /// In en, this message translates to:
+  /// **'Only foods reviewed for every selected exclusion are shown.'**
+  String get skinCheckedExclusions;
+
+  /// No description provided for @skinPauseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'If a product is irritating your skin, stop using it and gently rinse it off. Seek medical advice for a severe or persistent reaction. If you have trouble breathing or throat swelling, contact local emergency services. Pausing this step removes it from future reminders.'**
+  String get skinPauseConfirm;
+
+  /// No description provided for @skinSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by title'**
+  String get skinSortName;
+
+  /// No description provided for @skinUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsure'**
+  String get skinUnsure;
+
+  /// No description provided for @skinUnder18.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18'**
+  String get skinUnder18;
+
+  /// No description provided for @skinSavePlanTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a Nutrition template'**
+  String get skinSavePlanTemplate;
+
+  /// No description provided for @skinSavePlanTemplateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this reviewed day to Meal Plans? It will not be assigned to a weekday or written to your food diary.'**
+  String get skinSavePlanTemplateBody;
+
+  /// No description provided for @skinWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get skinWatch;
+
+  /// No description provided for @skinRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get skinRead;
+
+  /// No description provided for @skinGuideMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Do'**
+  String get skinGuideMode;
+
+  /// No description provided for @skinDeleteRoutineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your routine and turn off its reminders? Completion history is kept.'**
+  String get skinDeleteRoutineBody;
+
+  /// No description provided for @skinTopicalUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Topical use'**
+  String get skinTopicalUse;
+
+  /// No description provided for @skinEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get skinEquipment;
+
+  /// No description provided for @skinStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get skinStorage;
+
+  /// No description provided for @skinSubstitutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitutions'**
+  String get skinSubstitutions;
+
+  /// No description provided for @skinEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence and review'**
+  String get skinEvidence;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

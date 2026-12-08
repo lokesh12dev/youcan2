@@ -1,6 +1,5 @@
 {
   "@@locale": "bn",
-
   "languageName": "বাংলা",
   "vsLastMonthLabel": "গত মাসের তুলনায় {pct}%",
   "levelStreakLabel": "লেভেল {level} · {streak}",
@@ -281,7 +280,6 @@
   "measureChest": "বুক",
   "measureArm": "বাহু",
   "measureForearm": "বাহুর নিচের অংশ",
-
   "measureWaist": "কোমর",
   "measureHips": "নিতম্ব",
   "measureThigh": "উরু",
@@ -561,7 +559,6 @@
   "onbGoalTitle": "কত ঘন ঘন ট্রেনিং করো?",
   "onbGoalWhy": "তোমার সাপ্তাহিক লক্ষ্যের রিং ঠিক করে। সৎ থাকো, উচ্চাকাঙ্ক্ষী নয়।",
   "perWeek": "{n, plural, one{সপ্তাহে {n}টি সেশন} other{সপ্তাহে {n}টি সেশন}}",
-
   "onbUnitsTitle": "কিলো না পাউন্ড?",
   "next": "পরের",
   "back": "পেছনে",
@@ -842,7 +839,6 @@
   "timeOnly": "শুধু সময়",
   "autoValue": "অটো",
   "clearPlan": "প্ল্যান মুছে ফেলো",
-
   "shareRoutine": "রুটিন শেয়ার করো",
   "shareWeek": "আমার সপ্তাহ শেয়ার করো",
   "shareWeekHint": "তোমার সব রুটিন আর প্রতিটার দিন।",
@@ -1123,7 +1119,6 @@
   "removeSupplementBody": "যে দিনগুলো খাওয়া বলে চিহ্নিত করেছিলে সেগুলোও যাবে।",
   "suppCreatine": "ক্রিয়েটিন",
   "suppVitaminD": "ভিটামিন D",
-
   "suppOmega3": "ওমেগা-3",
   "suppMagnesium": "ম্যাগনেসিয়াম",
   "suppMultivitamin": "মাল্টিভিটামিন",
@@ -1404,7 +1399,6 @@
   "dishNew": "আমার পদ বানাও",
   "dishNewHint": "উপকরণ আর পরিমাণ বেছে নাও, সেভ করো আর এক ট্যাপে লেখো।",
   "dishEdit": "পদ বদলাও",
-
   "dishNameHint": "যেমন মায়ের ডাল",
   "dishIngredients": "উপকরণ",
   "dishEmptyHint": "এতে যা যায় তা সাধারণত যতটা খাও সেই পরিমাণে যোগ করো।",
@@ -1685,7 +1679,6 @@
   "addedToRoutine": "যোগ হয়েছে",
   "addShort": "যোগ করো",
   "allTimeLifted": "তোলা",
-
   "pctBodyweight": "% শরীরের ওজন",
   "ofBodyweight": "তোমার শরীরের ওজনের",
   "recoveryStateMid": "রিকভার হচ্ছে",
@@ -1966,7 +1959,6 @@
   "recapGo": "চলো",
   "recapEmpty": "{month}-এ এখনও কোনো ওয়ার্কআউট নেই। তোমার প্রথমটাই এটা খুলবে।",
   "recapClose": "বন্ধ করো",
-
   "recapShare": "শেয়ার করো",
   "recapWorkoutsKicker": "এই মাসে তুমি ট্রেন করেছ",
   "recapWorkouts": "{n, plural, =1{ওয়ার্কআউট} other{ওয়ার্কআউট}}",
@@ -2241,10 +2233,8 @@
   "webPhoneOffHow": "চালু করতে সার্ভারের .env ফাইল থেকে YOUCAN_SYNC=off সরাও আর রিস্টার্ট করো।",
   "webPhoneDevices": "{n, plural, =0{এখনও কোনো ফোন সিঙ্ক হয়নি} =1{1টি ফোন সিঙ্ক হয়েছে} other{{n}টি ফোন সিঙ্ক হয়েছে}}",
   "webPhoneError": "ফোল্ডার পড়া গেল না: {error}",
-
   "duplicateExercise": "ডুপ্লিকেট",
   "exerciseCopyName": "{name} (কপি)",
-
   "appIcon": "অ্যাপ আইকন",
   "appIconColors": "রং",
   "appIconDefault": "আসল",
@@ -2307,7 +2297,6 @@
   "routineNotesAdded": "রুটিন নোট যোগ হয়েছে",
   "todayNotNow": "এখন না",
   "todayRestBody": "বিশ্রামও প্ল্যানের অংশ। রিকভারির সময় পেশি বাড়ে।",
-
   "webSignOut": "সাইন আউট",
   "wearSyncTitle": "ফোন",
   "wearSyncNever": "এখনও সিঙ্ক হয়নি",
@@ -2394,7 +2383,6 @@
   "watchLast": "{when} সিঙ্ক হয়েছে।",
   "watchLastWith": "{name}-এর সাথে {when} সিঙ্ক হয়েছে।",
   "watchTip": "বেটা: এখনও সব ঘড়িতে পরীক্ষা হয়নি। কাজ না করলে GitHub-এ জানান।",
-
   "bfAbdomen": "পেট (নাভির উচ্চতায়)",
   "bfHipWide": "নিতম্ব (সবচেয়ে চওড়া জায়গা)",
   "bfNeckBelow": "ঘাড় (কণ্ঠার নিচে)",
@@ -2426,7 +2414,6 @@
   "qsTitle": "কুইক সেটিংস টাইল",
   "qsToday": "আজকের ওয়ার্কআউট",
   "qsTodayHint": "NFC স্টিকারের মতো: আজ যা ঠিক করা আছে তা খোলে",
-
   "jumpSet": "জাম্প সেট",
   "jumpSetHint": "প্রতিটি যুক্ত ব্যায়ামের পরেও বিশ্রাম নিন, তারপর পরেরটিতে যান।",
   "jumpSetLink": "জাম্প সেট বানান",
@@ -2594,5 +2581,6 @@
   "dayTapHint": "ঠিক করতে কোনো ব্যায়াম বা সময়ে ট্যাপ করুন।",
   "forgotEndTitle": "শেষ করতে ভুলে গেছেন?",
   "forgotEndBody": "আপনার শেষ সেট ছিল {time}-এ। যদি সেখানেই থেমে থাকেন, সময়কাল ঠিক রাখতে ওয়ার্কআউট ওই সময়েই শেষ করুন।",
-  "forgotEndAction": "{time}-এ শেষ করুন"
+  "forgotEndAction": "{time}-এ শেষ করুন",
+  "connect": "Connect"
 }

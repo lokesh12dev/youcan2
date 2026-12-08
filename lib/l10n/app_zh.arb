@@ -1520,7 +1520,6 @@
   "momentsDays": "有照片的天数",
   "awardsPick": "选择显示在个人资料",
   "awardsPickHint": "点选你想在个人资料中展示的",
-
   "gymPassPicture": "保存一张二维码/条码照片",
   "gymPassPictureHint": "适用于应用读不出的码：以最高亮度显示你的照片",
   "gymPassPictureFormat": "照片",
@@ -1531,7 +1530,6 @@
   "rotatePhoto": "旋转",
   "cardioNoSets": "有氧不计入每周各肌群组数",
   "estOneRm": "估算 1RM",
-
   "newInWorkout": "本次训练新增",
   "newInWorkoutHint": "用刚做的组数把它加到{routine}。计划的其他部分不变。",
   "addedToRoutine": "已添加",
@@ -1604,7 +1602,6 @@
   "healthLinkDenied": "Health Connect没有授权",
   "healthOpenSettings": "打开",
   "hrMaxShort": "最高 {bpm}",
-
   "setNote": "本组备注",
   "setNoteHint": "握法、不适、管用的小技巧…",
   "setNoteLast": "上次:{note}",
@@ -1663,17 +1660,13 @@
   "circuitNoSteps": "至少添加一个动作",
   "circuitPrevious": "上一个",
   "circuitUpNext": "接下来",
-
   "onbHello": "你好,{name}",
   "onbPlaceHero": "个可做的动作",
-
   "settingsRests": "休息",
   "settingsDuring": "训练时",
   "settingsLook": "外观",
-
   "importCardTitle": "把你的训练记录搬过来",
   "importCardBody": "支持 Hevy、Strong、FitNotes 等",
-
   "homeCardsTitle": "首页卡片",
   "homeCardsHint": "开启的内容会显示在首页",
   "homeCardFocus": "今天",
@@ -1745,12 +1738,9 @@
   "reportSharePdf": "分享 PDF",
   "reportShareCsv": "导出 CSV",
   "reportShareCsvBoth": "导出 CSV（训练与营养）",
-
   "newExerciseHint": "只需填写名称。其他信息有帮助，也可以以后再加。",
-
   "supportThanksTitle": "谢谢你在这里 🤍",
   "supportThanksBody": "YouCan 永远免费，没有广告，也没有任何隐藏收费。\n\n如果它对你的训练有帮助，请我喝杯咖啡会让我开心一整天 ☕\n如果不方便也没关系：在 GitHub 上点一颗星也一样 ⭐",
-
   "recapPull": "继续下拉查看你的{month}",
   "recapRelease": "松手",
   "recapHi": "你好，{name}",
@@ -1826,7 +1816,6 @@
   "recapFoodWaterLabel": "饮水/天",
   "recapFoodTimes": "{n, plural, other{{n}天}}",
   "recapFoodStarKicker": "本月食物",
-
   "quickAddAmount": "吃了多少",
   "dishArchive": "归档",
   "dishUnarchive": "恢复",
@@ -2244,10 +2233,8 @@
   "webPhoneOffHow": "要开启，请从服务器的 .env 文件中删除 YOUCAN_SYNC=off 并重启。",
   "webPhoneDevices": "{n, plural, =0{还没有手机同步过} other{已同步 {n} 台手机}}",
   "webPhoneError": "无法读取文件夹：{error}",
-
   "duplicateExercise": "复制",
   "exerciseCopyName": "{name}（副本）",
-
   "appIcon": "应用图标",
   "appIconColors": "颜色",
   "appIconDefault": "原版",
@@ -2310,7 +2297,6 @@
   "routineNotesAdded": "已添加训练计划备注",
   "todayNotNow": "以后再说",
   "todayRestBody": "休息也是计划的一部分。肌肉在你恢复时生长。",
-
   "webSignOut": "退出登录",
   "wearSyncTitle": "手机",
   "wearSyncNever": "尚未同步",
@@ -2397,7 +2383,6 @@
   "watchLast": "已于 {when} 同步。",
   "watchLastWith": "已于 {when} 与 {name} 同步。",
   "watchTip": "测试版：还没在所有手表上试过。如有问题，请在 GitHub 上告诉我们。",
-
   "bfAbdomen": "腹围（肚脐高度）",
   "bfHipWide": "臀围（最宽处）",
   "bfNeckBelow": "颈围（喉结下方）",
@@ -2429,7 +2414,6 @@
   "qsTitle": "快捷设置磁贴",
   "qsToday": "今天的训练",
   "qsTodayHint": "和 NFC 贴纸一样：打开今天的安排",
-
   "jumpSet": "跳组",
   "jumpSetHint": "每个串联动作之后也休息，然后再做下一个。",
   "jumpSetLink": "设为跳组",
@@ -2597,5 +2581,6 @@
   "dayTapHint": "点按动作或时间即可修改。",
   "forgotEndTitle": "忘记结束了？",
   "forgotEndBody": "你的最后一组在 {time}。如果你在那时就停了，请在那个时间结束训练，这样时长才正确。",
-  "forgotEndAction": "在 {time} 结束"
+  "forgotEndAction": "在 {time} 结束",
+  "connect": "Connect"
 }

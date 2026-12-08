@@ -2861,6 +2861,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importRoutines => 'Імпортувати програми';
 
   @override
+  String get connectTitle => 'YouCan Connect';
+
+  @override
+  String get connectSettingsSubtitle => 'Private coaching and trainer workspace';
+
+  @override
   String get importPasteHint => 'Вставте програму сюди: поширену з YouCan, відповідь ШІ, JSON або CSV.';
 
   @override
@@ -9600,4 +9606,803 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get progLevelMasteredBody => 'Top-level targets met. Keep building clean reps or add resistance.';
+
+  @override
+  String get scanBarcodeTitle => 'Scan barcode';
+
+  @override
+  String get scanBarcodeHint => 'Point the camera at a product barcode. Works best in good light.';
+
+  @override
+  String get scanErrorTitle => 'Cannot access camera';
+
+  @override
+  String get scanErrorGeneric => 'Please check camera permissions in settings.';
+
+  @override
+  String get torchOn => 'Torch on';
+
+  @override
+  String get torchOff => 'Torch off';
+
+  @override
+  String get scanFromGallery => 'From gallery';
+
+  @override
+  String get scanGalleryNotImplemented => 'Gallery scanning coming soon.';
+
+  @override
+  String get manualBarcodeTitle => 'Enter barcode manually';
+
+  @override
+  String get barcodeLabel => 'Barcode';
+
+  @override
+  String get barcodeHint => 'EAN-13, EAN-8, UPC-A or UPC-E';
+
+  @override
+  String get barcodeInvalid => 'Invalid barcode. Check digits and check digit.';
+
+  @override
+  String get lookup => 'Look up';
+
+  @override
+  String get scannerHistoryTitle => 'Scan history';
+
+  @override
+  String get scannerHistoryEmpty => 'No scanned products yet.';
+
+  @override
+  String get loggedFood => 'Logged';
+
+  @override
+  String get skinNutrition => 'Skin & Nutrition';
+
+  @override
+  String get connect => 'Connect';
+
+  @override
+  String get log => 'Log';
+
+  @override
+  String get skinNoSavedGuidesYet => 'No saved guides yet';
+
+  @override
+  String get skinBuildRoutine => 'Build my routine';
+
+  @override
+  String get skinDailyCareTagline => 'Your daily care, made personal.';
+
+  @override
+  String get skinStartAssessment => 'Start assessment';
+
+  @override
+  String get skinTodayRoutine => 'Your routine today';
+
+  @override
+  String get skinStartLearning => 'Start here';
+
+  @override
+  String get skinBrowseTopics => 'Explore by topic';
+
+  @override
+  String get skinReferenceArticle => 'Reference article';
+
+  @override
+  String get skinReferenceScope =>
+      'General education based on public guidance. It is not a personal recommendation.';
+
+  @override
+  String get skinSourceOpenFailed => 'Couldn’t open the source.';
+
+  @override
+  String get skinSkipAssessment => 'Skip assessment';
+
+  @override
+  String get skinSkipQuestion => 'Skip this question';
+
+  @override
+  String get skinSkinTypeHelp => 'Not sure? Read about daily care';
+
+  @override
+  String get skinManualRoutineTitle => 'Make your own checklist';
+
+  @override
+  String get skinManualRoutineBody =>
+      'A reviewed recommendation isn’t available for these answers. Add an AM or PM step you already do and YouCan will help you track it.';
+
+  @override
+  String get skinOwnMorning => 'Your morning step';
+
+  @override
+  String get skinOwnEvening => 'Your evening step';
+
+  @override
+  String get skinSelfChosenStep => 'A step you chose to track.';
+
+  @override
+  String get skinRoutineSaveFailed => 'Couldn’t save the routine. Please try again.';
+
+  @override
+  String get skinResetFilters => 'Reset filters';
+
+  @override
+  String get skinNoStepsThisPeriod =>
+      'There are no steps for this time of day. Switch periods or edit your routine.';
+
+  @override
+  String get skinComfortable => 'Comfortable';
+
+  @override
+  String get skinEditRoutine => 'Edit routine';
+
+  @override
+  String get skinBuildRoutineHint =>
+      'Answer optional questions or make a checklist of the care you already do.';
+
+  @override
+  String get skinEditRoutineHint => 'Adjust your routine preferences.';
+
+  @override
+  String get skinNoRoutineYet => 'No routine created yet';
+
+  @override
+  String get skinBuildMyRoutineButton => 'Build my routine';
+
+  @override
+  String get skinDailyRoutines => 'Daily Routines';
+
+  @override
+  String get skinFoodRecipes => 'Food Recipes';
+
+  @override
+  String get skinGlowDrinks => 'Glow Drinks';
+
+  @override
+  String get skinDietPlans => 'Diet Plans';
+
+  @override
+  String get skinHomemadeFaceMasks => 'Homemade Face Masks';
+
+  @override
+  String get skinCommercialFaceMasks => 'Commercial Face Masks';
+
+  @override
+  String get skinSkincareProducts => 'Skincare Products';
+
+  @override
+  String get skinIngredientLibrary => 'Ingredient Library';
+
+  @override
+  String get guide => 'Guide';
+
+  @override
+  String lessonPlural(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n guides', one: '1 guide');
+    return '$_temp0';
+  }
+
+  @override
+  String get guides => 'Guides';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get video => 'Video';
+
+  @override
+  String get readable => 'Readable';
+
+  @override
+  String get caution => 'Caution';
+
+  @override
+  String get coachingExcluded => 'Not for coaching';
+
+  @override
+  String get chapter => 'Chapter';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get ingredientsAndAmounts => 'Ingredients and amounts';
+
+  @override
+  String get nutritionPer100g => 'Per 100g';
+
+  @override
+  String get nutritionPerServing => 'Per serving';
+
+  @override
+  String get minutesShort => 'min';
+
+  @override
+  String get tooLong => 'Too long';
+
+  @override
+  String get skipToday => 'Skip today';
+
+  @override
+  String get irritation => 'I had irritation';
+
+  @override
+  String get completedToday => 'Completed today';
+
+  @override
+  String get skippedToday => 'Skipped today';
+
+  @override
+  String get completion => 'Completion';
+
+  @override
+  String get continueWhereLeftOff => 'Continue where you left off';
+
+  @override
+  String get savedGuides => 'Saved guides';
+
+  @override
+  String get noSavedGuidesYet => 'No saved guides yet';
+
+  @override
+  String get saveGuidesToFindThemHere => 'Save a recipe or everyday guide to find it here again.';
+
+  @override
+  String get buildRoutine => 'Build routine';
+
+  @override
+  String get setupSkinType => 'Skin type';
+
+  @override
+  String get setupSensitivity => 'Sensitivity';
+
+  @override
+  String get setupAgeRange => 'Age range';
+
+  @override
+  String get setupTimeBudget => 'Time budget';
+
+  @override
+  String get setupDietaryRestrictions => 'Dietary restrictions';
+
+  @override
+  String get setupAllergies => 'Allergies';
+
+  @override
+  String get setupComplete => 'Setup complete';
+
+  @override
+  String get setupPreview => 'Preview routine';
+
+  @override
+  String get setupSaveRoutine => 'Save routine';
+
+  @override
+  String get skinRoutineTooLong => 'This routine is too long for your time budget';
+
+  @override
+  String get skinRoutinePreview => 'Preview routine';
+
+  @override
+  String skinRoutineBasedOn(Object budget) {
+    return 'Based on your $budget minutes';
+  }
+
+  @override
+  String get buildMyRoutine => 'Build my routine';
+
+  @override
+  String get editRoutine => 'Edit routine';
+
+  @override
+  String get buildRoutineHint => 'Answer a few questions and preview your daily skin care routine.';
+
+  @override
+  String get editRoutineHint => 'Adjust your routine preferences.';
+
+  @override
+  String get noRoutineYet => 'No routine created yet';
+
+  @override
+  String get buildYourFirstRoutine => 'Answer a few questions to build your daily routine.';
+
+  @override
+  String get buildMyRoutineButton => 'Build my routine';
+
+  @override
+  String get skinComplete => 'Completed today';
+
+  @override
+  String get skinSkipped => 'Skipped today';
+
+  @override
+  String get skinCompletion => 'Completion';
+
+  @override
+  String get skinContinueWhereLeftOff => 'Continue where you left off';
+
+  @override
+  String get skinSavedForLater => 'Saved';
+
+  @override
+  String get skinLessonNotFound => 'Guide not found';
+
+  @override
+  String get skinIngredientsAndAmounts => 'Ingredients and amounts';
+
+  @override
+  String get skinSearchHint => 'Search the catalog';
+
+  @override
+  String get skinRoutineCategoryNote => 'Morning and evening care';
+
+  @override
+  String get skinFoodCategoryNote => 'Ingredients and guided steps';
+
+  @override
+  String get skinDrinkCategoryNote => 'Infusions, juices and blends';
+
+  @override
+  String get skinNoResults => 'No guides match';
+
+  @override
+  String get skinNoResultsHint => 'Try a related ingredient or clear the search.';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get skinIngredients => 'Ingredients';
+
+  @override
+  String get skinNoReviewedContent => 'No reviewed content available yet';
+
+  @override
+  String get skinNoGuidesYet => 'No guides available in this category';
+
+  @override
+  String get skinInternalOnly =>
+      'Internal records are not published. This content is for development/testing only.';
+
+  @override
+  String get skinMediaUnavailable => 'Media unavailable';
+
+  @override
+  String get skinMediaUnavailableSub => 'This guide is available in written form only.';
+
+  @override
+  String get skinSafetyBlocked =>
+      'This guide has safety restrictions and cannot be used in coaching routines.';
+
+  @override
+  String get skinMediaUnavailableTitle => 'Video unavailable';
+
+  @override
+  String get skinFeedbackTitle => 'Send feedback';
+
+  @override
+  String get skinSkipDay => 'Skip today';
+
+  @override
+  String get skinPaused => 'Paused · Excluded from reminders';
+
+  @override
+  String get step => 'Step';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get skinSavedAndResume => 'Saved & resume';
+
+  @override
+  String get skinSavedGuides => 'Saved guides';
+
+  @override
+  String get skinNutritionSubtitle => 'Explore guides and routines for healthy skin and balanced nutrition';
+
+  @override
+  String get skinExplore => 'Explore';
+
+  @override
+  String get skinExploreHint => 'Browse categories and search guides';
+
+  @override
+  String get skinMyRoutine => 'My Routine';
+
+  @override
+  String get skinSaved => 'Saved';
+
+  @override
+  String get scale => 'Scale';
+
+  @override
+  String get logFeatureComingSoon => 'Log feature coming soon';
+
+  @override
+  String get lessonNotFound => 'Guide not found';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get logServing => 'Log serving';
+
+  @override
+  String get stepOf => 'of';
+
+  @override
+  String get myRoutine => 'My Routine';
+
+  @override
+  String get skipped => 'Skipped';
+
+  @override
+  String get exploreGuides => 'Explore guides';
+
+  @override
+  String get skinSearchStart => 'Start typing to search guides, recipes, or ingredients';
+
+  @override
+  String get setupStep => 'Step';
+
+  @override
+  String get setupSkip => 'Skip';
+
+  @override
+  String get setupSkinTypeHint => 'Helps filter education for your skin';
+
+  @override
+  String get setupSensitivityHint => 'How your skin reacts to new products';
+
+  @override
+  String get setupAgeRangeHint => 'Provider-neutral age bracket';
+
+  @override
+  String get setupMorningBudget => 'Morning time budget';
+
+  @override
+  String get setupEveningBudget => 'Evening time budget';
+
+  @override
+  String get setupMinutesBudget => 'Minutes you want to spend';
+
+  @override
+  String get skinTypeNormal => 'Normal';
+
+  @override
+  String get skinTypeNormalHint => 'Balanced, few concerns';
+
+  @override
+  String get skinTypeDry => 'Dry';
+
+  @override
+  String get skinTypeDryHint => 'Often feels tight or flaky';
+
+  @override
+  String get skinTypeOily => 'Oily';
+
+  @override
+  String get skinTypeOilyHint => 'Shine, visible pores';
+
+  @override
+  String get skinTypeCombination => 'Combination';
+
+  @override
+  String get skinTypeCombinationHint => 'Oily T-zone, dry cheeks';
+
+  @override
+  String get skinTypeSensitive => 'Sensitive';
+
+  @override
+  String get skinTypeSensitiveHint => 'Reacts easily to products';
+
+  @override
+  String get sensitivityNone => 'None';
+
+  @override
+  String get sensitivityNoneHint => 'Rarely react to products';
+
+  @override
+  String get sensitivityMild => 'Mild';
+
+  @override
+  String get sensitivityMildHint => 'Sometimes sting or redden';
+
+  @override
+  String get sensitivityReactive => 'Reactive';
+
+  @override
+  String get sensitivityReactiveHint => 'Often react, need fragrance-free';
+
+  @override
+  String get skinLogServingTitle => 'Log to Nutrition';
+
+  @override
+  String get skinPortion => 'Portion';
+
+  @override
+  String get skinNutritionPreview => 'Nutrition preview';
+
+  @override
+  String get skinMeal => 'Meal';
+
+  @override
+  String get skinLogDate => 'Date';
+
+  @override
+  String get skinPortionBasis =>
+      'Basis: measured edible grams scaled from FoodLibrary values per 100 g. Missing values stay unknown, not zero.';
+
+  @override
+  String get skinConfirmLog => 'Confirm log';
+
+  @override
+  String get skinServingLogged => 'Serving logged';
+
+  @override
+  String get skinViewLog => 'View log';
+
+  @override
+  String get skinLogging => 'Logging…';
+
+  @override
+  String get skinLogUnavailableReason =>
+      'This guide has no verified yield, portion or cooking-fat measurement, so scaling and logging are disabled.';
+
+  @override
+  String get skinLogRemoved => 'Removed from Nutrition';
+
+  @override
+  String get skinIngredientLibraryNote =>
+      'Edible and topical uses are separate. A mention in a source does not establish safety, efficacy, or a topical use.';
+
+  @override
+  String get skinAlsoKnownAs => 'Also known as';
+
+  @override
+  String get skinLinkedGuides => 'Guides using this';
+
+  @override
+  String get skinNoLinkedGuides => 'No reviewed guide links this ingredient yet.';
+
+  @override
+  String get skinFoundInProducts => 'Found in these example profiles';
+
+  @override
+  String get skinNoProducts => 'No example product profile lists this ingredient.';
+
+  @override
+  String get skinProductShelfNote =>
+      'Representative profiles for reading labels and directions. These are not brand listings, reviews, or recommendations.';
+
+  @override
+  String get skinExampleProfile => 'Example profile';
+
+  @override
+  String get skinNotARecommendation =>
+      'This is a representative example, not a real product listing, review, or recommendation. Always read the actual label and patch test.';
+
+  @override
+  String get skinLabelIngredients => 'Label ingredients';
+
+  @override
+  String get skinLabelDirections => 'Label directions';
+
+  @override
+  String get skinAllergens => 'Allergens';
+
+  @override
+  String get skinNoneListed => 'None listed in this example';
+
+  @override
+  String get skinFragranceFree => 'Fragrance-free';
+
+  @override
+  String get skinEssentialOilFree => 'Essential-oil-free';
+
+  @override
+  String get skinIngredientNotFound => 'Ingredient not found';
+
+  @override
+  String get skinProductNotFound => 'Product profile not found';
+
+  @override
+  String get skinNoNutritionLink => 'No verified FoodLibrary record is linked to this ingredient.';
+
+  @override
+  String get skinNutritionSource =>
+      'FoodLibrary values per 100 g. This is not a recipe or a portion recommendation.';
+
+  @override
+  String get skinProductMask => 'Mask';
+
+  @override
+  String get skinProductCleanser => 'Cleanser';
+
+  @override
+  String get skinProductMoisturizer => 'Moisturizer';
+
+  @override
+  String get skinProductSunscreen => 'Sunscreen';
+
+  @override
+  String get skinRoutineReminders => 'Routine reminders';
+
+  @override
+  String get skinReminderSheetNote =>
+      'One reminder per period. Steps you pause or finish are not mentioned in the notification body.';
+
+  @override
+  String get skinReminderMorning => 'Morning reminder';
+
+  @override
+  String get skinReminderEvening => 'Evening reminder';
+
+  @override
+  String get skinReminderAt => 'Remind me at';
+
+  @override
+  String get skinReminderSaved => 'Reminder saved';
+
+  @override
+  String get skinReminderOff => 'Reminder off';
+
+  @override
+  String get skinReminderPermission =>
+      'Notifications are not allowed on this device. Enable them in system settings.';
+
+  @override
+  String get skinReminderNoRoutine => 'Create a routine before setting reminders.';
+
+  @override
+  String get skinReminderMorningBody => 'Your morning skin routine is waiting.';
+
+  @override
+  String get skinReminderEveningBody => 'Your evening skin routine is waiting.';
+
+  @override
+  String get skinReminderChannel => 'Skin routine';
+
+  @override
+  String get skinReminderChannelWhy => 'A gentle reminder for your morning or evening routine.';
+
+  @override
+  String get skinFeedbackRecorded => 'Feedback saved locally';
+
+  @override
+  String get feedback => 'Feedback';
+
+  @override
+  String skinReviewedEntries(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reviewed entries',
+      one: '1 reviewed entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skinClearPrivate => 'Clear Skin & Nutrition data';
+
+  @override
+  String get skinClearPrivateBody =>
+      'Remove your routine, reminders, saved guides, activity and preferences on this device? Confirmed food diary entries are kept.';
+
+  @override
+  String get skinSessionOnly => 'On the web, routine and saved guide activity last only for this session.';
+
+  @override
+  String get skinNoRoutineSteps => 'There are no reviewed steps available to build a routine yet.';
+
+  @override
+  String get skinReminderNeutral => 'Routine reminder';
+
+  @override
+  String get skinExportPrivate => 'Export Skin & Nutrition data';
+
+  @override
+  String get skinExportBody =>
+      'This separate file includes your routine, preferences and private activity. Choose where to save it.';
+
+  @override
+  String get skinChapterList => 'Chapters';
+
+  @override
+  String get skinPlaybackSpeed => 'Playback speed';
+
+  @override
+  String get skinRetry => 'Try again';
+
+  @override
+  String get skinPause => 'Pause';
+
+  @override
+  String get skinPlay => 'Play';
+
+  @override
+  String get skinCaptions => 'Captions';
+
+  @override
+  String get skinTranscript => 'Descriptive transcript';
+
+  @override
+  String get skinFullscreen => 'Full screen';
+
+  @override
+  String get skinOpenNutritionSettings => 'Open Settings to enable the Nutrition diary';
+
+  @override
+  String skinRevision(int n) {
+    return 'Revision $n';
+  }
+
+  @override
+  String get skinExcludeWheat => 'Exclude wheat';
+
+  @override
+  String get skinExcludeDairy => 'Exclude dairy';
+
+  @override
+  String get skinExcludeTreeNuts => 'Exclude tree nuts';
+
+  @override
+  String get skinCheckedExclusions => 'Only foods reviewed for every selected exclusion are shown.';
+
+  @override
+  String get skinPauseConfirm =>
+      'If a product is irritating your skin, stop using it and gently rinse it off. Seek medical advice for a severe or persistent reaction. If you have trouble breathing or throat swelling, contact local emergency services. Pausing this step removes it from future reminders.';
+
+  @override
+  String get skinSortName => 'Sort by title';
+
+  @override
+  String get skinUnsure => 'Unsure';
+
+  @override
+  String get skinUnder18 => 'Under 18';
+
+  @override
+  String get skinSavePlanTemplate => 'Save as a Nutrition template';
+
+  @override
+  String get skinSavePlanTemplateBody =>
+      'Save this reviewed day to Meal Plans? It will not be assigned to a weekday or written to your food diary.';
+
+  @override
+  String get skinWatch => 'Watch';
+
+  @override
+  String get skinRead => 'Read';
+
+  @override
+  String get skinGuideMode => 'Do';
+
+  @override
+  String get skinDeleteRoutineBody =>
+      'Delete your routine and turn off its reminders? Completion history is kept.';
+
+  @override
+  String get skinTopicalUse => 'Topical use';
+
+  @override
+  String get skinEquipment => 'Equipment';
+
+  @override
+  String get skinStorage => 'Storage';
+
+  @override
+  String get skinSubstitutions => 'Substitutions';
+
+  @override
+  String get skinEvidence => 'Evidence and review';
 }

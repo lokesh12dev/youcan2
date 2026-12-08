@@ -34,6 +34,27 @@ class _SearchBar extends StatelessWidget {
       ),
       const SizedBox(width: 10),
       RoundAction(
+        label: t.scanBarcodeTitle,
+        size: 52,
+        onTap: () async {
+          final barcode = await showBarcodeScanner(context);
+          if (barcode != null && context.mounted) {
+            final cache = await FoodScannerCache.create();
+            final service = FoodScannerService(cache: cache);
+            try {
+              final product = await service.lookup(barcode);
+              if (context.mounted) {
+                await showScannedProductSheet(context, product, fit.defaultMeal);
+              }
+            } finally {
+              service.dispose();
+            }
+          }
+        },
+        child: Icon(PhosphorIconsBold.qrCode, size: 20, color: gc.text),
+      ),
+      const SizedBox(width: 8),
+      RoundAction(
         label: t.newFood,
         size: 52,
         onTap: () => showFoodEditor(context),

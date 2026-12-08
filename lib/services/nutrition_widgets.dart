@@ -26,9 +26,17 @@ class NutritionWidgets {
   static const levels = 48;
   static const kcalSize = Size(320, 150);
   static const _pendingKey = 'nutri_pending';
+  static const _appGroup = 'group.com.youcan.app';
   static const _route = MethodChannel('youcan/open');
   static const _device = MethodChannel('youcan/device');
   static String _signature = '';
+  static bool _groupReady = false;
+
+  static Future<void> ensureAppGroup() async {
+    if (kIsWeb || !Platform.isIOS || _groupReady) return;
+    await HomeWidget.setAppGroupId(_appGroup);
+    _groupReady = true;
+  }
 
   static String signature() {
     final today = DateTime.now();
@@ -68,6 +76,7 @@ class NutritionWidgets {
   static Future<void> takePending() async {
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return;
     try {
+      await ensureAppGroup();
       final raw = await HomeWidget.getWidgetData<String>(_pendingKey);
       if (raw == null || raw.isEmpty) return;
       await HomeWidget.saveWidgetData<String>(_pendingKey, '');

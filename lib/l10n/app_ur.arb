@@ -2233,10 +2233,8 @@
   "webPhoneOffHow": "آن کرنے کے لیے سرور کی ‎.env فائل سے YOUCAN_SYNC=off ہٹاؤ اور اسے دوبارہ شروع کرو۔",
   "webPhoneDevices": "{n, plural, =0{ابھی کوئی فون سنک نہیں ہوا} =1{1 فون سنک ہوا} other{{n} فون سنک ہوئے}}",
   "webPhoneError": "فولڈر نہیں پڑھا جا سکا: {error}",
-
   "duplicateExercise": "ڈپلیکیٹ کریں",
   "exerciseCopyName": "{name} (کاپی)",
-
   "appIcon": "ایپ کا آئیکن",
   "appIconColors": "رنگ",
   "appIconDefault": "اصل",
@@ -2299,7 +2297,6 @@
   "routineNotesAdded": "روٹین کے نوٹس شامل ہو گئے",
   "todayNotNow": "ابھی نہیں",
   "todayRestBody": "آرام بھی پلان کا حصہ ہے۔ ریکوری کے دوران پٹھے بڑھتے ہیں۔",
-
   "webSignOut": "سائن آؤٹ",
   "wearSyncTitle": "فون",
   "wearSyncNever": "ابھی ہم آہنگ نہیں ہوا",
@@ -2386,7 +2383,6 @@
   "watchLast": "ہم آہنگ ہوا {when}۔",
   "watchLastWith": "{name} سے ہم آہنگ ہوا {when}۔",
   "watchTip": "بیٹا: ابھی ہر گھڑی پر آزمایا نہیں گیا۔ اگر کام نہ کرے تو GitHub پر بتائیں۔",
-
   "bfAbdomen": "پیٹ (ناف کی سطح پر)",
   "bfHipWide": "کولہے (سب سے چوڑی جگہ)",
   "bfNeckBelow": "گردن (کنٹھ کے نیچے)",
@@ -2418,7 +2414,6 @@
   "qsTitle": "فوری ترتیبات کی ٹائلیں",
   "qsToday": "آج کی ورزش",
   "qsTodayHint": "NFC اسٹیکر کی طرح: آج جو طے ہے وہ کھولتا ہے",
-
   "jumpSet": "جمپ سیٹ",
   "jumpSetHint": "ہر جڑی ہوئی ورزش کے بعد بھی آرام کریں، پھر اگلی پر جائیں۔",
   "jumpSetLink": "جمپ سیٹ بنائیں",
@@ -2586,5 +2581,6 @@
   "dayTapHint": "درست کرنے کے لیے کسی ورزش یا وقت پر ٹیپ کریں۔",
   "forgotEndTitle": "ختم کرنا بھول گئے؟",
   "forgotEndBody": "آپ کا آخری سیٹ {time} پر تھا۔ اگر آپ وہیں رکے تھے تو ورزش اسی وقت ختم کریں تاکہ دورانیہ درست ہو۔",
-  "forgotEndAction": "{time} پر ختم کریں"
+  "forgotEndAction": "{time} پر ختم کریں",
+  "connect": "Connect"
 }

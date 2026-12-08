@@ -506,6 +506,51 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return e;
   }
 
+  /// Build an entry for a verified measured portion. The caller supplies a
+  /// stable [id] so retrying the same operation cannot log twice.
+  FoodEntry entryForPortion({
+    required String id,
+    required String name,
+    required Macros per,
+    required double grams,
+    Meal? meal,
+    DateTime? day,
+    bool liquid = false,
+  }) {
+    final today = _dayKey(DateTime.now());
+    final last = shiftDays(today, kNutritionDaysAhead);
+    var on = _dayKey(day ?? nutritionDay);
+    if (on.isAfter(last)) on = last;
+    return FoodEntry(
+      id: id,
+      at: _stampFor(on),
+      meal: meal ?? defaultMeal,
+      name: name.trim(),
+      servings: 1,
+      grams: grams <= 0 ? 0 : grams,
+      liquid: liquid,
+      per: per,
+    );
+  }
+
+  /// Log a fully built entry. Idempotent by [FoodEntry.id]: a double tap or a
+  /// retry returns the existing entry instead of adding a second one. An
+  /// intentional second serving needs a new id from a new confirmation.
+  FoodEntry? logFoodEntry(FoodEntry entry) {
+    if (entry.id.isEmpty || entry.name.trim().isEmpty || entry.per.isEmpty ||
+        !entry.grams.isFinite || entry.grams <= 0) {
+      return null;
+    }
+    for (final e in foodLog) {
+      if (e.id == entry.id) return e;
+    }
+    foodLog.add(entry);
+    _batchTake(entry.foodId, entry.totalGrams);
+    persistNow();
+    notifyListeners();
+    return entry;
+  }
+
   List<FoodEntry> logEntries(Iterable<FoodEntry> items, Meal meal) => _logCopies(items, meal);
 
   ({int kcal, int protein, int carbs, int fat, int leftKcal, int leftProtein}) mealAiTargets(Meal meal, {required bool day}) {

@@ -14,7 +14,6 @@ class HomeWidgetBridge {
   HomeWidgetBridge._();
 
   static const _pkg = 'com.youcan.app';
-  static const appGroup = 'group.com.youcan.app';
   static const heatmapKey = 'heatmap_img';
   static const statsKey = 'stats_img';
   static const bodyKey = 'body_img';
@@ -29,7 +28,6 @@ class HomeWidgetBridge {
   static const bodyDays = 7;
   static bool get _ios => !kIsWeb && Platform.isIOS;
   static bool get _supported => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
-  static bool _groupReady = false;
   static Timer? _debounce;
   static Future<void>? _job;
   static String? _allPainted;
@@ -74,10 +72,7 @@ class HomeWidgetBridge {
       if (placed != null && placed.isEmpty) return;
       final installed = everyone ? null : placed;
       bool wants(String provider) => installed == null || installed.contains(provider);
-      if (_ios && !_groupReady) {
-        await HomeWidget.setAppGroupId(appGroup);
-        _groupReady = true;
-      }
+      await NutritionWidgets.ensureAppGroup();
       final pref = fit.themePref;
       final darkColors = pref == 'amoled' ? GymColors.amoled : GymColors.dark;
       final glass = fit.widgetGlass && !_ios;

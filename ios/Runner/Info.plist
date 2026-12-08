@@ -85,16 +85,20 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>FirebaseMessagingAutoInitEnabled</key>
+	<false/>
 	<key>NSHealthShareUsageDescription</key>
 	<string>YouCan reads your steps, sleep and heart data from Health to show them next to your training.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>YouCan saves your finished workouts to Health.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>YouCan uses the camera to take your progress photos.</string>
+	<string>YouCan uses the camera to take progress photos or share video in coaching calls you join.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>YouCan saves the cards you share to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>YouCan opens your photo library to pick progress photos, exercise media and backgrounds.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>YouCan uses your microphone for voice notes, exercise videos and coaching calls.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

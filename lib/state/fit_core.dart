@@ -287,6 +287,8 @@ abstract class FitCore extends ChangeNotifier {
 
   void goExercises() => _setRoute('exercises', reset: true);
 
+  void goConnect() => _setRoute('connect', reset: true);
+
   void goSettings() => _setRoute('settings', reset: true);
 
   void goPreferences() => pushRoute('preferences');

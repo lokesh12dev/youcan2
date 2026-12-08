@@ -28,6 +28,7 @@ import '../widgets/ui_kit.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
 import 'start_sheet.dart';
+import 'nutrition/skin_hub.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -54,6 +55,7 @@ class HomeScreen extends StatelessWidget {
               ScrollAway(radius: 26, child: _hero(context, gc)),
               const SizedBox(height: 14),
             ],
+            const _SkinHomeEntry(),
             if (fit.photoDue) ...[
               const SizedBox(height: 14),
               _away(_photoNudge(gc)),
@@ -84,6 +86,7 @@ class HomeScreen extends StatelessWidget {
       wraps.add(wrap);
     }
     if (hero) add(_hero(context, gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+    add(const _SkinHomeEntry(), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [
@@ -789,6 +792,27 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+class _SkinHomeEntry extends StatelessWidget {
+  const _SkinHomeEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: gc.bgRaised,
+      child: ListTile(
+        minTileHeight: 56,
+        leading: Icon(PhosphorIconsRegular.sparkle, color: gc.accent),
+        title: Text(t.skinNutrition, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),
+        subtitle: Text(t.skinDailyCareTagline),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context, rootNavigator: true).pushNamed(SkinHub.routeName),
+      ),
+    );
+  }
+}
+
 void showWeeklyGoalSheet(BuildContext context) {
   final gc = context.gc;
   showAppSheet<void>(
@@ -832,4 +856,3 @@ void showWeeklyGoalSheet(BuildContext context) {
     ),
   );
 }
-

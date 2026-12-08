@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tool_art.dart';
 import 'tool_detail_screen.dart';
+import 'nutrition/skin_hub.dart';
 import '../widgets/ui_kit.dart';
 
 class ToolsScreen extends StatelessWidget {
@@ -34,6 +35,15 @@ class ToolsScreen extends StatelessWidget {
               subtitle: t.calculatorsCount(kToolMeta.length),
             ),
             const SizedBox(height: 22),
+            ListTile(
+              leading: const Icon(Icons.spa_outlined),
+              title: Text(t.skinNutrition),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                settings: const RouteSettings(name: 'skin_hub'),
+                builder: (_) => const SkinHub(),
+              )),
+            ),
             if (wide)
               _desktop(gc, scale)
             else

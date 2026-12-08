@@ -1,0 +1,9 @@
+# Privacy verification
+
+- Skin state is isolated in `SkinState`, outside `FitState.toJson()`. Native prefs use separate `skin_*_v1` keys. Web initialization removes earlier Skin keys for the current prefs prefix and bypasses subsequent private writes.
+- `buildBackupZip` takes `fit.toJson()` and whitelisted application media. A regression test inserts a private marker, checks the shared JSON and actual backup archive, restores an old-format application backup without deleting the marker, then checks scoped deletion. Auto-backup shares the standard archive path. Cross-device runtime tests for Watch, MCP, phone sync and ServerLink have not been run.
+- The hub has separate, confirmed clear and export commands. Settings Delete all invokes the same wipe and cancels only the Skin notification IDs. The export contains private data and uses the existing platform share/download flow. This is a user-authorized plaintext export, outside normal backup.
+- Neutral reminder title has no step names, age, concerns, feedback or payload. Android/iOS schedule using a locally read time-zone identifier; the identifier is not added to the profile or exported. Runtime delivery, denial, DST and device travel were not established by the state test.
+- A diary entry is created only after explicit action for a verified recipe; it carries the food name, normal Nutrition data and a generic portion operation ID. No routine, feedback or playback progress is serialized into the entry.
+- Native platform backup behavior, background races and browser migration across inactive personas were not exercised. No external coach or upload was added.
+- Bundle audit (`~/YouCan-recovery/bundle-audit-final.json`): the ARM64 release APK, WebAssembly release and iOS Simulator bundle contain no matching hashes for any of the 110 held assets and no unexpected Flutter asset paths.

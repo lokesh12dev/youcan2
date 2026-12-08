@@ -1,9 +1,14 @@
+import 'dart:async';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import '../connect/connect_push.dart';
 import '../l10n/l10n.dart';
+import '../screens/nutrition/skin_hub.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -22,16 +27,22 @@ class YouCanApp extends StatefulWidget {
 
 class _YouCanAppState extends State<YouCanApp> {
   var _look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion);
+  final _navigator = GlobalKey<NavigatorState>();
+  StreamSubscription<RemoteMessage>? _push;
 
   @override
   void initState() {
     super.initState();
     fit.addListener(_watch);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _push = watchConnectPush(_navigator);
+    });
   }
 
   @override
   void dispose() {
     fit.removeListener(_watch);
+    unawaited(_push?.cancel());
     super.dispose();
   }
 
@@ -43,6 +54,7 @@ class _YouCanAppState extends State<YouCanApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+        navigatorKey: _navigator,
         title: 'YouCan',
         debugShowCheckedModeBanner: false,
         scrollBehavior: kIsWeb ? const _WebScroll() : null,
@@ -69,6 +81,7 @@ class _YouCanAppState extends State<YouCanApp> {
           );
         },
         home: const AppShell(),
+        routes: {SkinHub.routeName: (_) => const SkinHub()},
     );
   }
 }

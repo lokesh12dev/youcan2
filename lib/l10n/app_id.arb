@@ -1,6 +1,5 @@
 {
   "@@locale": "id",
-
   "languageName": "Bahasa Indonesia",
   "vsLastMonthLabel": "{pct}% vs bulan lalu",
   "levelStreakLabel": "Level {level} · {streak}",
@@ -281,7 +280,6 @@
   "measureChest": "Dada",
   "measureArm": "Lengan",
   "measureForearm": "Lengan bawah",
-
   "measureWaist": "Pinggang",
   "measureHips": "Pinggul",
   "measureThigh": "Paha",
@@ -561,7 +559,6 @@
   "onbGoalTitle": "Seberapa sering kamu latihan?",
   "onbGoalWhy": "Mengatur cincin target mingguanmu. Jujur saja, tidak perlu ambisius.",
   "perWeek": "{n, plural, other{{n} sesi seminggu}}",
-
   "onbUnitsTitle": "Kilo atau pon?",
   "next": "BERIKUTNYA",
   "back": "KEMBALI",
@@ -842,7 +839,6 @@
   "timeOnly": "Waktu saja",
   "autoValue": "Otomatis",
   "clearPlan": "Hapus rencana",
-
   "shareRoutine": "Bagikan rutinitas",
   "shareWeek": "Bagikan mingguku",
   "shareWeekHint": "Semua rutinitasmu dan hari masing-masing.",
@@ -1123,7 +1119,6 @@
   "removeSupplementBody": "Hari-hari yang kamu tandai sebagai diminum ikut terhapus.",
   "suppCreatine": "Kreatin",
   "suppVitaminD": "Vitamin D",
-
   "suppOmega3": "Omega-3",
   "suppMagnesium": "Magnesium",
   "suppMultivitamin": "Multivitamin",
@@ -1404,7 +1399,6 @@
   "dishNew": "Buat hidanganku",
   "dishNewHint": "Pilih bahan dan jumlahnya, simpan, lalu catat dengan satu ketukan.",
   "dishEdit": "Edit hidangan",
-
   "dishNameHint": "Mis. Lentil buatan ibu",
   "dishIngredients": "Bahan",
   "dishEmptyHint": "Tambahkan isinya dengan jumlah yang biasa kamu makan.",
@@ -1685,7 +1679,6 @@
   "addedToRoutine": "Ditambahkan",
   "addShort": "Tambah",
   "allTimeLifted": "DIANGKAT",
-
   "pctBodyweight": "% berat badan",
   "ofBodyweight": "dari berat badanmu",
   "recoveryStateMid": "Memulihkan",
@@ -1966,7 +1959,6 @@
   "recapGo": "Ayo",
   "recapEmpty": "Belum ada latihan di {month}. Latihan pertamamu membukanya.",
   "recapClose": "Tutup",
-
   "recapShare": "Bagikan",
   "recapWorkoutsKicker": "Bulan ini kamu latihan",
   "recapWorkouts": "{n, plural, other{latihan}}",
@@ -2241,10 +2233,8 @@
   "webPhoneOffHow": "Untuk menyalakannya, hapus YOUCAN_SYNC=off dari file .env server lalu mulai ulang.",
   "webPhoneDevices": "{n, plural, =0{Belum ada ponsel yang tersinkron} other{{n} ponsel tersinkron}}",
   "webPhoneError": "Folder tidak bisa dibaca: {error}",
-
   "duplicateExercise": "Duplikat",
   "exerciseCopyName": "{name} (salinan)",
-
   "appIcon": "Ikon aplikasi",
   "appIconColors": "Warna",
   "appIconDefault": "Asli",
@@ -2307,7 +2297,6 @@
   "routineNotesAdded": "Catatan rutinitas ditambahkan",
   "todayNotNow": "Nanti saja",
   "todayRestBody": "Istirahat juga bagian dari rencana. Ototmu tumbuh saat kamu pulih.",
-
   "webSignOut": "Keluar",
   "wearSyncTitle": "Ponsel",
   "wearSyncNever": "Belum disinkronkan",
@@ -2394,7 +2383,6 @@
   "watchLast": "Disinkronkan {when}.",
   "watchLastWith": "Disinkronkan dengan {name} {when}.",
   "watchTip": "Beta: belum diuji di semua jam. Jika gagal, beri tahu kami di GitHub.",
-
   "bfAbdomen": "Perut (setinggi pusar)",
   "bfHipWide": "Pinggul (bagian terlebar)",
   "bfNeckBelow": "Leher (di bawah jakun)",
@@ -2426,7 +2414,6 @@
   "qsTitle": "Ubin Setelan cepat",
   "qsToday": "Latihan hari ini",
   "qsTodayHint": "Seperti stiker NFC: membuka yang dijadwalkan hari ini",
-
   "jumpSet": "Set lompat",
   "jumpSetHint": "Istirahat juga setelah tiap latihan yang terhubung, lalu lanjut ke berikutnya.",
   "jumpSetLink": "Jadikan set lompat",
@@ -2594,5 +2581,6 @@
   "dayTapHint": "Ketuk latihan atau waktu untuk memperbaikinya.",
   "forgotEndTitle": "Lupa mengakhiri?",
   "forgotEndBody": "Set terakhirmu pukul {time}. Kalau kamu berhenti di situ, akhiri latihan pada jam itu agar durasinya benar.",
-  "forgotEndAction": "Akhiri pukul {time}"
+  "forgotEndAction": "Akhiri pukul {time}",
+  "connect": "Connect"
 }

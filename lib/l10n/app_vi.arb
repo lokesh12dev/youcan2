@@ -2560,7 +2560,6 @@
   "nutritionCopyFoodHint": "Các bữa ăn, thực phẩm, calo và dinh dưỡng đa lượng",
   "nutritionCopyAll": "Toàn bộ trong ngày",
   "nutritionCopyAllHint": "Bao gồm cả buổi tập, cân nặng và dữ liệu sức khỏe",
-
   "routineGroupHint": "Nhóm là một thư mục để sắp xếp các giáo án. Bài tập vẫn nằm trong giáo án.",
   "trendFullView": "Xem đầy đủ",
   "trendTop": "Hiệp nặng nhất",
@@ -2619,5 +2618,6 @@
   "progLevelReadyTitle": "Sẵn sàng lên {nextLevel}",
   "progLevelReadyBody": "Bạn đã đạt đủ mục tiêu của {currentLevel}. Hãy thử nâng cấp ở buổi tập tiếp theo.",
   "progLevelMasteredTitle": "Hoàn thành {level}",
-  "progLevelMasteredBody": "Bạn đã chạm mốc cấp cao nhất. Tiếp tục tăng số lần lặp chuẩn hoặc thêm tạ."
+  "progLevelMasteredBody": "Bạn đã chạm mốc cấp cao nhất. Tiếp tục tăng số lần lặp chuẩn hoặc thêm tạ.",
+  "connect": "Connect"
 }

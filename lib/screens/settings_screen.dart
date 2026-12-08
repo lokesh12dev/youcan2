@@ -7,6 +7,8 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../connect/connect_entry.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:image_picker/image_picker.dart';
@@ -32,6 +34,7 @@ import '../services/rest_alarm.dart';
 import '../services/sqlite_reader.dart';
 import '../services/workout_import.dart';
 import '../state/fit_state.dart';
+import '../state/skin_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../services/app_icon.dart';
@@ -1436,6 +1439,7 @@ class SettingsScreen extends StatelessWidget {
       confirmLabel: t.resetConfirm,
     );
     if (!ok) return;
+    await SkinState.instance.wipeAll();
     fit.resetAllData();
     if (context.mounted) _snack(context, t.resetDone);
   }
@@ -2904,6 +2908,15 @@ class _SettingsHomeState extends State<_SettingsHome> {
                           key: const ValueKey('cats'),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            ListTile(
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 9),
+                              leading: const Icon(Icons.forum_outlined),
+                              title: Text(t.connectTitle),
+                              subtitle: Text(t.connectSettingsSubtitle),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: () => openConnect(context),
+                            ),
+                            const SizedBox(height: 15),
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),

@@ -1520,7 +1520,6 @@
   "momentsDays": "Дні з фото",
   "awardsPick": "Вибрати для профілю",
   "awardsPickHint": "Торкніться тих, що хочете бачити в профілі",
-
   "gymPassPicture": "Зберегти фото коду",
   "gymPassPictureHint": "Для кодів, які застосунок не читає: показує фото на повній яскравості",
   "gymPassPictureFormat": "Фото",
@@ -1531,7 +1530,6 @@
   "rotatePhoto": "Повернути",
   "cardioNoSets": "Кардіо не входить у тижневі підходи на м’яз",
   "estOneRm": "розрахунковий 1ПМ",
-
   "newInWorkout": "Нове в цьому тренуванні",
   "newInWorkoutHint": "Додай його до {routine} з підходами, які щойно зробив. Решта програми не зміниться.",
   "addedToRoutine": "Додано",
@@ -1604,7 +1602,6 @@
   "healthLinkDenied": "Health Connect не дав дозволу",
   "healthOpenSettings": "Відкрити",
   "hrMaxShort": "макс. {bpm}",
-
   "setNote": "Нотатка до підходу",
   "setNoteHint": "Хват, дискомфорт, підказка, що спрацювала…",
   "setNoteLast": "Минулого разу: {note}",
@@ -1663,17 +1660,13 @@
   "circuitNoSteps": "Додай хоча б одну вправу",
   "circuitPrevious": "Назад",
   "circuitUpNext": "Зараз буде",
-
   "onbHello": "Привіт, {name}",
   "onbPlaceHero": "вправ тобі доступно",
-
   "settingsRests": "Відпочинок",
   "settingsDuring": "Під час тренування",
   "settingsLook": "Вигляд",
-
   "importCardTitle": "Перенесіть сюди свої тренування",
   "importCardBody": "З Hevy, Strong, FitNotes та інших",
-
   "homeCardsTitle": "Картки на головній",
   "homeCardsHint": "Що увімкнеш, з’явиться на головній",
   "homeCardFocus": "Сьогодні",
@@ -1745,12 +1738,9 @@
   "reportSharePdf": "Поділитися PDF",
   "reportShareCsv": "Експорт CSV",
   "reportShareCsvBoth": "Експорт CSV (тренування й харчування)",
-
   "newExerciseHint": "Потрібна лише назва. Решта допомагає, але її можна додати пізніше.",
-
   "supportThanksTitle": "Дякую, що ти тут 🤍",
   "supportThanksBody": "YouCan безкоштовний і завжди таким буде, без реклами й підступів.\n\nЯкщо він допомагає тобі тренуватися, пригости мене кавою, це підніме мені настрій ☕\nА якщо не можеш, нічого страшного: зірка на GitHub теж ⭐",
-
   "recapPull": "Тягни далі, щоб побачити свій {month}",
   "recapRelease": "Відпусти",
   "recapHi": "Привіт, {name}",
@@ -1826,7 +1816,6 @@
   "recapFoodWaterLabel": "Вода/день",
   "recapFoodTimes": "{n, plural, =1{1 день} one{{n} день} few{{n} дні} many{{n} днів} other{{n} дня}}",
   "recapFoodStarKicker": "Твоя їжа місяця",
-
   "quickAddAmount": "Скільки ти з'їв",
   "dishArchive": "Архівувати",
   "dishUnarchive": "Відновити",
@@ -2244,10 +2233,8 @@
   "webPhoneOffHow": "Щоб увімкнути, прибери YOUCAN_SYNC=off з файлу .env сервера й перезапусти його.",
   "webPhoneDevices": "{n, plural, =0{Жоден телефон ще не синхронізувався} =1{Синхронізовано {n} телефон} one{Синхронізовано {n} телефон} few{Синхронізовано {n} телефони} many{Синхронізовано {n} телефонів} other{Синхронізовано {n} телефону}}",
   "webPhoneError": "Не вдалося прочитати папку: {error}",
-
   "duplicateExercise": "Дублювати",
   "exerciseCopyName": "{name} (копія)",
-
   "appIcon": "Значок застосунку",
   "appIconColors": "Кольори",
   "appIconDefault": "Оригінал",
@@ -2310,7 +2297,6 @@
   "routineNotesAdded": "Нотатки програми додано",
   "todayNotNow": "Не зараз",
   "todayRestBody": "Відпочинок теж частина плану. М’язи ростуть, поки ви відновлюєтеся.",
-
   "webSignOut": "Вийти",
   "wearSyncTitle": "Телефон",
   "wearSyncNever": "Ще не синхронізовано",
@@ -2397,7 +2383,6 @@
   "watchLast": "Синхронізовано {when}.",
   "watchLastWith": "Синхронізовано з {name} {when}.",
   "watchTip": "Бета: ще перевірено не на всіх годинниках. Якщо не працює, напиши на GitHub.",
-
   "bfAbdomen": "Живіт (на рівні пупка)",
   "bfHipWide": "Стегна (найширше місце)",
   "bfNeckBelow": "Шия (під кадиком)",
@@ -2429,7 +2414,6 @@
   "qsTitle": "Плитки у швидких налаштуваннях",
   "qsToday": "Тренування на сьогодні",
   "qsTodayHint": "Як NFC-наліпка: відкриває те, що заплановано на сьогодні",
-
   "jumpSet": "Стрибковий сет",
   "jumpSetHint": "Відпочивай і після кожної пов'язаної вправи, потім переходь до наступної.",
   "jumpSetLink": "Зробити стрибковим сетом",
@@ -2597,5 +2581,6 @@
   "dayTapHint": "Торкнись вправи або часу, щоб виправити.",
   "forgotEndTitle": "Забув завершити?",
   "forgotEndBody": "Твій останній підхід був о {time}. Якщо ти закінчив тоді, заверши тренування в цей час, щоб тривалість була правильною.",
-  "forgotEndAction": "Завершити о {time}"
+  "forgotEndAction": "Завершити о {time}",
+  "connect": "Connect"
 }

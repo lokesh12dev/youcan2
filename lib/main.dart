@@ -18,6 +18,9 @@ import 'services/nfc_tags.dart';
 import 'services/graphics_mode.dart';
 import 'services/rest_alarm.dart';
 import 'services/screen_awake.dart';
+import 'services/skin_catalog.dart';
+import 'services/skin_reminder.dart';
+import 'state/skin_state.dart';
 import 'state/fit_state.dart';
 import 'services/quick_tiles.dart';
 import 'services/watch_phone.dart';
@@ -66,6 +69,7 @@ Future<void> main() async {
   }
 
   fit.onWidgetsShouldUpdate = HomeWidgetBridge.update;
+  unawaited(_restoreRoutineReminders());
   NutritionWidgets.watch(HomeWidgetBridge.update);
   AutoBackup.instance.init();
   unawaited(WatchPhone.init());
@@ -74,6 +78,18 @@ Future<void> main() async {
 
   GraphicsMode.watchFirstFrame();
   WidgetsBinding.instance.addPostFrameCallback((_) => Timer(const Duration(seconds: 4), HomeWidgetBridge.update));
+}
+
+Future<void> _restoreRoutineReminders() async {
+  try {
+    await SkinState.instance.load();
+    if (SkinState.instance.reminderEnabled) {
+      await SkinCatalog.instance.load();
+    }
+    await SkinReminder.instance.sync();
+  } catch (_) {
+    await SkinReminder.instance.cancel();
+  }
 }
 
 bool _onWatch = false;

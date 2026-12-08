@@ -1,6 +1,5 @@
 {
   "@@locale": "hi",
-
   "languageName": "हिन्दी",
   "vsLastMonthLabel": "पिछले महीने से {pct}%",
   "levelStreakLabel": "लेवल {level} · {streak}",
@@ -281,7 +280,6 @@
   "measureChest": "छाती",
   "measureArm": "बाँह",
   "measureForearm": "अग्रबाहु",
-
   "measureWaist": "कमर",
   "measureHips": "कूल्हे",
   "measureThigh": "जांघ",
@@ -561,7 +559,6 @@
   "onbGoalTitle": "कितनी बार ट्रेनिंग करते हो?",
   "onbGoalWhy": "तुम्हारे साप्ताहिक लक्ष्य की रिंग तय करता है। ईमानदार रहो, महत्वाकांक्षी नहीं।",
   "perWeek": "{n, plural, one{हफ़्ते में {n} सेशन} other{हफ़्ते में {n} सेशन}}",
-
   "onbUnitsTitle": "किलो या पाउंड?",
   "next": "आगे",
   "back": "वापस",
@@ -842,7 +839,6 @@
   "timeOnly": "सिर्फ़ समय",
   "autoValue": "ऑटो",
   "clearPlan": "प्लान हटाएँ",
-
   "shareRoutine": "रूटीन शेयर करें",
   "shareWeek": "मेरा हफ़्ता शेयर करें",
   "shareWeekHint": "तुम्हारे सभी रूटीन और हर एक का दिन।",
@@ -1123,7 +1119,6 @@
   "removeSupplementBody": "जिन दिनों इसे लिया चिह्नित किया, वे भी हट जाएँगे।",
   "suppCreatine": "क्रिएटिन",
   "suppVitaminD": "विटामिन D",
-
   "suppOmega3": "ओमेगा-3",
   "suppMagnesium": "मैग्नीशियम",
   "suppMultivitamin": "मल्टीविटामिन",
@@ -1404,7 +1399,6 @@
   "dishNew": "अपनी डिश बनाएँ",
   "dishNewHint": "सामग्री और मात्रा चुनो, सेव करो और एक टैप में दर्ज करो।",
   "dishEdit": "डिश बदलें",
-
   "dishNameHint": "जैसे माँ की दाल",
   "dishIngredients": "सामग्री",
   "dishEmptyHint": "इसमें जो जाता है उसे उस मात्रा में जोड़ो जितना आमतौर पर खाते हो।",
@@ -1685,7 +1679,6 @@
   "addedToRoutine": "जोड़ा गया",
   "addShort": "जोड़ें",
   "allTimeLifted": "उठाया",
-
   "pctBodyweight": "% शरीर का वज़न",
   "ofBodyweight": "तुम्हारे वज़न का",
   "recoveryStateMid": "रिकवर हो रही है",
@@ -1966,7 +1959,6 @@
   "recapGo": "चलो",
   "recapEmpty": "{month} में अभी कोई वर्कआउट नहीं। तुम्हारा पहला इसे खोलेगा।",
   "recapClose": "बंद करें",
-
   "recapShare": "शेयर करें",
   "recapWorkoutsKicker": "इस महीने तुमने ट्रेनिंग की",
   "recapWorkouts": "{n, plural, =1{वर्कआउट} other{वर्कआउट}}",
@@ -2241,10 +2233,8 @@
   "webPhoneOffHow": "चालू करने के लिए सर्वर की .env फ़ाइल से YOUCAN_SYNC=off हटाओ और उसे रीस्टार्ट करो।",
   "webPhoneDevices": "{n, plural, =0{अभी किसी फ़ोन ने सिंक नहीं किया} =1{1 फ़ोन सिंक हुआ} other{{n} फ़ोन सिंक हुए}}",
   "webPhoneError": "फ़ोल्डर नहीं पढ़ा जा सका: {error}",
-
   "duplicateExercise": "डुप्लिकेट करें",
   "exerciseCopyName": "{name} (कॉपी)",
-
   "appIcon": "ऐप आइकन",
   "appIconColors": "रंग",
   "appIconDefault": "मूल",
@@ -2307,7 +2297,6 @@
   "routineNotesAdded": "रूटीन नोट जोड़ दिए गए",
   "todayNotNow": "अभी नहीं",
   "todayRestBody": "आराम भी प्लान का हिस्सा है। रिकवरी के दौरान मांसपेशियाँ बढ़ती हैं।",
-
   "webSignOut": "साइन आउट",
   "wearSyncTitle": "फ़ोन",
   "wearSyncNever": "अभी सिंक नहीं हुआ",
@@ -2394,7 +2383,6 @@
   "watchLast": "{when} को सिंक हुआ।",
   "watchLastWith": "{name} के साथ {when} को सिंक हुआ।",
   "watchTip": "बीटा: अभी हर घड़ी पर नहीं परखा गया। काम न करे तो GitHub पर बताएँ।",
-
   "bfAbdomen": "पेट (नाभि की ऊँचाई पर)",
   "bfHipWide": "कूल्हे (सबसे चौड़ी जगह)",
   "bfNeckBelow": "गर्दन (टेंटुए के नीचे)",
@@ -2426,7 +2414,6 @@
   "qsTitle": "क्विक सेटिंग्स टाइलें",
   "qsToday": "आज की वर्कआउट",
   "qsTodayHint": "NFC स्टिकर की तरह: आज जो तय है वह खुलता है",
-
   "jumpSet": "जंप सेट",
   "jumpSetHint": "हर जुड़ी हुई एक्सरसाइज़ के बाद भी आराम करें, फिर अगली पर जाएँ।",
   "jumpSetLink": "जंप सेट बनाएँ",
@@ -2594,5 +2581,6 @@
   "dayTapHint": "ठीक करने के लिए किसी एक्सरसाइज़ या समय पर टैप करें।",
   "forgotEndTitle": "ख़त्म करना भूल गए?",
   "forgotEndBody": "आपका आख़िरी सेट {time} पर था। अगर आप वहीं रुके थे, तो वर्कआउट उसी समय ख़त्म करें ताकि अवधि सही रहे।",
-  "forgotEndAction": "{time} पर ख़त्म करें"
+  "forgotEndAction": "{time} पर ख़त्म करें",
+  "connect": "Connect"
 }

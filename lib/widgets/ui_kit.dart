@@ -24,12 +24,20 @@ ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
     );
 
 class AppSheet extends StatelessWidget {
-  const AppSheet({super.key, required this.children, this.maxHeight = 0.88, this.bottom = 28, this.scroll = true});
+  const AppSheet({
+    super.key,
+    required this.children,
+    this.maxHeight = 0.88,
+    this.bottom = 28,
+    this.scroll = true,
+    this.footer,
+  });
 
   final List<Widget> children;
   final double maxHeight;
   final double bottom;
   final bool scroll;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +47,20 @@ class AppSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [const SheetHandle(), const SizedBox(height: 16), ...children],
     );
+    final body = scroll ? SheetScroll(child: column) : column;
     return Padding(
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: Container(
         constraints: BoxConstraints(maxHeight: media.size.height * maxHeight),
         padding: sheetPad(context, bottom: bottom),
         decoration: sheetDecoration(context.gc),
-        child: scroll ? SheetScroll(child: column) : column,
+        child: footer == null
+            ? body
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [Flexible(child: body), const SizedBox(height: 12), footer!],
+              ),
       ),
     );
   }
