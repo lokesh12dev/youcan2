@@ -2,6 +2,13 @@
 
 **Local acceptance is partial.** Skin & Nutrition's member catalog, personal checklist and recipe diary workflow have app evidence. Connect passed native messaging with Clerk development accounts and OpenWA stopped. Production authentication, delivery and physical-device checks remain open.
 
+## Web deployment
+
+- **Source revision:** `b817f6bd997df0835733b574f2484cec50a78068` (`deploy: configure Vercel to build Flutter web with correct SDK version`).
+- **Vercel build:** GitHub reports **Deployment has completed** for [youcan-app](https://vercel.com/lokesh-online/youcan-app/AaS2MY9YxF1KPz19SLRXNVZPzxEc) and [youcan2](https://vercel.com/lokesh-online/youcan2/3QomtXUjUnobveCK23cZDjXiZHYb) on this commit. The build uses `scripts/build-vercel.sh` and Flutter 3.47.9.
+- **Live site:** [youcan2.vercel.app](https://youcan2.vercel.app/) returns HTTP 200 with the YouCan page, and its Flutter bootstrap script returns HTTP 200. The earlier Ready URL, [youcan2-b3k0sqeri-lokesh-online.vercel.app](https://youcan2-b3k0sqeri-lokesh-online.vercel.app/), redirects to Vercel SSO and was not used as proof of the current site.
+- **Local build:** `flutter pub get --enforce-lockfile` and `flutter build web --release --no-pub --no-web-resources-cdn` succeeded with Flutter 3.47.9 at the pinned revision.
+
 ## Launch
 
 From `YouCan/`, run `python3 -m http.server 8646 --bind 127.0.0.1 --directory build/web-acceptance` if the preview is not already running. Open [Skin & Nutrition](http://127.0.0.1:8646/#/skin-nutrition). Web checklist and bookmark activity is session-only. Enable **Nutrition** in Preferences for the serving-to-diary path.
@@ -76,4 +83,4 @@ Scores reflect observed acceptance coverage, with 10 requiring the relevant rele
 
 **BLOCKED BY CONTENT APPROVAL.** Editorial candidate for a general adult breakfast rotation; no calorie target or full-day plan. Day A: 40 g dry rolled oats (`a:oats`), 150 g plain yogurt (`a:plain-yogurt`), 120 g edible banana (`a:banana`). Day B: 170 g plain Greek yogurt (`a:greek-yogurt`), 40 g strawberries, 30 g blueberries, 30 g raspberries and 12 g chia seeds from the same FoodLibrary records used in the released bowl. Both contain milk; check oat cross-contact on the actual package. Before member adoption, a qualified reviewer must approve eligibility, actual quantities, substitutions, allergen handling and nutrition basis. No `ReviewedPlan` was released from this draft.
 
-**Checkpoint:** `/Users/m.lokesh/newyoucan1/YouCan`, working tree based on `340dad7279a497eacf3158530e9c55fa940e9497`. Screenshots are under `build/acceptance-evidence/` and `build/connect-captures/`; logs are under `build/acceptance-*.log`. The editorial page is stored owner-only outside the app tree. No release or Git commit was made.
+**Checkpoint:** `/Users/m.lokesh/newyoucan1/YouCan`. The local app journey evidence and logs are under `build/acceptance-evidence/`, `build/connect-captures/` and `build/acceptance-*.log`. The Vercel deployment configuration and successful build checks are recorded above for source commit `b817f6bd997df0835733b574f2484cec50a78068`. The editorial page is stored owner-only outside the app tree. No mobile-store release is claimed.
