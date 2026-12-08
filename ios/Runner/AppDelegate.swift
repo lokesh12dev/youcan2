@@ -29,7 +29,9 @@ import UserNotifications
     FlutterMethodChannel(name: "youcan/connect_document", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         guard call.method == "previewPdf" else { result(FlutterMethodNotImplemented); return }
-        guard let bytes = call.arguments as? FlutterStandardTypedData,
+        guard let document = call.arguments as? [String: Any],
+          let bytes = document["bytes"] as? FlutterStandardTypedData,
+          let filename = document["filename"] as? String,
           let root = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
             .first(where: { $0.activationState == .foregroundActive })?.keyWindow?.rootViewController
         else {
@@ -41,7 +43,7 @@ import UserNotifications
           try bytes.data.write(to: url, options: [.atomic, .completeFileProtection])
           var presenter = root
           while let presented = presenter.presentedViewController { presenter = presented }
-          presenter.present(ConnectPDFPreview(url: url), animated: true)
+          presenter.present(ConnectPDFPreview(url: url, title: filename), animated: true)
           result(nil)
         } catch {
           result(FlutterError(code: "preview_unavailable", message: "Could not open this document.", details: nil))
@@ -51,10 +53,22 @@ import UserNotifications
 }
 
 private final class ConnectPDFPreview: QLPreviewController, QLPreviewControllerDataSource {
-  private let url: URL
+  private final class Item: NSObject, QLPreviewItem {
+    let previewItemURL: URL?
+    let previewItemTitle: String?
 
-  init(url: URL) {
+    init(url: URL, title: String) {
+      previewItemURL = url
+      previewItemTitle = title
+    }
+  }
+
+  private let url: URL
+  private let item: Item
+
+  init(url: URL, title: String) {
     self.url = url
+    item = Item(url: url, title: title)
     super.init(nibName: nil, bundle: nil)
     dataSource = self
   }
@@ -66,6 +80,6 @@ private final class ConnectPDFPreview: QLPreviewController, QLPreviewControllerD
   func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
 
   func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
-    url as NSURL
+    item
   }
 }

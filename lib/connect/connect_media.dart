@@ -686,7 +686,10 @@ class _MediaViewerState extends State<_MediaViewer> {
       if (mounted) {
         await const MethodChannel(
           'youcan/connect_document',
-        ).invokeMethod<void>('previewPdf', response.bodyBytes);
+        ).invokeMethod<void>('previewPdf', {
+          'bytes': response.bodyBytes,
+          'filename': widget.attachment['filename'] as String,
+        });
       }
     } catch (error) {
       if (mounted) connectNotice(context, connectError(error));
