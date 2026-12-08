@@ -247,3 +247,8 @@ skinMyRoutine
 skinSaved
 connectTitle
 connectSettingsSubtitle
+accountLabel
+accountSignOutBody
+signInToContinue
+signInRequiredBody
+goToSignIn

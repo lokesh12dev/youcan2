@@ -1,0 +1,620 @@
+import 'dart:async';
+
+import 'package:clerk_flutter/clerk_flutter.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../connect/connect_api.dart';
+import '../services/local_store.dart';
+import '../state/fit_state.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import 'auth_style.dart';
+import 'auth_welcome.dart';
+
+/// Whether this build has a usable Clerk configuration.
+///
+/// Authentication is mandatory whenever it is configured. A release build
+/// without it refuses to enter the application instead of silently skipping
+/// the gate; debug/test builds stay usable for local development.
+bool get youcanAuthConfigured {
+  if (!RegExp(r'^pk_(test|live)_[A-Za-z0-9+/=_-]+$').hasMatch(clerkPublishableKey)) return false;
+  if (kReleaseMode && clerkPublishableKey.startsWith('pk_test_')) return false;
+  return true;
+}
+
+/// The single application-wide Clerk identity.
+///
+/// Every signed-in surface (including Connect) consumes this scope; none of
+/// them creates a second authentication state.
+typedef YouCanClerkAuth = ClerkAuthState;
+
+class YouCanAuthScope extends InheritedNotifier<ClerkAuthState> {
+  const YouCanAuthScope({super.key, required ClerkAuthState auth, required super.child}) : super(notifier: auth);
+
+  static ClerkAuthState? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<YouCanAuthScope>()?.notifier;
+
+  static ClerkAuthState of(BuildContext context) {
+    final auth = maybeOf(context);
+    assert(auth != null, 'YouCanAuthScope is missing. Authentication must be resolved at the application root.');
+    return auth!;
+  }
+}
+
+/// Root authentication gate.
+///
+/// Owns the only [ClerkAuthState] instance in the application and decides
+/// between the branded signed-out experience and the signed-in application.
+class AuthGate extends StatefulWidget {
+  const AuthGate({
+    super.key,
+    required this.child,
+    this.onAccessChanged,
+    this.authOverride,
+    this.initialDeepLink,
+  });
+
+  final Widget child;
+
+  /// Reports whether the signed-in application (or the documented offline
+  /// fallback) may be shown. Used by the route guard, never as authorization
+  /// for server resources.
+  final ValueChanged<bool>? onAccessChanged;
+
+  /// Optional pre-built Clerk state for tests and embedding hosts.
+  ///
+  /// The normal application never sets this: the gate creates and owns the one
+  /// shared [ClerkAuthState]. An injected state is owned by its caller and is
+  /// not terminated by the gate.
+  final ClerkAuthState? authOverride;
+
+  /// OAuth callback received before the gate was first built.
+  final Uri? initialDeepLink;
+
+  @override
+  State<AuthGate> createState() => AuthGateState();
+}
+
+class AuthGateState extends State<AuthGate> {
+  ClerkAuthState? _auth;
+  bool _loading = youcanAuthConfigured;
+  bool _slow = false;
+  bool _offline = false;
+  bool _hasStoredSession = false;
+  int _attempt = 0;
+  Timer? _slowTimer;
+  Uri? _pendingDeepLink;
+
+  /// The OAuth redirect used by native apps. It is registered by iOS and
+  /// Android and must also be allowed in the Clerk instance's redirect URLs.
+  static final nativeOAuthRedirect = Uri.parse('youcan://auth-callback');
+
+  @override
+  void initState() {
+    super.initState();
+    _pendingDeepLink = widget.initialDeepLink;
+    if (widget.authOverride case final auth?) {
+      _auth = auth;
+      _loading = false;
+    } else if (youcanAuthConfigured) {
+      unawaited(_restore());
+    }
+  }
+
+  /// Completes an OAuth sign-in after the external browser returns through
+  /// the app's custom URL scheme.
+  Future<void> handleDeepLink(Uri uri) async {
+    final auth = _auth;
+    if (auth == null) {
+      _pendingDeepLink = uri;
+      return;
+    }
+    try {
+      await auth.parseDeepLink(uri);
+    } catch (error) {
+      debugPrint('Sign-in link could not be completed: $error');
+    }
+  }
+
+  @override
+  void dispose() {
+    _slowTimer?.cancel();
+    if (widget.authOverride == null) _auth?.terminate();
+    super.dispose();
+  }
+
+  Future<void> _restore() async {
+    final attempt = ++_attempt;
+    setState(() {
+      _loading = true;
+      _slow = false;
+    });
+    _slowTimer?.cancel();
+    _slowTimer = Timer(const Duration(seconds: 12), () {
+      if (mounted && _loading) setState(() => _slow = true);
+    });
+    try {
+      final auth = await ClerkAuthState.create(
+        config: ClerkAuthConfig(
+          publishableKey: clerkPublishableKey,
+          persistor: SecureClerkPersistor(),
+          supportsHardwareSecurityKeys: false,
+          redirectionGenerator: kIsWeb
+              ? (context, strategy) => Uri.base
+              : (context, strategy) => AuthGateState.nativeOAuthRedirect,
+        ),
+      );
+      if (!mounted || attempt != _attempt) {
+        auth.terminate();
+        return;
+      }
+      _auth = auth;
+      if (kIsWeb) await _completeWebRedirect(auth);
+      final pending = _pendingDeepLink;
+      if (pending != null) {
+        _pendingDeepLink = null;
+        await handleDeepLink(pending);
+      }
+      _hasStoredSession = !kIsWeb && await _storedSessionExists();
+      if (!mounted || attempt != _attempt) return;
+    } catch (error) {
+      if (mounted && attempt == _attempt) {
+        _hasStoredSession = !kIsWeb && await _storedSessionExists();
+      }
+    } finally {
+      _slowTimer?.cancel();
+      if (mounted && attempt == _attempt) {
+        setState(() {
+          _loading = false;
+          _slow = false;
+        });
+      }
+    }
+  }
+
+  Future<bool> _storedSessionExists() async {
+    try {
+      return await ConnectStorage('youcan.clerk.${Uri.encodeComponent(clerkPublishableKey)}').hasKeys();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Web OAuth returns to this page with a Clerk handshake/token parameter.
+  Future<void> _completeWebRedirect(ClerkAuthState auth) async {
+    final uri = Uri.base;
+    final callback = uri.queryParameters.containsKey('rotating_token_nonce') ||
+        uri.queryParameters.containsKey('__clerk_handshake') ||
+        uri.queryParameters.containsKey('__clerk_status');
+    if (!callback) return;
+    try {
+      await auth.parseDeepLink(uri);
+    } catch (error) {
+      debugPrint('OAuth callback could not be completed: $error');
+    }
+  }
+
+  Future<void> _resetCredentials() async {
+    try {
+      await ConnectStorage('youcan.clerk.${Uri.encodeComponent(clerkPublishableKey)}').clear();
+    } catch (_) {}
+    await _restore();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = _auth;
+    if (auth != null) {
+      return ClerkAuth(
+        authState: auth,
+        child: ClerkErrorListener(
+          child: ClerkAuthBuilder(
+            signedInBuilder: (context, auth) => _SignedInGate(
+              key: ValueKey('signed-in-${auth.user!.id}'),
+              auth: auth,
+              onAccessChanged: widget.onAccessChanged,
+              child: widget.child,
+            ),
+            signedOutBuilder: (context, auth) {
+              widget.onAccessChanged?.call(false);
+              return YouCanAuthScope(
+                auth: auth,
+                child: AuthWelcomeScreen(auth: auth),
+              );
+            },
+          ),
+        ),
+      );
+    }
+    if (!youcanAuthConfigured) {
+      if (kReleaseMode) return const _AuthConfigurationScreen();
+      // Development and widget tests have no Clerk instance; the rest of the
+      // app remains usable for local, offline features.
+      widget.onAccessChanged?.call(true);
+      return widget.child;
+    }
+    if (_offline) {
+      widget.onAccessChanged?.call(true);
+      return widget.child;
+    }
+    if (_loading) {
+      return _RestoringScreen(
+        slow: _slow,
+        onRetry: _restore,
+      );
+    }
+    return _AuthFailureScreen(
+      canGoOffline: _hasStoredSession && Store.instance.hasSavedState,
+      onRetry: _restore,
+      onReset: _resetCredentials,
+      onOffline: () => setState(() => _offline = true),
+    );
+  }
+}
+
+enum LocalOwnerDecision { ready, adopt, blocked }
+
+/// Decides who may see the fitness records stored on this device.
+///
+/// Unowned historical data is never attached to an account without explicit
+/// confirmation, and data bound to one account is never shown to another.
+LocalOwnerDecision localOwnerDecision({
+  required String? owner,
+  required String accountId,
+  required bool hasData,
+}) {
+  if (owner == null) return hasData ? LocalOwnerDecision.adopt : LocalOwnerDecision.ready;
+  return owner == accountId ? LocalOwnerDecision.ready : LocalOwnerDecision.blocked;
+}
+
+/// Signed-in routing: the local record owner must be resolved before any
+/// fitness or account data is rendered.
+class _SignedInGate extends StatefulWidget {
+  const _SignedInGate({super.key, required this.auth, required this.child, this.onAccessChanged});
+
+  final ClerkAuthState auth;
+  final Widget child;
+  final ValueChanged<bool>? onAccessChanged;
+
+  @override
+  State<_SignedInGate> createState() => _SignedInGateState();
+}
+
+class _SignedInGateState extends State<_SignedInGate> {
+  var _decision = LocalOwnerDecision.ready;
+  bool _resolved = false;
+  bool _busy = false;
+
+  String get _accountId => widget.auth.user!.id;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _resolve());
+  }
+
+  Future<void> _resolve() async {
+    final hasData = Store.instance.hasSavedState || fit.hasLocalProgress;
+    final decision = localOwnerDecision(owner: fit.ownerAccountId, accountId: _accountId, hasData: hasData);
+    if (mounted) {
+      setState(() {
+        _decision = decision;
+        _resolved = true;
+      });
+    }
+  }
+
+  void _adopt() {
+    fit.bindLocalOwner(_accountId);
+    setState(() => _decision = LocalOwnerDecision.ready);
+  }
+
+  Future<void> _eraseAndContinue() async {
+    if (_busy) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Erase local fitness data?'),
+        content: const Text(
+          'Workouts, nutrition history, saved recipes and settings stored on this device will be permanently removed. '
+          'This cannot be undone. Your coaching account is not deleted.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep data')),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Erase and continue'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    fit.resetAllData();
+    fit.bindLocalOwner(_accountId);
+    if (mounted) {
+      setState(() {
+        _busy = false;
+        _decision = LocalOwnerDecision.ready;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_resolved) {
+      widget.onAccessChanged?.call(false);
+      return const _AuthScaffold(child: Center(child: CircularProgressIndicator()));
+    }
+    switch (_decision) {
+      case LocalOwnerDecision.ready:
+        widget.onAccessChanged?.call(true);
+        return YouCanAuthScope(auth: widget.auth, child: widget.child);
+      case LocalOwnerDecision.adopt:
+        widget.onAccessChanged?.call(false);
+        return _AuthScaffold(
+          child: _OwnerAdoptPanel(
+            accountLabel: _accountLabel,
+            onAdopt: _adopt,
+            onSignOut: () => widget.auth.signOut(),
+          ),
+        );
+      case LocalOwnerDecision.blocked:
+        widget.onAccessChanged?.call(false);
+        return _AuthScaffold(
+          child: _OwnerBlockedPanel(
+            accountLabel: _accountLabel,
+            busy: _busy,
+            onSignOut: () => widget.auth.signOut(),
+            onErase: _eraseAndContinue,
+          ),
+        );
+    }
+  }
+
+  String get _accountLabel {
+    final user = widget.auth.user;
+    if (user == null) return 'this account';
+    final email = user.emailAddresses?.where((item) => item.id == user.primaryEmailAddressId).firstOrNull;
+    if (email != null) return email.emailAddress;
+    final phone = user.phoneNumbers?.where((item) => item.id == user.primaryPhoneNumberId).firstOrNull;
+    if (phone != null) return phone.phoneNumber;
+    return user.username ?? 'this account';
+  }
+}
+
+class _AuthScaffold extends StatelessWidget {
+  const _AuthScaffold({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(28),
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 460), child: child),
+        ),
+      ),
+    ),
+  );
+}
+
+class _OwnerAdoptPanel extends StatelessWidget {
+  const _OwnerAdoptPanel({required this.accountLabel, required this.onAdopt, required this.onSignOut});
+
+  final String accountLabel;
+  final VoidCallback onAdopt;
+  final VoidCallback onSignOut;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(PhosphorIconsRegular.archiveTray, size: 34, color: gc.accent),
+        const SizedBox(height: 20),
+        Text('Keep your local progress?', style: authTitle(context, 34)),
+        const SizedBox(height: 12),
+        Text(
+          'This device already has workouts, nutrition records or settings saved before sign-in. '
+          'They are not uploaded automatically. Do you want them associated with $accountLabel?',
+          style: AppTheme.f(15, color: gc.textSecondary, height: 1.45),
+        ),
+        const SizedBox(height: 26),
+        FilledButton(
+          key: const ValueKey('owner-adopt'),
+          onPressed: onAdopt,
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+          child: const Text('This is my data · Keep it'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: onSignOut,
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          child: const Text('Not my data · Sign out'),
+        ),
+      ],
+    );
+  }
+}
+
+class _OwnerBlockedPanel extends StatelessWidget {
+  const _OwnerBlockedPanel({
+    required this.accountLabel,
+    required this.busy,
+    required this.onSignOut,
+    required this.onErase,
+  });
+
+  final String accountLabel;
+  final bool busy;
+  final VoidCallback onSignOut;
+  final VoidCallback onErase;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.lock_outline_rounded, size: 34, color: gc.accent),
+        const SizedBox(height: 20),
+        Text('Local data belongs to another account', style: authTitle(context, 30)),
+        const SizedBox(height: 12),
+        Text(
+          'The fitness records saved on this device are bound to a different YouCan account, '
+          'so they are hidden from $accountLabel.',
+          style: AppTheme.f(15, color: gc.textSecondary, height: 1.45),
+        ),
+        const SizedBox(height: 26),
+        FilledButton(
+          onPressed: busy ? null : onErase,
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+          child: busy
+              ? const SizedBox.square(dimension: 19, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Text('Erase local data and continue'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: busy ? null : onSignOut,
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          child: const Text('Sign out'),
+        ),
+      ],
+    );
+  }
+}
+
+class _RestoringScreen extends StatelessWidget {
+  const _RestoringScreen({required this.slow, required this.onRetry});
+
+  final bool slow;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return _AuthScaffold(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [gc.accent, gc.brass]),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            alignment: Alignment.center,
+            child: Text('Y', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: gc.bg)),
+          ),
+          const SizedBox(height: 28),
+          Text('YouCan', style: authTitle(context, 32)),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: 22,
+            height: 22,
+            child: CircularProgressIndicator(strokeWidth: 2, color: gc.accent),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            slow ? 'This is taking longer than expected.' : 'Restoring your secure session…',
+            style: AppTheme.f(14, color: gc.textSecondary),
+            textAlign: TextAlign.center,
+          ),
+          if (slow) ...[
+            const SizedBox(height: 12),
+            OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _AuthFailureScreen extends StatelessWidget {
+  const _AuthFailureScreen({
+    required this.canGoOffline,
+    required this.onRetry,
+    required this.onReset,
+    required this.onOffline,
+  });
+
+  final bool canGoOffline;
+  final VoidCallback onRetry;
+  final VoidCallback onReset;
+  final VoidCallback onOffline;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return _AuthScaffold(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.cloud_off_rounded, size: 34, color: gc.accent),
+          const SizedBox(height: 20),
+          Text('Couldn’t verify your account', style: authTitle(context, 32)),
+          const SizedBox(height: 12),
+          Text(
+            'Check your connection and try again. You are not signed in.',
+            style: AppTheme.f(15, color: gc.textSecondary, height: 1.45),
+          ),
+          const SizedBox(height: 26),
+          FilledButton(
+            key: const ValueKey('auth-retry'),
+            onPressed: onRetry,
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+            child: const Text('Try again'),
+          ),
+          if (canGoOffline) ...[
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const ValueKey('auth-offline'),
+              onPressed: onOffline,
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              child: const Text('Continue offline with local workouts'),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Coaching, messages and trainer tools stay locked until your session is verified.',
+              style: AppTheme.f(12, color: gc.textTertiary),
+            ),
+          ],
+          const SizedBox(height: 14),
+          TextButton(onPressed: onReset, child: const Text('Use another account')),
+        ],
+      ),
+    );
+  }
+}
+
+class _AuthConfigurationScreen extends StatelessWidget {
+  const _AuthConfigurationScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return _AuthScaffold(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.settings_suggest_outlined, size: 34, color: gc.accent),
+          const SizedBox(height: 20),
+          Text('Sign-in is not configured', style: authTitle(context, 32)),
+          const SizedBox(height: 12),
+          Text(
+            'This release requires a YouCan account, but no Clerk publishable key was provided at build time. '
+            'Rebuild with CLERK_PUBLISHABLE_KEY set to the production instance key.',
+            style: AppTheme.f(15, color: gc.textSecondary, height: 1.45),
+          ),
+        ],
+      ),
+    );
+  }
+}

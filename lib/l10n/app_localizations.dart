@@ -18031,6 +18031,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Evidence and review'**
   String get skinEvidence;
+
+  /// No description provided for @accountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'YouCan account'**
+  String get accountLabel;
+
+  /// No description provided for @accountSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will return to the welcome screen. Your local workout and nutrition records stay on this device.'**
+  String get accountSignOutBody;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get signInToContinue;
+
+  /// No description provided for @signInRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This destination needs a verified YouCan account. Sign in and we will take you there.'**
+  String get signInRequiredBody;
+
+  /// No description provided for @goToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to sign in'**
+  String get goToSignIn;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

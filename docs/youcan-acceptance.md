@@ -1,5 +1,20 @@
 # YouCan acceptance — December 9, 2026
 
+## V11.1 authentication checkpoint
+
+Authentication ownership moved to the application root. `YouCanApp` now starts an `AuthGate` that owns the single `ClerkAuthState`; the fitness shell is only built after a session is resolved. Connect consumes that shared identity through `YouCanAuthScope` and no longer starts its own Clerk flow (`lib/connect/connect_auth.dart` was removed).
+
+- Signed-out first launch shows the branded welcome screen with real Google/Apple OAuth actions through `ClerkAuthState.ssoSignIn`, phone and email code flows, registration and recovery.
+- Secure restoration uses the existing `SecureClerkPersistor` at the root. Restoring, slow restore, retry, recoverable failure, offline continuation and signed-out states are distinct; no dashboard is shown before resolution.
+- Native OAuth uses the external browser with the `youcan://auth-callback` redirect (registered on iOS and Android) and completes through the SDK deep-link parser. Web uses the page URL as the redirect. The Clerk instance must allow the redirect URL and enable Google/Apple.
+- Direct links to `/skin-nutrition` are guarded; the requested destination is resumed after sign-in. Server resources remain protected by the Connect API's own authorization.
+- Local records are bound to the first account. Unowned history requires explicit adoption, and another account is blocked from it rather than shown one user's data.
+- Connect's trainer workspace remains server-role-gated; a trainer is only granted Today/Clients tools after approval. Revocation and pending states stay in the Connect profile.
+
+**Verified locally:** `flutter analyze` is clean; the auth gate widget tests (fresh signed-out launch, restored session, other-account isolation, explicit adoption without erasing records) and the ownership policy tests pass. The full Flutter suite passed 1,375 tests with 3 optional-fixture skips; the one remaining failure is the pre-existing i18n scan of hard-coded English in the Skin video-library screens (present at HEAD, unrelated to authentication).
+
+**Blocked by external configuration:** no Clerk publishable key exists in this checkout, and the `youcan2` Vercel project has no environment variables, so production Google/Apple/phone/email delivery, the web OAuth callback and a real signed-in browser run cannot be executed here. The owner must add `CLERK_PUBLISHABLE_KEY`, `YOUCAN_CONNECT_URL`, the legal URLs and the Google/Apple provider configuration in Clerk. Physical-device microphone/camera checks and App Store signing remain hardware/signing items.
+
 **Local acceptance is partial.** Skin & Nutrition's member catalog, personal checklist and recipe diary workflow have app evidence. Connect passed native messaging with Clerk development accounts and OpenWA stopped. Production authentication, delivery and physical-device checks remain open.
 
 **December 9 interface update:** The shared Flutter typography now uses the bundled Inter 4.1 variable font, including headings, Connect, generated workout cards, widgets, share cards, PDFs and the web loading screen. Skin & Nutrition Explore now presents a responsive photo-led category grid using the supplied editorial references, with guide counts when a category has no structured products or plans. The app retains its graphite and warm peach palette.

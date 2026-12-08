@@ -10169,4 +10169,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skinEvidence => 'Evidence and review';
+
+  @override
+  String get accountLabel => 'YouCan account';
+
+  @override
+  String get accountSignOutBody =>
+      'You will return to the welcome screen. Your local workout and nutrition records stay on this device.';
+
+  @override
+  String get signInToContinue => 'Sign in to continue';
+
+  @override
+  String get signInRequiredBody =>
+      'This destination needs a verified YouCan account. Sign in and we will take you there.';
+
+  @override
+  String get goToSignIn => 'Go to sign in';
 }

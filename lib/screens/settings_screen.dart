@@ -5,10 +5,13 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:clerk_flutter/clerk_flutter.dart' show ClerkAuthState;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../auth/youcan_auth.dart';
 import '../connect/connect_entry.dart';
+import '../connect/connect_push.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:image_picker/image_picker.dart';
@@ -2908,6 +2911,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                           key: const ValueKey('cats'),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (YouCanAuthScope.maybeOf(context) case final auth?) ...[
+                              _AccountTile(auth: auth),
+                              const SizedBox(height: 10),
+                            ],
                             ListTile(
                               contentPadding: const EdgeInsets.symmetric(horizontal: 9),
                               leading: const Icon(Icons.forum_outlined),
@@ -3304,6 +3311,92 @@ class _SettingsHomeState extends State<_SettingsHome> {
           _helpGroup(gc, cats, asked),
         ],
       ],
+    );
+  }
+}
+
+class _AccountTile extends StatefulWidget {
+  const _AccountTile({required this.auth});
+
+  final ClerkAuthState auth;
+
+  @override
+  State<_AccountTile> createState() => _AccountTileState();
+}
+
+class _AccountTileState extends State<_AccountTile> {
+  bool _busy = false;
+
+  String get _label {
+    final user = widget.auth.user;
+    if (user == null) return t.accountLabel;
+    final email = user.emailAddresses?.where((item) => item.id == user.primaryEmailAddressId).firstOrNull;
+    if (email != null) return email.emailAddress;
+    final phone = user.phoneNumbers?.where((item) => item.id == user.primaryPhoneNumberId).firstOrNull;
+    if (phone != null) return phone.phoneNumber;
+    return user.username ?? t.accountLabel;
+  }
+
+  Future<void> _signOut() async {
+    if (_busy) return;
+    final confirmed = await askConfirm(
+      context,
+      title: t.webSignOut,
+      body: t.accountSignOutBody,
+      cancelLabel: t.cancel,
+      confirmLabel: t.webSignOut,
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    await detachPushForAccount(widget.auth);
+    try {
+      await widget.auth.signOut();
+    } catch (_) {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final initial = _label.characters.firstOrNull?.toUpperCase() ?? 'Y';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: gc.border),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 19,
+            backgroundColor: gc.accentSoft,
+            child: Text(initial, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.accent)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
+                Text(t.accountLabel,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+              ],
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('settings-sign-out'),
+            onPressed: _busy ? null : _signOut,
+            child: _busy
+                ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                : Text(t.webSignOut, style: TextStyle(color: gc.danger, fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ),
     );
   }
 }

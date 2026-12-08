@@ -7,9 +7,11 @@ import 'package:flutter/services.dart';
 import 'package:phone_input/phone_input_package.dart';
 
 import '../theme/app_colors.dart';
-import 'connect_entry.dart';
+import 'auth_style.dart';
 
-enum ConnectAuthIntent { signIn, register }
+enum YouCanAuthIntent { signIn, register }
+
+enum YouCanAuthChannel { email, phone }
 
 enum _Channel {
   email('Email', Icons.mail_outline_rounded, clerk.Strategy.emailCode, clerk.UserAttribute.emailAddress),
@@ -22,27 +24,33 @@ enum _Channel {
   final clerk.UserAttribute attribute;
 }
 
-class ConnectAuthScreen extends StatefulWidget {
-  const ConnectAuthScreen({
+/// The shared phone/email code, registration and recovery experience.
+///
+/// It is used by the application-wide authentication gate and must stay
+/// independent of any coaching workspace.
+class YouCanAuthScreen extends StatefulWidget {
+  const YouCanAuthScreen({
     super.key,
     required this.auth,
     required this.intent,
-    required this.trainer,
     required this.onBack,
     required this.legal,
+    this.trainer = false,
+    this.initialChannel,
   });
 
   final ClerkAuthState auth;
-  final ConnectAuthIntent intent;
-  final bool trainer;
+  final YouCanAuthIntent intent;
   final VoidCallback onBack;
   final Widget legal;
+  final bool trainer;
+  final YouCanAuthChannel? initialChannel;
 
   @override
-  State<ConnectAuthScreen> createState() => _ConnectAuthScreenState();
+  State<YouCanAuthScreen> createState() => _YouCanAuthScreenState();
 }
 
-class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
+class _YouCanAuthScreenState extends State<YouCanAuthScreen> {
   final _form = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _phone = PhoneController(null);
@@ -60,7 +68,7 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
   Timer? _clock;
 
   ClerkAuthState get _auth => widget.auth;
-  bool get _register => widget.intent == ConnectAuthIntent.register;
+  bool get _register => widget.intent == YouCanAuthIntent.register;
   bool get _termsRequired => _register && _auth.env.user.signUp.legalConsentEnabled;
 
   List<_Channel> get _channels => [
@@ -68,7 +76,15 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
     if (_auth.env.supportsPhoneCode) _Channel.phone,
   ];
 
-  _Channel get _channel => _channels.contains(_chosen) ? _chosen : _channels.first;
+  _Channel get _channel {
+    final preferred = switch (widget.initialChannel) {
+      YouCanAuthChannel.email => _Channel.email,
+      YouCanAuthChannel.phone => _Channel.phone,
+      null => null,
+    };
+    if (preferred != null && _channels.contains(preferred)) return preferred;
+    return _channels.contains(_chosen) ? _chosen : _channels.first;
+  }
 
   bool _required(clerk.UserAttribute attribute) {
     final data = _auth.env.user.attributes[attribute];
@@ -134,12 +150,8 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
         if (_register) {
           final password = _details[clerk.UserAttribute.password];
           await _auth.attemptSignUp(
-            emailAddress: channel == _Channel.email || _required(_Channel.email.attribute)
-                ? _emailAddress
-                : null,
-            phoneNumber: channel == _Channel.phone || _required(_Channel.phone.attribute)
-                ? _phoneNumber
-                : null,
+            emailAddress: channel == _Channel.email || _required(_Channel.email.attribute) ? _emailAddress : null,
+            phoneNumber: channel == _Channel.phone || _required(_Channel.phone.attribute) ? _phoneNumber : null,
             firstName: _details[clerk.UserAttribute.firstName],
             lastName: _details[clerk.UserAttribute.lastName],
             username: _details[clerk.UserAttribute.username],
@@ -158,8 +170,8 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
               .firstOrNull;
           if (factor == null) {
             throw clerk.ClerkError.clientAppError(
-              message:
-                  'A ${channel.label.toLowerCase()} code is unavailable for this account. Try another sign-in method.',
+              message: 'A ${channel.label.toLowerCase()} code is unavailable for this account. '
+                  'Try another sign-in method.',
             );
           }
           await _auth.attemptSignIn(strategy: channel.strategy);
@@ -173,10 +185,7 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
     final signUp = _auth.signUp;
     if (signUp == null) return;
     final channel = [preferred, ..._channels]
-        .where(
-          (item) =>
-              signUp.unverified(item == _Channel.email ? clerk.Field.emailAddress : clerk.Field.phoneNumber),
-        )
+        .where((item) => signUp.unverified(item == _Channel.email ? clerk.Field.emailAddress : clerk.Field.phoneNumber))
         .firstOrNull;
     if (signUp.missingFields.isNotEmpty || channel == null) {
       throw clerk.ClerkError.clientAppError(
@@ -208,7 +217,6 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
           if (!_auth.isSignedIn) await _prepareRegistration(channel);
         } else {
           await _auth.attemptSignIn(strategy: channel.strategy, code: _code.text);
-          // Keep Clerk's configured secondary factors, device trust and SSO available.
           if (!_auth.isSignedIn && mounted) setState(() => _otherMethods = true);
         }
       }),
@@ -297,7 +305,7 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
       ],
       if (channel == _Channel.email || (_register && _required(_Channel.email.attribute)))
         TextFormField(
-          key: const ValueKey('connect-auth-email'),
+          key: const ValueKey('youcan-auth-email'),
           controller: _email,
           enabled: !_busy,
           keyboardType: TextInputType.emailAddress,
@@ -310,10 +318,9 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
               : 'Enter a valid email address.',
         ),
       if (channel == _Channel.phone || (_register && _required(_Channel.phone.attribute))) ...[
-        if (channel == _Channel.email || (_register && _required(_Channel.email.attribute)))
-          const SizedBox(height: 12),
+        if (channel == _Channel.email || (_register && _required(_Channel.email.attribute))) const SizedBox(height: 12),
         PhoneInput(
-          key: const ValueKey('connect-auth-phone'),
+          key: const ValueKey('youcan-auth-phone'),
           defaultCountry: region,
           controller: _phone,
           enabled: !_busy,
@@ -382,8 +389,7 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
       (_, true, _, _) => 'Recover your account',
       (_, _, true, true) => 'Register as a trainer',
       (_, _, true, false) => 'Create your account',
-      (_, _, _, true) => 'Trainer sign-in',
-      _ => 'Client sign-in',
+      _ => 'Welcome back',
     };
     final detail = channel != null && !fallback
         ? 'Enter the six-digit code sent to ${_destination ?? 'your ${channel.label.toLowerCase()}'}.'
@@ -395,7 +401,7 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: _busy ? null : _back),
-        title: const Text('YouCan Connect'),
+        title: const Text('YouCan'),
       ),
       body: SafeArea(
         child: Center(
@@ -418,11 +424,11 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  widget.trainer ? 'PROFESSIONAL ACCESS' : 'YOUR COACHING ACCOUNT',
+                  widget.trainer ? 'PROFESSIONAL ACCESS' : 'YOUR YOUCAN ACCOUNT',
                   style: theme.textTheme.labelSmall?.copyWith(letterSpacing: 1.8, color: colors.accent),
                 ),
                 const SizedBox(height: 8),
-                Text(title, style: connectTitle(context, 44)),
+                Text(title, style: authTitle(context, 44)),
                 const SizedBox(height: 12),
                 Text(detail, style: theme.textTheme.bodyLarge?.copyWith(color: colors.textSecondary)),
                 const SizedBox(height: 24),
@@ -444,7 +450,7 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
                             ? _identityFields()
                             : [
                                 TextFormField(
-                                  key: const ValueKey('connect-auth-otp'),
+                                  key: const ValueKey('youcan-auth-otp'),
                                   controller: _code,
                                   enabled: !_busy,
                                   autofillHints: const [AutofillHints.oneTimeCode],
@@ -467,9 +473,9 @@ class _ConnectAuthScreenState extends State<ConnectAuthScreen> {
                                   ),
                                 ),
                               ],
-                      ),
                     ),
                   ),
+                ),
                   if (_error case final error?) ...[
                     const SizedBox(height: 12),
                     Semantics(
