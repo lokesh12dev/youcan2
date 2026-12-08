@@ -23,7 +23,9 @@ import UserNotifications
           result(TimeZone.autoupdatingCurrent.identifier)
         } else {
           result(FlutterMethodNotImplemented)
-       }
+        }
+      }
+
     FlutterMethodChannel(name: "youcan/connect_document", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         guard call.method == "previewPdf" else { result(FlutterMethodNotImplemented); return }
@@ -66,5 +68,4 @@ private final class ConnectPDFPreview: QLPreviewController, QLPreviewControllerD
   func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
     url as NSURL
   }
-}
 }
