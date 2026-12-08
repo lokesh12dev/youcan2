@@ -1,0 +1,5356 @@
+[
+  {
+    "id": "V001",
+    "title": "Neem-leaf steam facial over a bowl",
+    "category": "Daily routines",
+    "durationMs": 17333,
+    "description": "A person boils leaves labeled neem in water and leans over a bowl with a towel over their head. The closing shots show the cheek.",
+    "observedSummary": "A person boils leaves labeled neem in water and leans over a bowl with a towel over their head. The closing shots show the cheek.",
+    "reviewedDetail": "",
+    "materialsObserved": "neem leaves [overlay], water",
+    "quantityNote": "Leaf/water amounts unknown. Creator specifies 10 minutes of steam.",
+    "creatorClaimToReview": "Glowing skin.",
+    "editorialAction": "Scald risk from the hot bowl and steam. Exclude the demonstration from routines and replace it with a gentle cleansing lesson.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3833,
+        "cue": "Towel and bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3833,
+        "endMs": 8133,
+        "cue": "Neem leaves",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8133,
+        "endMs": 11767,
+        "cue": "Boiling pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11767,
+        "endMs": 14600,
+        "cue": "Towel over head",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14600,
+        "endMs": 17333,
+        "cue": "Cheek close-up",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V002",
+    "title": "Cooked flaxseed paste face-mask demonstration",
+    "category": "Homemade face masks",
+    "durationMs": 8893,
+    "description": "Person shows a white layer on the face, heats ingredients labeled flaxseed and peels the dried layer from a cheek.",
+    "observedSummary": "Person shows a white layer on the face, heats ingredients labeled flaxseed and peels the dried layer from a cheek.",
+    "reviewedDetail": "Overlay identifies water, flaxseed and rice flour. The heated paste is shown on skin. Cooling temperature and full amounts are unresolved.",
+    "materialsObserved": "flaxseed [overlay], other components unresolved",
+    "quantityNote": "Amounts and dwell time unknown.",
+    "creatorClaimToReview": "Marketed as a viral Korean mask.",
+    "editorialAction": "Hot preparation, peeling and uncertain formulation need review. Keep internal. Verify every component and avoid recommending the peel.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4012,
+        "cue": "Coating on face",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4012,
+        "endMs": 6018,
+        "cue": "Flaxseed in vessel",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6018,
+        "endMs": 7556,
+        "cue": "Thickening instruction",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7556,
+        "endMs": 8893,
+        "cue": "Peel shown",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V003",
+    "title": "Saffron, ginger and cardamom hot drink with ghee",
+    "category": "Glow Drinks",
+    "durationMs": 45633,
+    "description": "A yellow drink is sipped; captions accompany hot water, saffron, ginger, cardamom and a ghee addition. A single glass is shown.",
+    "observedSummary": "A yellow drink is sipped; captions accompany hot water, saffron, ginger, cardamom and a ghee addition. A single glass is shown.",
+    "reviewedDetail": "",
+    "materialsObserved": "water, saffron, ginger, cardamom, ghee [overlay]",
+    "quantityNote": "3 strands saffron, 2–3 crushed cardamom pods, a small spoon of ghee, ginger and water. Batch yield unknown.",
+    "creatorClaimToReview": "Glowing skin, more even skin tone and complexion-related reasons to drink it.",
+    "editorialAction": "No clip-specific skin benefit established. Ghee is dairy-derived; verify allergen treatment locally. Develop as a flavor-led beverage after recipe and allergen checks. Remove timing/complexion promises.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5400,
+        "cue": "Finished drink",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5400,
+        "endMs": 7967,
+        "cue": "Water in pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7967,
+        "endMs": 15433,
+        "cue": "Saffron strands",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15433,
+        "endMs": 19300,
+        "cue": "Ginger prep",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19300,
+        "endMs": 27833,
+        "cue": "Cardamom",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27833,
+        "endMs": 33100,
+        "cue": "Heated mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 33100,
+        "endMs": 45633,
+        "cue": "Ghee caption",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V004",
+    "title": "Rice-water night cream mixed and jarred",
+    "category": "DIY topical",
+    "durationMs": 15167,
+    "description": "A clear gel, liquid labeled rice water and green capsules appear; the mixture is stirred, poured into a jar and promoted for nightly use.",
+    "observedSummary": "A clear gel, liquid labeled rice water and green capsules appear; the mixture is stirred, poured into a jar and promoted for nightly use.",
+    "reviewedDetail": "Creator labels the additions aloe vera, rice water and vitamin E. A label identifies the claimed material, not the concentration or stability.",
+    "materialsObserved": "rice water [overlay], clear gel [visual], capsule contents unknown",
+    "quantityNote": "No measured formula, storage validation or shelf life established.",
+    "creatorClaimToReview": "Daily use for glass skin.",
+    "editorialAction": "Stored water-based homemade cosmetic with unknown preservation. Exclude the overnight preparation and storage directions.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2933,
+        "cue": "Night cream title",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2933,
+        "endMs": 3500,
+        "cue": "Rice water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3500,
+        "endMs": 6100,
+        "cue": "Green capsules",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6100,
+        "endMs": 8867,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8867,
+        "endMs": 10133,
+        "cue": "Jar filling",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10133,
+        "endMs": 15167,
+        "cue": "Night-use claim",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V005",
+    "title": "Four-step at-home facial with ice, curd, rice powder and clay",
+    "category": "Daily routines",
+    "durationMs": 52700,
+    "description": "The presenter rubs an ice applicator over the face, massages two curd mixtures, brushes on a mask and peels it away.",
+    "observedSummary": "The presenter rubs an ice applicator over the face, massages two curd mixtures, brushes on a mask and peels it away.",
+    "reviewedDetail": "",
+    "materialsObserved": "ice, curd, honey, rice powder, Multani mitti [overlay]",
+    "quantityNote": "No measured amounts. Food-derived components appear in a topical sequence.",
+    "creatorClaimToReview": "Pore tightening, tan removal and instant glow.",
+    "editorialAction": "Direct cold contact, abrasive friction, and sequential irritating steps. Exclude the sequence from coaching. Keep individual actions as private evidence.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 8767,
+        "cue": "Ice on face",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8767,
+        "endMs": 19067,
+        "cue": "Curd and honey cleansing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19067,
+        "endMs": 33967,
+        "cue": "Curd and rice powder scrub",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 33967,
+        "endMs": 46200,
+        "cue": "Mask application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 46200,
+        "endMs": 52700,
+        "cue": "Mask lifts",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V006",
+    "title": "Beet, carrot and apple blended drink",
+    "category": "Glow Drinks",
+    "durationMs": 12208,
+    "description": "Beet-like root, carrot, apple and water enter a portable blender. The presenter pours a red drink and shows their cheek.",
+    "observedSummary": "Beet-like root, carrot, apple and water enter a portable blender. The presenter pours a red drink and shows their cheek.",
+    "reviewedDetail": "Overlay calls the root one piece of beetroot and names carrot, apple and water. It promises clearer skin in three weeks.",
+    "materialsObserved": "beetroot [visual], carrot, apple, water [overlay]",
+    "quantityNote": "Portions, water volume and serving yield unknown.",
+    "creatorClaimToReview": "Breakfast every day for clean, bright skin in three weeks; file title also calls it detox.",
+    "editorialAction": "Complexion and detox promises unsubstantiated. Develop as a drink after measured batch test, rights and nutrition checks. Remove the result and schedule claims.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2542,
+        "cue": "Finished drink",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2542,
+        "endMs": 3708,
+        "cue": "Root enters blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3708,
+        "endMs": 4875,
+        "cue": "Carrot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4875,
+        "endMs": 6500,
+        "cue": "Apple",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6500,
+        "endMs": 7583,
+        "cue": "Water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7583,
+        "endMs": 8625,
+        "cue": "Blend",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8625,
+        "endMs": 12208,
+        "cue": "Pour",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V007",
+    "title": "Honey-and-water facial roller presented for visible pores",
+    "category": "Homemade face masks",
+    "durationMs": 16800,
+    "description": "A molded applicator passes over the cheek and forehead. Captions show honey and water going into a vessel; the demonstrator massages the coated face.",
+    "observedSummary": "A molded applicator passes over the cheek and forehead. Captions show honey and water going into a vessel; the demonstrator massages the coated face.",
+    "reviewedDetail": "Overlay names multani mitti, honey and water. Roller temperature and a safe exposure protocol remain unverified.",
+    "materialsObserved": "multani mitti, honey, water [overlay]",
+    "quantityNote": "Ratios, contact time and formulation unverified.",
+    "creatorClaimToReview": "Getting rid of open pores.",
+    "editorialAction": "Cold-contact risk if frozen; no substantiation for closing pores. Exclude the how-to. Link an independently authored article on visible pores.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3633,
+        "cue": "Mold and claim",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3633,
+        "endMs": 4533,
+        "cue": "Honey",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4533,
+        "endMs": 7200,
+        "cue": "Water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7200,
+        "endMs": 11933,
+        "cue": "Face application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11933,
+        "endMs": 16367,
+        "cue": "Fingers at nose",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16367,
+        "endMs": 16800,
+        "cue": "Cheek close-up",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V008",
+    "title": "Coffee, potato juice and curd face mask with a tan-removal comparison",
+    "category": "Homemade face masks",
+    "durationMs": 77767,
+    "description": "The creator presents a before/after, heats an orange powder, mixes a dark paste, applies it across the face and shows the face after removal. Coffee, honey, potato juice, citrus and curd appear.",
+    "observedSummary": "The creator presents a before/after, heats an orange powder, mixes a dark paste, applies it across the face and shows the face after removal. Coffee, honey, potato juice, citrus and curd appear.",
+    "reviewedDetail": "Overlay also identifies honey, potato juice and curd/dahi. Before-and-after is a creator comparison.",
+    "materialsObserved": "coffee powder, honey, potato juice, citrus, curd [overlay or image], heated orange powder [visual]",
+    "quantityNote": "Amounts and safe exposure unverified.",
+    "creatorClaimToReview": "Tan removal and dramatic results.",
+    "editorialAction": "Citrus on skin followed by sunlight can cause a phototoxic reaction. Abrasive or irritating steps can worsen pigmentation. Exclude the procedure and before/after evidence from the member library.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5833,
+        "cue": "Mask hook",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5833,
+        "endMs": 6833,
+        "cue": "Comparison",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6833,
+        "endMs": 14767,
+        "cue": "Pan",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14767,
+        "endMs": 18433,
+        "cue": "Coffee powder",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18433,
+        "endMs": 23000,
+        "cue": "Potato juice",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 23000,
+        "endMs": 26267,
+        "cue": "Citrus",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26267,
+        "endMs": 31100,
+        "cue": "Curd and mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 31100,
+        "endMs": 49700,
+        "cue": "Applying paste",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 49700,
+        "endMs": 77767,
+        "cue": "Face after removal",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V009",
+    "title": "Rice flour, turmeric, honey, lemon and curd mask",
+    "category": "Homemade face masks",
+    "durationMs": 34667,
+    "description": "Text labels each ingredient and shows a smooth yellow paste. Closing captions propose frequent use and about 15 minutes of exposure.",
+    "observedSummary": "Text labels each ingredient and shows a smooth yellow paste. Closing captions propose frequent use and about 15 minutes of exposure.",
+    "reviewedDetail": "",
+    "materialsObserved": "rice flour, turmeric, honey, lemon, curd [overlay]",
+    "quantityNote": "No measured recipe. Creator says at least three times weekly, suggests daily, and describes roughly 15 minutes.",
+    "creatorClaimToReview": "Glass skin in five days.",
+    "editorialAction": "Raw lemon, aggressive frequency and unsupported appearance guarantee. Exclude the tutorial and frequency from routines.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6133,
+        "cue": "Complexion claim",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6133,
+        "endMs": 8133,
+        "cue": "Rice flour",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8133,
+        "endMs": 10133,
+        "cue": "Turmeric",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10133,
+        "endMs": 12133,
+        "cue": "Honey",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12133,
+        "endMs": 18133,
+        "cue": "Lemon",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18133,
+        "endMs": 22133,
+        "cue": "Curd",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22133,
+        "endMs": 30133,
+        "cue": "Mix",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 30133,
+        "endMs": 32133,
+        "cue": "Frequency caption",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 32133,
+        "endMs": 34667,
+        "cue": "Dwell-time caption",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V010",
+    "title": "Rose-petal and sugar body scrub mixed with body wash",
+    "category": "Body care",
+    "durationMs": 20200,
+    "description": "The clip shows scrubbing an arm and a leg, then combining crushed sugar, dried rose petals, honey, body wash, coconut oil and rose water in a jar.",
+    "observedSummary": "The clip shows scrubbing an arm and a leg, then combining crushed sugar, dried rose petals, honey, body wash, coconut oil and rose water in a jar.",
+    "reviewedDetail": "",
+    "materialsObserved": "sugar, dried rose petals, honey, body wash, coconut oil, rose water [overlay]",
+    "quantityNote": "Quantities and stability unknown.",
+    "creatorClaimToReview": "DIY body scrub demonstration.",
+    "editorialAction": "Mechanical abrasion and preservation changes after mixing a formulated product with food and water. Exclude the mixed-storage formula; keep body use distinct from facial care.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 1700,
+        "cue": "Jar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 1700,
+        "endMs": 4500,
+        "cue": "Arm application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4500,
+        "endMs": 7633,
+        "cue": "Leg application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7633,
+        "endMs": 8500,
+        "cue": "Crushed sugar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8500,
+        "endMs": 11000,
+        "cue": "Rose petals",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 12267,
+        "cue": "Honey",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12267,
+        "endMs": 14933,
+        "cue": "Body wash",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14933,
+        "endMs": 18733,
+        "cue": "Rose water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18733,
+        "endMs": 20200,
+        "cue": "Jar",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V011",
+    "title": "Potato slices shaped for the eye area",
+    "category": "Homemade face masks",
+    "durationMs": 41800,
+    "description": "A potato is peeled, sliced and cut to shape. Pieces cover the lower and upper eye area; the final overlay proposes daily application for a week.",
+    "observedSummary": "A potato is peeled, sliced and cut to shape. Pieces cover the lower and upper eye area; the final overlay proposes daily application for a week.",
+    "reviewedDetail": "",
+    "materialsObserved": "raw potato [overlay]",
+    "quantityNote": "Creator shows 30 minutes and daily for a week. No validated eye-area product or dosing.",
+    "creatorClaimToReview": "Dark-circle removal.",
+    "editorialAction": "Raw food placed close to the eye; contamination and irritation concerns. Exclude eye-area use and the daily reminder.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3633,
+        "cue": "Eye close-up",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3633,
+        "endMs": 19933,
+        "cue": "Potato and peeler",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19933,
+        "endMs": 23367,
+        "cue": "Thin slicing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 23367,
+        "endMs": 28533,
+        "cue": "Shaping",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 28533,
+        "endMs": 33433,
+        "cue": "Eye-area placement",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 33433,
+        "endMs": 40200,
+        "cue": "Timing claim",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 40200,
+        "endMs": 41800,
+        "cue": "Frequency claim",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V012",
+    "title": "Gram flour, coffee, yogurt and tomato face paste",
+    "category": "Homemade face masks",
+    "durationMs": 15367,
+    "description": "Text shows gram flour, coffee powder, curd/yogurt and tomato purée in a bowl; captions instruct applying to a cleansed face and rinsing.",
+    "observedSummary": "Text shows gram flour, coffee powder, curd/yogurt and tomato purée in a bowl; captions instruct applying to a cleansed face and rinsing.",
+    "reviewedDetail": "",
+    "materialsObserved": "gram flour, coffee powder, curd/yogurt, tomato purée [overlay]",
+    "quantityNote": "Amounts unknown. Overlay proposes 20 minutes and washing with cold water.",
+    "creatorClaimToReview": "Tan removal.",
+    "editorialAction": "Potential irritation and friction; timing and efficacy lack product-specific evidence. Exclude the tan-removal tutorial. Keep a neutral ingredient index entry only if clinically reviewed.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5033,
+        "cue": "Tan-removal title",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5033,
+        "endMs": 5433,
+        "cue": "Gram flour",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5433,
+        "endMs": 6433,
+        "cue": "Coffee",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6433,
+        "endMs": 7933,
+        "cue": "Curd",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7933,
+        "endMs": 9933,
+        "cue": "Tomato purée",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9933,
+        "endMs": 13933,
+        "cue": "Mix",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13933,
+        "endMs": 15367,
+        "cue": "Timing and rinse caption",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V013",
+    "title": "Topical red gel mixed in a glass bowl",
+    "category": "DIY topical",
+    "durationMs": 26633,
+    "description": "Overlay identifies beetroot juice and aloe vera gel. It claims fading scars and calls for overnight wear. Hold stored/leave-on DIY gel.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay identifies beetroot juice and aloe vera gel. It claims fading scars and calls for overnight wear. Hold stored/leave-on DIY gel.",
+    "materialsObserved": "beetroot juice, aloe vera gel",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Inspect the colorant and base before naming either. Shelf life unresolved.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Red gel preview",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 14000,
+        "cue": "Clear base and red mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 26000,
+        "cue": "Stirring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 26633,
+        "cue": "Hand swatch",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V014",
+    "title": "Golden leg paste mixed from powders and liquid",
+    "category": "Body care",
+    "durationMs": 18467,
+    "description": "Overlay candidates include 2 tbsp oats, 2 tbsp red lentils and 3 tbsp prepared powder plus yoghurt. Verify other components. Do not adopt storage claim.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay candidates include 2 tbsp oats, 2 tbsp red lentils and 3 tbsp prepared powder plus yoghurt. Verify other components. Do not adopt storage claim.",
+    "materialsObserved": "oats, red lentils, rice candidate, yoghurt",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Body-use demonstration. Verify each label and avoid extending it to facial use.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Leg application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 8000,
+        "cue": "Dry base in bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 14000,
+        "cue": "Container of powder",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 18000,
+        "cue": "Mixing paste",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 18467,
+        "cue": "Leg finish",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V015",
+    "title": "Garnier micellar water makeup-removal demonstration",
+    "category": "Skincare products",
+    "durationMs": 11267,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "Garnier micellar cleansing water, cotton pad",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm regional variant and label directions before describing eye or lip use.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Bottle front",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 5000,
+        "cue": "Cotton pad",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 9000,
+        "cue": "Swatch wiped",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Used pad",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 11267,
+        "cue": "Bottle return",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V016",
+    "title": "Pink curd-based face paste",
+    "category": "Homemade face masks",
+    "durationMs": 22400,
+    "description": "Overlays name rice flour, curd and beetroot juice and propose a 15-minute contact time. Timing is a creator claim.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays name rice flour, curd and beetroot juice and propose a 15-minute contact time. Timing is a creator claim.",
+    "materialsObserved": "rice flour, curd, beetroot juice",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Color change is visible. Dark-spot removal needs independent evidence.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 7000,
+        "cue": "Mask on face and dark-spot text",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 10000,
+        "cue": "Curd",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 15000,
+        "cue": "Dark ingredient added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 22000,
+        "cue": "Pink paste",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 22400,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V017",
+    "title": "Frozen red roller applied to the cheek",
+    "category": "DIY topical",
+    "durationMs": 8400,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "beetroot and cucumber per board; frozen roller",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board names beetroot and cucumber. Contents unresolved visually. Withhold direct ice use.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Roller shown",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 4000,
+        "cue": "Cheek contact",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 7000,
+        "cue": "Repeated passes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 8400,
+        "cue": "Face close-up",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V018",
+    "title": "Hot golden spice drink in a glass mug",
+    "category": "Glow Drinks",
+    "durationMs": 45633,
+    "description": "Overlay specifies 3 saffron strands and 2–3 crushed cardamom pods; ginger also appears. Check against V003.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay specifies 3 saffron strands and 2–3 crushed cardamom pods; ginger also appears. Check against V003.",
+    "materialsObserved": "water, saffron, ginger, cardamom, ghee",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Similar footage to V003. Check for an alternate edit before licensing.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 10000,
+        "cue": "Drink preview",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 20000,
+        "cue": "Red strands measured by hand",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 30000,
+        "cue": "Pot on stove",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 30000,
+        "endMs": 45000,
+        "cue": "Liquid poured",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 45000,
+        "endMs": 45633,
+        "cue": "Tasting",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V019",
+    "title": "Blended green leaf drink strained into a bottle",
+    "category": "Glow Drinks",
+    "durationMs": 27233,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "green leaves and sliced green produce; species unknown",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm leaf species and whether all ingredients are edible before publication.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Finished bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Leafy bunch",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 15000,
+        "cue": "Cutting produce",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 21000,
+        "cue": "Straining",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 27000,
+        "cue": "Bottling",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 27233,
+        "cue": "Tasting",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V020",
+    "title": "Botanical hair rinse strained into a spray bottle",
+    "category": "Hair care",
+    "durationMs": 22167,
+    "description": "Labels give 1 tbsp each clove, kalonji and fenugreek, 2 tbsp rosemary, 7–8 curry leaves and one glass of water. Creator heats for 6–8 minutes; these are documentary details only.",
+    "observedSummary": "",
+    "reviewedDetail": "Labels give 1 tbsp each clove, kalonji and fenugreek, 2 tbsp rosemary, 7–8 curry leaves and one glass of water. Creator heats for 6–8 minutes; these are documentary details only.",
+    "materialsObserved": "clove, kalonji, fenugreek, rosemary, curry leaves, water",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Hair-growth promise requires evidence. Hold stored water-based spray.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Bottle and dry ingredients",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 12000,
+        "cue": "Seeds and spices",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 17000,
+        "cue": "Mixed pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 22000,
+        "cue": "Straining",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 22167,
+        "cue": "Bottle",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V021",
+    "title": "Yellow paste applied around the mouth",
+    "category": "DIY topical",
+    "durationMs": 11400,
+    "description": "Overlay names wild turmeric, potato juice, yogurt, a few drops of lemon juice and a pinch of baking soda. Hold perioral use.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay names wild turmeric, potato juice, yogurt, a few drops of lemon juice and a pinch of baking soda. Hold perioral use.",
+    "materialsObserved": "wild turmeric, potato juice, yogurt, lemon juice, baking soda",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Withhold perioral treatment and pigmentation claims. Identify every ingredient.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Perioral comparison",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 5000,
+        "cue": "Orange paste",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 9000,
+        "cue": "Wiping skin",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Ingredients on plate",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 11400,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V022",
+    "title": "Ginger and clove spray presented as an acne remedy",
+    "category": "DIY topical",
+    "durationMs": 27967,
+    "description": "Overlay identifies a ginger and clove spray, with a 10-minute boil and 4–5 cloves. Reject acne-treatment and refrigerator shelf-life implications.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay identifies a ginger and clove spray, with a 10-minute boil and 4–5 cloves. Reject acne-treatment and refrigerator shelf-life implications.",
+    "materialsObserved": "ginger, cloves, water",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Route and botanical identity require review. Avoid acne treatment instructions.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Bottle preview",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 12000,
+        "cue": "Root pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 18000,
+        "cue": "Pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 27000,
+        "cue": "Dark pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 27967,
+        "cue": "Bottle held up",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V023",
+    "title": "Capsule and clear gel mixed for a hand swatch",
+    "category": "DIY topical",
+    "durationMs": 32500,
+    "description": "Overlay lists 2 vitamin E capsules, rose water and aloe vera gel. Leave-on facial use is proposed.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay lists 2 vitamin E capsules, rose water and aloe vera gel. Leave-on facial use is proposed.",
+    "materialsObserved": "vitamin E capsules, rose water, aloe vera gel",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "A capsule is visible. Identity, concentration and stability unresolved.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 7000,
+        "cue": "Green capsule",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 14000,
+        "cue": "Liquid added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 21000,
+        "cue": "Gel mixed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 32000,
+        "cue": "Hand application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 32000,
+        "endMs": 32500,
+        "cue": "Final swatch",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V024",
+    "title": "Brown neck paste with a citrus squeeze",
+    "category": "Body care",
+    "durationMs": 27267,
+    "description": "Text candidates include lentil powder, rice flour, coconut oil and lemon juice. Check original labels.",
+    "observedSummary": "",
+    "reviewedDetail": "Text candidates include lentil powder, rice flour, coconut oil and lemon juice. Check original labels.",
+    "materialsObserved": "red lentil powder, coffee powder, rice flour, lemon juice; oil identity pending",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Hold for citrus exposure and skin-lightening claims.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Neck application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Powder in bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 15000,
+        "cue": "Citrus squeezed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 24000,
+        "cue": "Rubbing neck",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 24000,
+        "endMs": 27267,
+        "cue": "Closing card",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V025",
+    "title": "Rice Water Bright cleanser texture and lather demo",
+    "category": "Skincare products",
+    "durationMs": 12667,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "Rice Water Bright foaming cleanser; second tube variant unconfirmed",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "The Face Shop is the board attribution. Verify both variants separately.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Two tubes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 5000,
+        "cue": "Cap opens",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 8000,
+        "cue": "Product dispensed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 12000,
+        "cue": "Rubbing palms",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 12667,
+        "cue": "Lather",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V026",
+    "title": "Rice and flaxseed textured face mask",
+    "category": "Homemade face masks",
+    "durationMs": 46133,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "rice and flaxseed per board; actual preparation unverified",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board names rice and flaxseed. Abrasion and outcome claims require review.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 10000,
+        "cue": "Mask on face",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 20000,
+        "cue": "Face close-up",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 26000,
+        "cue": "White powder added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 36000,
+        "cue": "Dark mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 36000,
+        "endMs": 46000,
+        "cue": "Application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 46000,
+        "endMs": 46133,
+        "cue": "Face reveal",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V027",
+    "title": "Yellow-brown face paste mixed on the stove",
+    "category": "Homemade face masks",
+    "durationMs": 11233,
+    "description": "Overlay names roasted turmeric, lemon juice, glycerine and water. Verify remaining powder and omit the timed tan-removal promise.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay names roasted turmeric, lemon juice, glycerine and water. Verify remaining powder and omit the timed tan-removal promise.",
+    "materialsObserved": "turmeric, coffee, besan, lemon juice, water; verify glycerine label against narration",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Heat and final temperature unknown. Hold tan-removal claim.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2024,
+        "cue": "Face preview",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2024,
+        "endMs": 4009,
+        "cue": "Yellow powder in pan",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4009,
+        "endMs": 7026,
+        "cue": "Mixing bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7026,
+        "endMs": 10003,
+        "cue": "White addition",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10003,
+        "endMs": 11233,
+        "cue": "Face wipe",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V028",
+    "title": "Pink facial mask made with seeds and dark red liquid",
+    "category": "Homemade face masks",
+    "durationMs": 34400,
+    "description": "Overlays identify beetroot juice, chia seeds and rice flour. They show soaking, blending, applying and rinsing.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays identify beetroot juice, chia seeds and rice flour. They show soaking, blending, applying and rinsing.",
+    "materialsObserved": "beetroot juice, chia, rice flour",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm ingredients individually. Before-and-after lighting cannot validate a skin effect.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Mask close-up",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 11000,
+        "cue": "Dark seeds",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 19000,
+        "cue": "Red liquid strained",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 26000,
+        "cue": "Bowl mixed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 34000,
+        "cue": "Face application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 34000,
+        "endMs": 34400,
+        "cue": "Face reveal",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V029",
+    "title": "Green blended drink with a skin-analysis promotion",
+    "category": "Glow Drinks",
+    "durationMs": 16700,
+    "description": "The creator calls the drink hyaluronic shots and refers to 2–3 glasses. There is no verified hyaluronic acid analysis, serving volume or skin outcome.",
+    "observedSummary": "",
+    "reviewedDetail": "The creator calls the drink hyaluronic shots and refers to 2–3 glasses. There is no verified hyaluronic acid analysis, serving volume or skin outcome.",
+    "materialsObserved": "green produce and liquid; ingredients unconfirmed",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Remove affiliate/diagnostic claims and any personal imagery until cleared.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Green drink and skin comparison",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 9000,
+        "cue": "Ingredients in blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Blending",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 14000,
+        "cue": "Drinking",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 16700,
+        "cue": "App score",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V030",
+    "title": "Warm seed infusion strained into a glass",
+    "category": "Glow Drinks",
+    "durationMs": 20667,
+    "description": "Text gives 2 glasses water, 1 tbsp each ajwain, cumin and fennel, and a pinch of black salt. Glass volume and drink yield unresolved.",
+    "observedSummary": "",
+    "reviewedDetail": "Text gives 2 glasses water, 1 tbsp each ajwain, cumin and fennel, and a pinch of black salt. Glass volume and drink yield unresolved.",
+    "materialsObserved": "water, ajwain/carom, jeera/cumin, fennel, black salt",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Nightly clear-skin instruction is unsupported. Verify ingredient labels.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Finished drink",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 7000,
+        "cue": "Water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 11000,
+        "cue": "Seeds in pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 13000,
+        "cue": "Simmer",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 18000,
+        "cue": "Strain",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 20667,
+        "cue": "Drinking",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V031",
+    "title": "Tomato and yellow powder rubbed on the face",
+    "category": "Homemade face masks",
+    "durationMs": 24533,
+    "description": "Overlay identifies tomato, coffee powder and turmeric powder. Do not recommend rubbing them on skin.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay identifies tomato, coffee powder and turmeric powder. Do not recommend rubbing them on skin.",
+    "materialsObserved": "tomato, coffee powder, turmeric",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Do not make abrasive or irritating facial application a routine.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Tomato and face",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 11000,
+        "cue": "Cut tomato",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 16000,
+        "cue": "Powder added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 19000,
+        "cue": "Facial contact",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 24000,
+        "cue": "Wiping",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 24000,
+        "endMs": 24533,
+        "cue": "Closing shot",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V032",
+    "title": "Golden under-eye paste and dry ingredient mixture",
+    "category": "Homemade face masks",
+    "durationMs": 23167,
+    "description": "Overlays include chickpea flour and turmeric. Creator proposes a 10-minute dwell. Exclude eye use.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays include chickpea flour and turmeric. Creator proposes a 10-minute dwell. Exclude eye use.",
+    "materialsObserved": "chickpea flour, turmeric; remaining powders unresolved",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Exclude eye-area DIY instructions. Ingredients and safety need verification.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Under-eye area",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 13000,
+        "cue": "Paste applied",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 15000,
+        "cue": "Powders on plate",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 20000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 23167,
+        "cue": "Eye close-up",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V033",
+    "title": "Amla juice blended, strained and frozen in portions",
+    "category": "Glow Drinks",
+    "durationMs": 58400,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "amla, liquid; confirm all additions",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm fruit weight and dilution. Cube count does not define servings.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 13000,
+        "cue": "Green fruit",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 19000,
+        "cue": "Whole fruit",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 26000,
+        "cue": "Blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 39000,
+        "cue": "Straining",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 39000,
+        "endMs": 45000,
+        "cue": "Filled tray",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 45000,
+        "endMs": 52000,
+        "cue": "Frozen portions",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 52000,
+        "endMs": 58400,
+        "cue": "Glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V034",
+    "title": "Green leaf and gram-flour facial scrub",
+    "category": "Homemade face masks",
+    "durationMs": 33600,
+    "description": "Overlay identifies neem juice, besan and haldi. The skin outcome in three days is unsupported.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay identifies neem juice, besan and haldi. The skin outcome in three days is unsupported.",
+    "materialsObserved": "neem juice, besan, haldi",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board mentions a price. Footage shows a homemade paste. Withhold abrasive application.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 11000,
+        "cue": "Green mask",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 15000,
+        "cue": "Leaves",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 18000,
+        "cue": "Grinding",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 26000,
+        "cue": "Besan added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 29000,
+        "cue": "Paste",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 33600,
+        "cue": "Face rubbing",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V035",
+    "title": "Homemade solid cleansing bar in a mould",
+    "category": "Body care",
+    "durationMs": 38000,
+    "description": "Overlay includes potato juice, glycerine, soap base, rice flour mixture and coffee. Verify full formula and reject storage directions.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay includes potato juice, glycerine, soap base, rice flour mixture and coffee. Verify full formula and reject storage directions.",
+    "materialsObserved": "potato juice, soap base, milk, glycerine, rice flour mixture, coffee",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Base composition and processing safety unresolved. No repeatable formulation.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 8000,
+        "cue": "Bar held",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 16000,
+        "cue": "Solid material handled",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 25000,
+        "cue": "Dark liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 29000,
+        "cue": "Heated mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 37000,
+        "cue": "Filled mould",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 37000,
+        "endMs": 38000,
+        "cue": "Bar",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V036",
+    "title": "Rice-water and capsule hair spray",
+    "category": "Hair care",
+    "durationMs": 24200,
+    "description": "Overlay includes rice soaked for two hours, rose water, aloe gel and two vitamin E capsules. Preservation unresolved.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay includes rice soaked for two hours, rose water, aloe gel and two vitamin E capsules. Preservation unresolved.",
+    "materialsObserved": "rice water, rose water, aloe gel, vitamin E capsules",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Stored DIY mixture. Do not schedule or assign shelf life.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Spray bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 8000,
+        "cue": "Rice and water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 13000,
+        "cue": "Straining",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 16000,
+        "cue": "Powder added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 21000,
+        "cue": "Capsules",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 24200,
+        "cue": "Bottle filled",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V037",
+    "title": "Overnight oats with fruit and seed toppings",
+    "category": "Food recipes",
+    "durationMs": 11567,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "oats, fruit, nuts and seeds; verify varieties and liquid base",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify dairy, toppings, cold storage and yield. Remove weight-loss promise.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 5000,
+        "cue": "Oats and seeds",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 6000,
+        "cue": "Liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Stirring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Fruit",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 11567,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V038",
+    "title": "Banana breakfast bowl with a creamy base and chopped toppings",
+    "category": "Food recipes",
+    "durationMs": 18767,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "banana, creamy base and chopped topping; base and topping unconfirmed",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check base identity, dairy and nuts before allergy filtering.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 8000,
+        "cue": "Base prepared",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 10000,
+        "cue": "Stirring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 14000,
+        "cue": "Banana sliced",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 18000,
+        "cue": "Chopped toppings",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 18767,
+        "cue": "Bowl",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V039",
+    "title": "COSRX snail mucin essence pump and texture demonstration",
+    "category": "Skincare products",
+    "durationMs": 15667,
+    "description": "Product text reads COSRX Advanced Snail 96 Mucin Power Essence. Region, batch and current formulation unverified.",
+    "observedSummary": "",
+    "reviewedDetail": "Product text reads COSRX Advanced Snail 96 Mucin Power Essence. Region, batch and current formulation unverified.",
+    "materialsObserved": "COSRX Advanced Snail 96 Mucin Power Essence",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board names Advanced Snail 96. Confirm country-specific label and formulation.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Box and bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 8000,
+        "cue": "Bottle displayed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 12000,
+        "cue": "Pump",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 15000,
+        "cue": "Hand swatch",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 15667,
+        "cue": "Package",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V040",
+    "title": "Yellow face mask mixed in a bowl and brushed on",
+    "category": "Homemade face masks",
+    "durationMs": 16133,
+    "description": "Source claims erasure of acne scars. Overlay includes yogurt, 1 tsp turmeric, 1 tsp honey and 15-minute contact. Hold this tutorial.",
+    "observedSummary": "",
+    "reviewedDetail": "Source claims erasure of acne scars. Overlay includes yogurt, 1 tsp turmeric, 1 tsp honey and 15-minute contact. Hold this tutorial.",
+    "materialsObserved": "yogurt, turmeric, honey",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Product and amounts uncertain. No clinical treatment outcome established.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Mask application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 7000,
+        "cue": "White powder",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 9000,
+        "cue": "Liquid added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 16000,
+        "cue": "Brushing face",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 16133,
+        "cue": "Face reveal",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V041",
+    "title": "Milk, turmeric, honey and coffee mixture for under-eye use",
+    "category": "Homemade face masks",
+    "durationMs": 14967,
+    "description": "Overlay specifies 1 tsp raw milk, ¼ tsp wild turmeric, 1 tsp honey and 1 tsp coffee powder. Reject eye-area use and daily/permanent result claims.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay specifies 1 tsp raw milk, ¼ tsp wild turmeric, 1 tsp honey and 1 tsp coffee powder. Reject eye-area use and daily/permanent result claims.",
+    "materialsObserved": "raw milk, wild turmeric, honey, coffee powder",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Reject under-eye instructions and permanent-removal claim.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Bowl and dark-circle claim",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 5000,
+        "cue": "Raw milk",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 6000,
+        "cue": "Turmeric",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 8000,
+        "cue": "Honey",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 9000,
+        "cue": "Coffee",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 14000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 14967,
+        "cue": "Eye comparison",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V042",
+    "title": "Pink blended rice face mask",
+    "category": "Homemade face masks",
+    "durationMs": 8333,
+    "description": "Overlays name cooked rice, beetroot juice and honey. Creator proposes 10 minutes.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays name cooked rice, beetroot juice and honey. Creator proposes 10 minutes.",
+    "materialsObserved": "cooked rice, beetroot juice, honey",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board names rice. Verify additions and hold unpreserved paste.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Face application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 3000,
+        "cue": "White base",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 4000,
+        "cue": "Red addition",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 6000,
+        "cue": "Liquid added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 8000,
+        "cue": "Blending",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 8333,
+        "cue": "Face reveal",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V043",
+    "title": "Mint and seed hot infusion",
+    "category": "Glow Drinks",
+    "durationMs": 19200,
+    "description": "Text lists water, mint, fennel, a pinch of turmeric, grated ginger and lemon, with a five-minute boil.",
+    "observedSummary": "",
+    "reviewedDetail": "Text lists water, mint, fennel, a pinch of turmeric, grated ginger and lemon, with a five-minute boil.",
+    "materialsObserved": "water, mint, fennel, turmeric, ginger, lemon",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Retitle by ingredients after verification. No skin-benefit or frequency claim.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Green infusion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 6000,
+        "cue": "Water and leaves",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 11000,
+        "cue": "Seeds",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 15000,
+        "cue": "Simmer",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 19000,
+        "cue": "Strain",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 19200,
+        "cue": "Glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V044",
+    "title": "Soaked chia seed and citrus drink",
+    "category": "Glow Drinks",
+    "durationMs": 16200,
+    "description": "Text gives one glass of water, 1 tbsp chia, 1 tbsp honey and juice of half a lemon. Neither glass capacity nor yield is verified.",
+    "observedSummary": "",
+    "reviewedDetail": "Text gives one glass of water, 1 tbsp chia, 1 tbsp honey and juice of half a lemon. Neither glass capacity nor yield is verified.",
+    "materialsObserved": "water, chia seeds, honey, lemon juice",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify dilution and serving. Remove guaranteed outcome from video and text.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Glass and water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 5000,
+        "cue": "Seeds added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 7000,
+        "cue": "Covered glass",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 11000,
+        "cue": "Soaking text",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 14000,
+        "cue": "Citrus",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 16000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 16200,
+        "cue": "Weight-loss claim",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V045",
+    "title": "Ginger and turmeric shot strained from a blender",
+    "category": "Glow Drinks",
+    "durationMs": 41867,
+    "description": "Narration adds orange, lemon, water or coconut water and black pepper; it describes straining. Acne and immunity claims are unverified.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration adds orange, lemon, water or coconut water and black pepper; it describes straining. Acne and immunity claims are unverified.",
+    "materialsObserved": "ginger, turmeric, orange, lemon, water or coconut water, black pepper",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board identifies ginger and turmeric. Treat as food, verify amounts and yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 9000,
+        "cue": "Yellow drink",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 18000,
+        "cue": "Roots",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 23000,
+        "cue": "Orange fruit",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 23000,
+        "endMs": 32000,
+        "cue": "Blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 32000,
+        "endMs": 36000,
+        "cue": "Straining",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 36000,
+        "endMs": 41000,
+        "cue": "Pouring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 41000,
+        "endMs": 41867,
+        "cue": "Tasting",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V046",
+    "title": "Red fruit and vegetable drink frozen in a cube tray",
+    "category": "Glow Drinks",
+    "durationMs": 25800,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "mixed red and orange produce, water; verify each ingredient",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board calls this glutathione shots. Contents and dose of glutathione unverified.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Filled tray",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 8000,
+        "cue": "Produce in blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 14000,
+        "cue": "Red blend",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 19000,
+        "cue": "Tray filled",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 25000,
+        "cue": "Diluted drink",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 25800,
+        "cue": "End card",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V047",
+    "title": "Orange facial paste labelled as a brightening mask",
+    "category": "Homemade face masks",
+    "durationMs": 33167,
+    "description": "Overlay names coffee, gram flour, raw milk and honey. It suggests 15 minutes twice weekly. Hold this mixture and the brightening claims.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay names coffee, gram flour, raw milk and honey. It suggests 15 minutes twice weekly. Hold this mixture and the brightening claims.",
+    "materialsObserved": "coffee, gram flour, raw milk, honey",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Remove whitening claims. Require independent formulation and safety review.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 7000,
+        "cue": "Brush application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 15000,
+        "cue": "Masked face",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 22000,
+        "cue": "Powder in bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 29000,
+        "cue": "Paste",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 33167,
+        "cue": "Face reveal",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V048",
+    "title": "Red produce cubes served in water",
+    "category": "Glow Drinks",
+    "durationMs": 53800,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "blended produce and water; verify components",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm yield and intended dilution. Distinguish from topical ice rollers.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 12000,
+        "cue": "Red cubes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 24000,
+        "cue": "Dark produce cut",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 24000,
+        "endMs": 29000,
+        "cue": "Blender jar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 35000,
+        "cue": "Blend",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 35000,
+        "endMs": 47000,
+        "cue": "Tray",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 47000,
+        "endMs": 53000,
+        "cue": "Dilution",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 53000,
+        "endMs": 53800,
+        "cue": "Cubes",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V049",
+    "title": "Face paste mixed from flour and dark powder",
+    "category": "Homemade face masks",
+    "durationMs": 29600,
+    "description": "Overlay identifies 1 tbsp besan, roasted turmeric and raw milk. Hold raw-milk paste and 10-minute lightening claim.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay identifies 1 tbsp besan, roasted turmeric and raw milk. Hold raw-milk paste and 10-minute lightening claim.",
+    "materialsObserved": "besan, roasted turmeric, raw milk",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Hold tan-removal and skin-lightening claims. Identify powders.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 10000,
+        "cue": "Facial application",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 16000,
+        "cue": "Rubbing cheek",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 19000,
+        "cue": "Powder in bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 23000,
+        "cue": "Dark ingredient",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 23000,
+        "endMs": 29000,
+        "cue": "Stirring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 29600,
+        "cue": "Face close-up",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V050",
+    "title": "Okra water presented as a clear-skin drink",
+    "category": "Glow Drinks",
+    "durationMs": 18600,
+    "description": "Overlay explicitly calls the preparation okra water. Disallow clear-skin promise.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay explicitly calls the preparation okra water. Disallow clear-skin promise.",
+    "materialsObserved": "okra, water",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify plant identity, holding temperature and time. Omit clear-skin claim.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Jar of cut pods",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 8000,
+        "cue": "Jar filled",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 10000,
+        "cue": "Pouring liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 14000,
+        "cue": "Glass texture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 18000,
+        "cue": "Drinking",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 18600,
+        "cue": "Empty glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V051",
+    "title": "Three seasoned onion preparations",
+    "category": "Food recipes",
+    "durationMs": 48667,
+    "description": "Onion is presented three ways: masala, creamy and green chutney. Labels include chilli powder, chaat masala, black salt, mustard oil, lemon, coriander, garlic and ginger across variants. Keep them separate.",
+    "observedSummary": "",
+    "reviewedDetail": "Onion is presented three ways: masala, creamy and green chutney. Labels include chilli powder, chaat masala, black salt, mustard oil, lemon, coriander, garlic and ginger across variants. Keep them separate.",
+    "materialsObserved": "onion, ice water, chilli powder, chaat masala, black salt, green chillies, mustard oil, lemon, coriander, garlic, ginger; variant specific",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Numeric filename. Verify condiment identities and whether these are alternatives.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Slicing onion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 16000,
+        "cue": "Water bath",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 21000,
+        "cue": "Red seasoning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 27000,
+        "cue": "Onion tossed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 37000,
+        "cue": "White onion in colander",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 37000,
+        "endMs": 48000,
+        "cue": "Green blend",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 48000,
+        "endMs": 48667,
+        "cue": "Green-coated onion",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V052",
+    "title": "Beetroot and oats chilla cooked on a griddle",
+    "category": "Food recipes",
+    "durationMs": 39967,
+    "description": "Overlay lists 1 inch ginger, 2 green chillies, 1 small beetroot, 1 tsp cumin, 1–2 tbsp water for blending, 1 cup instant oats, 1 cup suji, salt and 1–2 cups water for batter. Wheat in suji matters for gluten screening. Verify yield and cooking fat.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay lists 1 inch ginger, 2 green chillies, 1 small beetroot, 1 tsp cumin, 1–2 tbsp water for blending, 1 cup instant oats, 1 cup suji, salt and 1–2 cups water for batter. Wheat in suji matters for gluten screening. Verify yield and cooking fat.",
+    "materialsObserved": "beetroot, ginger, green chillies, cumin, oats, suji, water, salt",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check fat used, portion count and batter ingredients. Avoid weight-loss claim.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 9000,
+        "cue": "Folded red chilla",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 13000,
+        "cue": "Beetroot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 22000,
+        "cue": "Ground oats",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 26000,
+        "cue": "Red batter",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 35000,
+        "cue": "Griddle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 35000,
+        "endMs": 39967,
+        "cue": "Cooked surface",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V053",
+    "title": "Cabbage soup with chopped vegetables",
+    "category": "Food recipes",
+    "durationMs": 39100,
+    "description": "Narration names lentils and claims a reduction of more than half in cancer progression risk. Remove this medical claim from audio and captions; recipe review alone cannot clear the clip.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration names lentils and claims a reduction of more than half in cancer progression risk. Remove this medical claim from audio and captions; recipe review alone cannot clear the clip.",
+    "materialsObserved": "cabbage, lentils per narration, garlic, vegetables; verify stock and oil",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify protein source and measured amount before any protein label.",
+    "disposition": "Hold technique or claim",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 13000,
+        "cue": "Vegetable prep",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 22000,
+        "cue": "Garlic",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 26000,
+        "cue": "Cabbage added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 35000,
+        "cue": "Simmer",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 35000,
+        "endMs": 39000,
+        "cue": "Bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 39000,
+        "endMs": 39100,
+        "cue": "Tasting",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V054",
+    "title": "Infused-water bottle with cucumber-like rounds and herbs",
+    "category": "Glow Drinks",
+    "durationMs": 21433,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "water, green produce, herbs; chia label, other additions unconfirmed",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Product promotion and shopping link. Remove commercial call to action and detox claim.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5033,
+        "cue": "Bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5033,
+        "endMs": 9033,
+        "cue": "Water bottle markings",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9033,
+        "endMs": 12033,
+        "cue": "Fruit or cucumber slices",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12033,
+        "endMs": 19033,
+        "cue": "Leafy add-in",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19033,
+        "endMs": 21033,
+        "cue": "Shaking",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21033,
+        "endMs": 21433,
+        "cue": "Finished bottle",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V055",
+    "title": "Ribbon vegetable salad with creamy dressing",
+    "category": "Food recipes",
+    "durationMs": 26067,
+    "description": "Narration identifies one cucumber and one carrot. Dressing contains curd, salt, black pepper, chilli flakes, garlic, olive oil and lemon juice. Full quantities are referred to an external caption.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration identifies one cucumber and one carrot. Dressing contains curd, salt, black pepper, chilli flakes, garlic, olive oil and lemon juice. Full quantities are referred to an external caption.",
+    "materialsObserved": "cucumber, carrot, curd, salt, pepper, chilli flakes, garlic, olive oil, lemon",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Day 4 of a series is a single dish. Verify dressing allergens.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Dressing poured",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Bowl presentation",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 14000,
+        "cue": "Peeling cucumber",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 17000,
+        "cue": "Vegetable ribbons",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 23000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 23000,
+        "endMs": 26067,
+        "cue": "Dressing bowl",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V056",
+    "title": "Lemon coriander soya rice",
+    "category": "Food recipes",
+    "durationMs": 59900,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "butter, oregano, chilli flakes, garlic, chilli, onion, soya chunks, salt, coriander, rice, lemon zest",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board identifies soy. Check cooked rice handling, yield and protein calculation.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 13000,
+        "cue": "Rice preview",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 20000,
+        "cue": "Pan and liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 26000,
+        "cue": "Onion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 33000,
+        "cue": "Soya pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 33000,
+        "endMs": 39000,
+        "cue": "Herbs",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 39000,
+        "endMs": 52000,
+        "cue": "Rice added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 52000,
+        "endMs": 59900,
+        "cue": "Tossed rice",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V057",
+    "title": "Finely diced Shirazi salad with crisp bread pieces",
+    "category": "Food recipes",
+    "durationMs": 32233,
+    "description": "Narration identifies tortilla triangles, avocado oil, cucumber, red onion, tomato and an olive oil, lemon, salt and mint dressing. Verify tortilla flour.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration identifies tortilla triangles, avocado oil, cucumber, red onion, tomato and an olive oil, lemon, salt and mint dressing. Verify tortilla flour.",
+    "materialsObserved": "tortilla, avocado oil, cucumber, red onion, tomato, olive oil, lemon, salt, mint",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify bread composition and allergens. Distinct cut from V058.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 7000,
+        "cue": "Finished salad",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 11000,
+        "cue": "Triangular pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 18000,
+        "cue": "Cucumber",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 18000,
+        "endMs": 25000,
+        "cue": "Red onion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 28000,
+        "cue": "Tomato",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 28000,
+        "endMs": 32000,
+        "cue": "Dressing jar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 32000,
+        "endMs": 32233,
+        "cue": "Tossed salad",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V058",
+    "title": "Shirazi cucumber, tomato and onion salad with dried mint",
+    "category": "Food recipes",
+    "durationMs": 19800,
+    "description": "Narration identifies the pale diced ingredient as onion. Other ingredients include cucumber, tomato, olive oil, lime or lemon juice, salt, pepper and dried mint. Do not infer feta.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration identifies the pale diced ingredient as onion. Other ingredients include cucumber, tomato, olive oil, lime or lemon juice, salt, pepper and dried mint. Do not infer feta.",
+    "materialsObserved": "cucumber, tomato, onion, olive oil, lime or lemon, salt, pepper, dried mint",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify ingredient list and dressing yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Salad",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 6000,
+        "cue": "Chopped cucumber",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 8000,
+        "cue": "Tomatoes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 13000,
+        "cue": "Onion diced",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 17000,
+        "cue": "Citrus",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 19000,
+        "cue": "Seasoning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 19800,
+        "cue": "Toss",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V059",
+    "title": "Nut and dried-fruit shake",
+    "category": "Glow Drinks",
+    "durationMs": 21233,
+    "description": "Overlays list dates, pistachio, almonds, walnuts, warm milk, saffron and honey. A 30-minute soak is shown as text. Check the remaining dried fruit.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays list dates, pistachio, almonds, walnuts, warm milk, saffron and honey. A 30-minute soak is shown as text. Check the remaining dried fruit.",
+    "materialsObserved": "dates, pistachios, almonds, walnuts, milk, saffron, honey; verify remaining dried fruit",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Potential tree nuts and dairy. Verify identities and measured yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Glass and shake title",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 7000,
+        "cue": "Dry fruit in bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 12000,
+        "cue": "Milk-like liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 16000,
+        "cue": "Soaked mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 21000,
+        "cue": "Pouring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 21233,
+        "cue": "Finished glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V060",
+    "title": "Chopped vegetable salad with ground creamy dressing",
+    "category": "Food recipes",
+    "durationMs": 17833,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "chopped vegetables and creamy dressing; dressing composition not established",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Identify dressing base and allergens. Verify portions.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Mixed salad",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 8000,
+        "cue": "Presenter",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 9000,
+        "cue": "Herbs and vegetables",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Toss",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 15000,
+        "cue": "Seasoning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 17000,
+        "cue": "Grinding",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 17833,
+        "cue": "Dressing",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V061",
+    "title": "Fruit custard with a blended pale base",
+    "category": "Food recipes",
+    "durationMs": 26000,
+    "description": "Overlays name makhana, cashews, milk, saffron, cardamom, honey, grapes, chickoo, banana, pomegranate and apple. Flag milk and cashew.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays name makhana, cashews, milk, saffron, cardamom, honey, grapes, chickoo, banana, pomegranate and apple. Flag milk and cashew.",
+    "materialsObserved": "makhana, cashews, milk, saffron, cardamom, honey, grapes, chickoo, banana, pomegranate, apple",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify custard base and dairy or nuts. Refrigerate per reviewed recipe.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Custard poured over fruit",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 8000,
+        "cue": "Pale pieces in bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 14000,
+        "cue": "Liquid added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 17000,
+        "cue": "Blending",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 22000,
+        "cue": "Fruit",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 26000,
+        "cue": "Finished dish",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V062",
+    "title": "Apple and beet-colored drink cubes",
+    "category": "Glow Drinks",
+    "durationMs": 31133,
+    "description": "Overlays include ginger, apple, one lemon, carrots, two beets, turmeric and 475 ml water. Yield and final dilution unresolved.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays include ginger, apple, one lemon, carrots, two beets, turmeric and 475 ml water. Yield and final dilution unresolved.",
+    "materialsObserved": "ginger, apple, lemon, carrots, beets, turmeric, water",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm ingredient list and yield. No evidence for skin benefit.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 7000,
+        "cue": "Cube in glass",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 10000,
+        "cue": "Apple peeled",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 14000,
+        "cue": "Citrus peeled",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 21000,
+        "cue": "Blender ingredients",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 28000,
+        "cue": "Red puree",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 28000,
+        "endMs": 31000,
+        "cue": "Cube added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 31000,
+        "endMs": 31133,
+        "cue": "Finished drink",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V063",
+    "title": "Creamy cucumber, onion and vegetable salad",
+    "category": "Food recipes",
+    "durationMs": 25633,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "cucumber, onion, carrot, sweet corn, coriander, dressing with lemon and spices; base needs verification",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board promotes a printable card. Verify dressing identity and ingredients locally.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 11000,
+        "cue": "Dressing mixed",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 14000,
+        "cue": "Cucumber sliced",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 17000,
+        "cue": "Onion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 22000,
+        "cue": "Vegetables added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 25000,
+        "cue": "Dressing poured",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 25633,
+        "cue": "Toss",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V064",
+    "title": "Apple and oats smoothie with dry toppings",
+    "category": "Glow Drinks",
+    "durationMs": 20767,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "apple and oats per board; milk-like liquid and toppings need confirmation",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board claims around 450 kcal and 15 g protein. Both are unverified.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Glass",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 7000,
+        "cue": "Ingredients",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 9000,
+        "cue": "Dry fruit or nuts added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 13000,
+        "cue": "Liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 16000,
+        "cue": "Blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 20000,
+        "cue": "Pour",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 20767,
+        "cue": "Garnished glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V065",
+    "title": "Chocolate peanut butter banana bowl with berries",
+    "category": "Food recipes",
+    "durationMs": 49067,
+    "description": "Narration specifies 3–4 tbsp oat flour, 2 tbsp chia, mashed banana, chocolate peanut butter, milk of choice, fruit and chocolate, followed by overnight refrigeration. Brand and topping quantities matter.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration specifies 3–4 tbsp oat flour, 2 tbsp chia, mashed banana, chocolate peanut butter, milk of choice, fruit and chocolate, followed by overnight refrigeration. Brand and topping quantities matter.",
+    "materialsObserved": "oat flour, chia, banana, chocolate peanut butter, milk of choice, fruit, chocolate",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board identifies peanut. Verify dairy/soy in base and chocolate.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 11000,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 16000,
+        "cue": "Creamy base",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 22000,
+        "cue": "Dark pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 27000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 38000,
+        "cue": "Berries",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 38000,
+        "endMs": 49000,
+        "cue": "Chocolate",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 49000,
+        "endMs": 49067,
+        "cue": "Garnished bowl",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V066",
+    "title": "Achari paneer and vegetable roll",
+    "category": "Food recipes",
+    "durationMs": 27633,
+    "description": "Narration identifies an achari paneer roti, optional 1 tbsp curd and choice of protein and wrap. Milk, mustard and wheat may apply to the shown variant.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration identifies an achari paneer roti, optional 1 tbsp curd and choice of protein and wrap. Milk, mustard and wheat may apply to the shown variant.",
+    "materialsObserved": "paneer, onion, tomato, spices, optional curd, roti or tortilla",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm flatbread flour, filling and retained oil.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Finished wrap",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Heated pan",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 12000,
+        "cue": "Diced onion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 15000,
+        "cue": "Tomato",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 21000,
+        "cue": "Filling",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 27000,
+        "cue": "Greens and filling",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 27633,
+        "cue": "Folded wrap",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V067",
+    "title": "Pan-tossed soya-style chunks with peppers",
+    "category": "Food recipes",
+    "durationMs": 46250,
+    "description": "On-screen text identifies soya chunks, garlic, coriander, vinegar and oats flour. Verify remaining sauce ingredients.",
+    "observedSummary": "",
+    "reviewedDetail": "On-screen text identifies soya chunks, garlic, coriander, vinegar and oats flour. Verify remaining sauce ingredients.",
+    "materialsObserved": "soya chunks, garlic, coriander, vinegar, oats flour, peppers and seasonings",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Source claims high protein and weight loss. Verify chunk identity, soy and yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Served dish",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 10000,
+        "cue": "Water boils",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 20000,
+        "cue": "Chunks drained",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 31000,
+        "cue": "Browning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 31000,
+        "endMs": 41000,
+        "cue": "Peppers added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 41000,
+        "endMs": 46000,
+        "cue": "Toss",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 46000,
+        "endMs": 46250,
+        "cue": "Coated pieces",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V068",
+    "title": "Chickpea and vegetable bowl with orange dressing",
+    "category": "Food recipes",
+    "durationMs": 36367,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "chickpeas, peppers, orange dressing; rest unresolved",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check legume cooking state, dressing ingredients and yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 8000,
+        "cue": "Dressing poured",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 12000,
+        "cue": "Peppers prepared",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 16000,
+        "cue": "Chopped vegetables",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 20000,
+        "cue": "Blending dressing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 32000,
+        "cue": "Pan of chickpeas",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 32000,
+        "endMs": 36000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 36000,
+        "endMs": 36367,
+        "cue": "Served bowl",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V069",
+    "title": "Chickpea, onion and cucumber salad",
+    "category": "Food recipes",
+    "durationMs": 38867,
+    "description": "Overlays list tomato, cucumber, onion, chillies, coriander and roasted cumin powder.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays list tomato, cucumber, onion, chillies, coriander and roasted cumin powder.",
+    "materialsObserved": "chickpeas, tomato, cucumber, onion, chillies, coriander, cumin",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check legume cooking, oil and portion weights.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 13000,
+        "cue": "Chickpeas and seasoning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 17000,
+        "cue": "Cooked chickpeas",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 25000,
+        "cue": "Onion",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 34000,
+        "cue": "Dressing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 34000,
+        "endMs": 38000,
+        "cue": "Toss",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 38000,
+        "endMs": 38867,
+        "cue": "Served salad",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V070",
+    "title": "Griddled vegetable sandwich with green and red spreads",
+    "category": "Food recipes",
+    "durationMs": 60767,
+    "description": "Narration identifies paneer, about 1 tsp oil, 2 tsp sesame, ½ cup cooked black chickpeas, 2 green chillies, 2 garlic cloves, herbs, cucumber, tomato, onion and boiled beet. Check sesame, milk and bread allergens.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration identifies paneer, about 1 tsp oil, 2 tsp sesame, ½ cup cooked black chickpeas, 2 green chillies, 2 garlic cloves, herbs, cucumber, tomato, onion and boiled beet. Check sesame, milk and bread allergens.",
+    "materialsObserved": "paneer, oil, sesame, chickpeas, chillies, garlic, herbs, spinach, bread, cucumber, tomato, onion, beetroot, optional butter",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify cheese/paneer identity, milk, gluten and protein per serving.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 13000,
+        "cue": "Sandwich",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 20000,
+        "cue": "White slices seasoned",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 27000,
+        "cue": "Browning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 40000,
+        "cue": "Green spread",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 40000,
+        "endMs": 53000,
+        "cue": "Red filling",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 53000,
+        "endMs": 60000,
+        "cue": "Toasting",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 60000,
+        "endMs": 60767,
+        "cue": "Cut sandwich",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V071",
+    "title": "Gochujang noodle soup with egg topping",
+    "category": "Food recipes",
+    "durationMs": 26033,
+    "description": "Text names garlic, green onions, sugar, neutral oil, gochujang, light soy sauce, oyster sauce and rice vinegar. Check mollusc, soy and wheat before tagging.",
+    "observedSummary": "",
+    "reviewedDetail": "Text names garlic, green onions, sugar, neutral oil, gochujang, light soy sauce, oyster sauce and rice vinegar. Check mollusc, soy and wheat before tagging.",
+    "materialsObserved": "noodles, egg, garlic, green onions, sugar, oil, gochujang, soy sauce, oyster sauce, rice vinegar",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check egg doneness and wheat/soy/sesame in specific sauces.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Egg topping",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 14000,
+        "cue": "Bowl aromatics",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 17000,
+        "cue": "Sauce",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 20000,
+        "cue": "Broth poured",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 26000,
+        "cue": "Noodles",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 26033,
+        "cue": "Garnish",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V072",
+    "title": "Bread cubes in saffron milk custard",
+    "category": "Food recipes",
+    "durationMs": 59437,
+    "description": "Text identifies 5 bread slices, 3 tbsp ghee, 2 cups milk, saffron, ½ cup condensed milk, 2 tbsp custard powder and ½ cup milk for slurry. Verify final yield and bread/custard ingredients. The closing label identifies pistachio garnish, an additional allergen.",
+    "observedSummary": "",
+    "reviewedDetail": "Text identifies 5 bread slices, 3 tbsp ghee, 2 cups milk, saffron, ½ cup condensed milk, 2 tbsp custard powder and ½ cup milk for slurry. Verify final yield and bread/custard ingredients. The closing label identifies pistachio garnish, an additional allergen.",
+    "materialsObserved": "bread, ghee, milk, saffron, condensed milk, custard powder, pistachio",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify bread, dairy ingredients and dessert yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 13022,
+        "cue": "Served bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13022,
+        "endMs": 20012,
+        "cue": "Bread sliced",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20012,
+        "endMs": 26004,
+        "cue": "Bread cubes browning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26004,
+        "endMs": 39026,
+        "cue": "Golden cubes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 39026,
+        "endMs": 46016,
+        "cue": "White liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 46016,
+        "endMs": 59038,
+        "cue": "Simmer",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 59038,
+        "endMs": 59437,
+        "cue": "Serving",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V073",
+    "title": "Four flavored water combinations",
+    "category": "Glow Drinks",
+    "durationMs": 7233,
+    "description": "Text includes cucumber/mint, lemon/ginger, apple/cinnamon and grapefruit/rosemary among variants. Verify each full combination.",
+    "observedSummary": "",
+    "reviewedDetail": "Text includes cucumber/mint, lemon/ginger, apple/cinnamon and grapefruit/rosemary among variants. Verify each full combination.",
+    "materialsObserved": "water, cucumber, mint, lemon, ginger, apple/ACV label, cinnamon, honey, green tea, grapefruit juice, rosemary, sparkling water; variant specific",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Each bottle is a variant. Verify quantities and refrigerated holding.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Bottle lineup",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 3000,
+        "cue": "Cucumber bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 5000,
+        "cue": "Pale citrus slices",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 6000,
+        "cue": "Apple and spice bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 7000,
+        "cue": "Orange bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 7233,
+        "cue": "Final flavor",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V074",
+    "title": "Sprouted mung bean and vegetable salad",
+    "category": "Food recipes",
+    "durationMs": 38467,
+    "description": "Overlay lists cucumber, carrot, red onion, tomatoes, sprouted mung, cilantro, lime, salt and chilli powder. A cooking kill step is unverified.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay lists cucumber, carrot, red onion, tomatoes, sprouted mung, cilantro, lime, salt and chilli powder. A cooking kill step is unverified.",
+    "materialsObserved": "sprouted mung, cucumber, carrot, onion, tomatoes, cilantro, lime, salt, chilli powder",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify cooking step for sprouts. Hold raw-sprout instructions for higher-risk audiences.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 8000,
+        "cue": "Segmented ingredients",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 21000,
+        "cue": "Served bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 21000,
+        "endMs": 25000,
+        "cue": "Chopping",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 30000,
+        "cue": "Tomatoes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 30000,
+        "endMs": 38000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 38000,
+        "endMs": 38467,
+        "cue": "End card",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V075",
+    "title": "Layered mango dessert drink",
+    "category": "Glow Drinks",
+    "durationMs": 16567,
+    "description": "The title overlay identifies Mango Mastani. Dairy ingredients and quantities require confirmation.",
+    "observedSummary": "",
+    "reviewedDetail": "The title overlay identifies Mango Mastani. Dairy ingredients and quantities require confirmation.",
+    "materialsObserved": "mango, pale liquid and white topping; verify dairy",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm milk, ice cream or substitutes and added sugar.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 4000,
+        "cue": "Finished glass",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 5000,
+        "cue": "Base and topping",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 7000,
+        "cue": "White liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 11000,
+        "cue": "Mango pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 14000,
+        "cue": "Mango liquid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 16000,
+        "cue": "White topping",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 16567,
+        "cue": "Finished glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V076",
+    "title": "Chickpea salad with curd and walnut dressing",
+    "category": "Food recipes",
+    "durationMs": 17100,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "boiled chickpeas, onion, cucumber, peppers, curd, walnut, mint, lemon, olive oil, salt and pepper; water optional per report",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board lists curd, walnut, mint, lemon and oil. Verify milk/tree nuts and amounts.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Dressing over salad",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 6000,
+        "cue": "Boiled chickpeas",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Vegetables",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 11000,
+        "cue": "Dressing base",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 11000,
+        "endMs": 15000,
+        "cue": "Citrus",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 17000,
+        "cue": "Blending",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 17100,
+        "cue": "Dressing added",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V077",
+    "title": "Vegetable rice bath with blended herbs",
+    "category": "Food recipes",
+    "durationMs": 44667,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "rice, herbs, coconut, chillies, ghee, carrots, beans, potato, seasonings",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify oil, cooked yield and safe rice cooling.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 10000,
+        "cue": "Prepared rice",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 15000,
+        "cue": "Herbs in blender",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 20000,
+        "cue": "Fat in pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 29000,
+        "cue": "Vegetables",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 34000,
+        "cue": "Green blend",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 34000,
+        "endMs": 44000,
+        "cue": "Rice",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 44000,
+        "endMs": 44667,
+        "cue": "Finished pot",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V078",
+    "title": "One-pot rasam rice",
+    "category": "Food recipes",
+    "durationMs": 52300,
+    "description": "Overlay quantities include ¼ cup toor dal and 2 tbsp moong dal (check against full-resolution original). Verify rice and batch yield.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay quantities include ¼ cup toor dal and 2 tbsp moong dal (check against full-resolution original). Verify rice and batch yield.",
+    "materialsObserved": "rice, toor dal, moong dal, ghee, mustard seeds, cumin, curry leaves, chilli, tomato, turmeric, rasam powder, salt, tamarind water",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm grain/pulse quantities, liquid and cooking endpoint.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 12000,
+        "cue": "Finished dish",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 17000,
+        "cue": "Rice and pulses",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 23000,
+        "cue": "Rinsing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 23000,
+        "endMs": 29000,
+        "cue": "Pot of water",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 29000,
+        "endMs": 40000,
+        "cue": "Red mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 40000,
+        "endMs": 46000,
+        "cue": "Cooking",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 46000,
+        "endMs": 52300,
+        "cue": "Garnishing",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V079",
+    "title": "Seasoned curd served with rice",
+    "category": "Food recipes",
+    "durationMs": 25567,
+    "description": "Hindi ASR identifies dahi (curd), onion, coriander and a hot spice tempering served with rice. Machine text is noisy. Verify uncertain spice names with a Hindi-speaking editor.",
+    "observedSummary": "",
+    "reviewedDetail": "Hindi ASR identifies dahi (curd), onion, coriander and a hot spice tempering served with rice. Machine text is noisy. Verify uncertain spice names with a Hindi-speaking editor.",
+    "materialsObserved": "rice, curd, onion, coriander, hot spice tempering; verify individual spices",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "White base appears dairy-like. Verify identity and refrigeration requirements.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Rice plate",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 8000,
+        "cue": "White base",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 14000,
+        "cue": "Herbs",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 17000,
+        "cue": "Hot seasoning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 22000,
+        "cue": "Pouring seasoning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 25000,
+        "cue": "Mixing",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 25567,
+        "cue": "Plating",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V080",
+    "title": "Apple and red fruit blended drink",
+    "category": "Glow Drinks",
+    "durationMs": 15667,
+    "description": "Text includes ½ boiled beetroot, small carrot pieces, ½ cup pomegranate seeds, ½ inch ginger, 1 small amla and ½ cup water. Verify apple quantity and strained yield.",
+    "observedSummary": "",
+    "reviewedDetail": "Text includes ½ boiled beetroot, small carrot pieces, ½ cup pomegranate seeds, ½ inch ginger, 1 small amla and ½ cup water. Verify apple quantity and strained yield.",
+    "materialsObserved": "apple, beetroot, carrot, pomegranate, ginger, amla, water",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check fruit list, strained yield and pulp loss.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Finished red juice",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 5000,
+        "cue": "Apple pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 7000,
+        "cue": "Pale fruit pieces",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 10000,
+        "cue": "Red arils",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 13000,
+        "cue": "Blending",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 13000,
+        "endMs": 15000,
+        "cue": "Pouring",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 15667,
+        "cue": "Glass",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V081",
+    "title": "Seven-day fruit and vegetable juice series",
+    "category": "Glow Drinks",
+    "durationMs": 8000,
+    "description": "Overlay cycles through seven days: apple–beet, apple, carrot–apple, sweet lime, orange–apple, beet–carrot and orange. Seven drinks do not constitute a diet plan.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay cycles through seven days: apple–beet, apple, carrot–apple, sweet lime, orange–apple, beet–carrot and orange. Seven drinks do not constitute a diet plan.",
+    "materialsObserved": "apple, beetroot, carrot, sweet lime, orange; seven variants",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Series of drinks. Confirm each label, variant and yield independently.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 1233,
+        "cue": "Day 1 · Apple and beetroot",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      },
+      {
+        "startMs": 1233,
+        "endMs": 2367,
+        "cue": "Day 2 · Apple juice",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      },
+      {
+        "startMs": 2367,
+        "endMs": 3500,
+        "cue": "Day 3 · Carrot and apple",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      },
+      {
+        "startMs": 3500,
+        "endMs": 4667,
+        "cue": "Day 4 · Sweet lime juice",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      },
+      {
+        "startMs": 4667,
+        "endMs": 5767,
+        "cue": "Day 5 · Orange and apple",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      },
+      {
+        "startMs": 5767,
+        "endMs": 6900,
+        "cue": "Day 6 · Beetroot and carrot",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      },
+      {
+        "startMs": 6900,
+        "endMs": 8000,
+        "cue": "Day 7 · Orange juice",
+        "status": "source frame checked at first readable day label; delivery QA pending"
+      }
+    ]
+  },
+  {
+    "id": "V082",
+    "title": "Spinach and garlic rice",
+    "category": "Food recipes",
+    "durationMs": 44133,
+    "description": "Overlays include spinach, mint, coriander, 2 green chillies, ginger-garlic, grated coconut, 2 tbsp oil, ½ tsp cumin seeds and ½ tsp coriander powder.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlays include spinach, mint, coriander, 2 green chillies, ginger-garlic, grated coconut, 2 tbsp oil, ½ tsp cumin seeds and ½ tsp coriander powder.",
+    "materialsObserved": "rice, spinach, mint, coriander, chillies, ginger, garlic, coconut, oil, cumin, coriander powder, salt",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify cooked-rice weight, retained oil and safe cooling.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 5000,
+        "cue": "Lunchbox rice",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 10000,
+        "cue": "Spinach",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 15000,
+        "cue": "Ginger and garlic",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 20000,
+        "cue": "Oil",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 24000,
+        "cue": "Sauté",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 24000,
+        "endMs": 34000,
+        "cue": "Covered pot",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 34000,
+        "endMs": 44000,
+        "cue": "Rice added",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 44000,
+        "endMs": 44133,
+        "cue": "Green rice",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V083",
+    "title": "Spiced corn bowl with creamy dressing and herbs",
+    "category": "Food recipes",
+    "durationMs": 35267,
+    "description": "Narration identifies street-style corn salad and includes motivational messages. It gives no verified macros. Reject board-only keto tag.",
+    "observedSummary": "",
+    "reviewedDetail": "Narration identifies street-style corn salad and includes motivational messages. It gives no verified macros. Reject board-only keto tag.",
+    "materialsObserved": "corn, creamy dressing, red condiment, herbs; brands unresolved",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board says keto. Verify carbohydrate estimate, portion and all toppings.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 8000,
+        "cue": "Finished bowl",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 16000,
+        "cue": "Corn cooking",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 16000,
+        "endMs": 19000,
+        "cue": "Browning",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 19000,
+        "endMs": 27000,
+        "cue": "Creamy and red condiments",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 27000,
+        "endMs": 31000,
+        "cue": "Herbs",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 31000,
+        "endMs": 35000,
+        "cue": "Serve",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 35000,
+        "endMs": 35267,
+        "cue": "Closing shot",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V084",
+    "title": "Green mung dosa or pesarattu",
+    "category": "Food recipes",
+    "durationMs": 26900,
+    "description": "Overlay names whole green moong, rice, green chillies, coriander, spinach, salt, water and oil/ghee. The soaking and griddle steps are visible. Verify cooked yield.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay names whole green moong, rice, green chillies, coriander, spinach, salt, water and oil/ghee. The soaking and griddle steps are visible. Verify cooked yield.",
+    "materialsObserved": "whole green moong, rice, green chillies, coriander, spinach, water, salt, oil/ghee",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board names pesarattu. Confirm pulse and grain quantities and cooked yield.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 6000,
+        "cue": "Green batter on griddle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Grains and pulses",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 12000,
+        "cue": "Soaked mixture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 17000,
+        "cue": "Greens",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 20000,
+        "cue": "Blended batter",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 26000,
+        "cue": "Griddle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 26000,
+        "endMs": 26900,
+        "cue": "Spreading",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V085",
+    "title": "Paired cleanser, serum and moisturizer products",
+    "category": "Daily routines",
+    "durationMs": 7233,
+    "description": "Overlay includes a sunscreen comparison. Verify all categories and SKUs pair by pair.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay includes a sunscreen comparison. Verify all categories and SKUs pair by pair.",
+    "materialsObserved": "paired cleanser, serum, moisturizer and sunscreen; Simple, Minimalist, Pond's and WishCare appear on packaging; resolve all variants",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Review each exact SKU and label before using skin-type assignments.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Cleanser tubes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 5000,
+        "cue": "Serum bottles",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 7000,
+        "cue": "Moisturizer jars",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 7233,
+        "cue": "Final sunscreen pair",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V086",
+    "title": "Moisturizer pairs labelled for dry and oily skin",
+    "category": "Skincare products",
+    "durationMs": 9033,
+    "description": "Overlay labels these as moisturizers. Product shapes alone do not identify cleanser or other categories.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay labels these as moisturizers. Product shapes alone do not identify cleanser or other categories.",
+    "materialsObserved": "moisturizer pairs including CeraVe, Minimalist, Cetaphil and Pond's label candidates",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Compare with V094 for a source variant. Package appearance cannot establish suitability.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Two tubes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 6000,
+        "cue": "Lotion and jar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Two jars",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 9033,
+        "cue": "Final pair",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V087",
+    "title": "Face wash, sunscreen and scrub comparison",
+    "category": "Skincare products",
+    "durationMs": 7067,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "cleanser, sunscreen, scrub and lip balm comparisons; exact variants need verification",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Replace best/worst rankings with verifiable label attributes.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Face wash pair",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 5000,
+        "cue": "Sunscreen pair",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5000,
+        "endMs": 7000,
+        "cue": "Scrub pair",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 7067,
+        "cue": "Tinted lip balm comparison",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V088",
+    "title": "Plum niacinamide and rice-water toner bottle demo",
+    "category": "Skincare products",
+    "durationMs": 10967,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "Plum rice water and niacinamide toner; percentage requires package verification",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "3% is a board claim. Verify printed concentration and regional formulation.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Bottle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 4000,
+        "cue": "Label",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 7000,
+        "cue": "Pump",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 9000,
+        "cue": "Nozzle",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 10000,
+        "cue": "Bottle shown",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 10967,
+        "cue": "Product shot",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V089",
+    "title": "Simple facial wash packaging and gel texture",
+    "category": "Skincare products",
+    "durationMs": 25633,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "Simple Kind to Skin Refreshing Facial Wash",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Check precise Simple variant, claims and label directions.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 8000,
+        "cue": "Tube close-up",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 8000,
+        "endMs": 14000,
+        "cue": "Front label",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14000,
+        "endMs": 17000,
+        "cue": "Lightweight text",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 17000,
+        "endMs": 22000,
+        "cue": "Gel texture",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 25000,
+        "cue": "Application imagery",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 25000,
+        "endMs": 25633,
+        "cue": "Product shot",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V090",
+    "title": "Parallel skincare routines for dry and oily skin",
+    "category": "Daily routines",
+    "durationMs": 9333,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "face wash, toner, serum, moisturizer and sunscreen comparisons; confirm each pair",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Verify every product. The comparison does not establish incompatibility.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3033,
+        "cue": "Cleanser pairs",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3033,
+        "endMs": 5033,
+        "cue": "Toner pairs",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5033,
+        "endMs": 7033,
+        "cue": "Serums",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7033,
+        "endMs": 9033,
+        "cue": "Moisturizers",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9033,
+        "endMs": 9333,
+        "cue": "Sunscreens",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V091",
+    "title": "Sunscreen tubes and hand swatches",
+    "category": "Skincare products",
+    "durationMs": 22800,
+    "description": "The source requires individual editorial review before lesson instructions can be prepared.",
+    "observedSummary": "",
+    "reviewedDetail": "",
+    "materialsObserved": "sunscreen tubes, including Aqualogica and Dot & Key label candidates; exact variants unresolved",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Board price under ₹500 is time-sensitive. Swatches cannot establish SPF protection.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "cue": "Product lineup",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 2000,
+        "endMs": 7000,
+        "cue": "Pink tube",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 12000,
+        "cue": "Yellow tube",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12000,
+        "endMs": 15000,
+        "cue": "Hand swatch",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 15000,
+        "endMs": 20000,
+        "cue": "Red tube",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 20000,
+        "endMs": 22000,
+        "cue": "Orange tube",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 22000,
+        "endMs": 22800,
+        "cue": "Texture",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V092",
+    "title": "Tinted lip balm swatch and packaging",
+    "category": "Skincare products",
+    "durationMs": 14567,
+    "description": "WishCare Ceramide Lip Balm and tinted labeling are visible. Check exact variant against the original packaging.",
+    "observedSummary": "",
+    "reviewedDetail": "WishCare Ceramide Lip Balm and tinted labeling are visible. Check exact variant against the original packaging.",
+    "materialsObserved": "WishCare Ceramide Lip Balm, tinted",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Confirm brand, shade, ingredients and sponsorship before commerce use.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3033,
+        "cue": "Tube in hand",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3033,
+        "endMs": 5033,
+        "cue": "Skin swatch",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 5033,
+        "endMs": 9033,
+        "cue": "Outer box",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9033,
+        "endMs": 12033,
+        "cue": "Balm open",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 12033,
+        "endMs": 14033,
+        "cue": "Lip product",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 14033,
+        "endMs": 14567,
+        "cue": "Texture",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V093",
+    "title": "Dot & Key gel moisturizer package and forearm swatch",
+    "category": "Skincare products",
+    "durationMs": 10133,
+    "description": "At about 2 s the carton reads Dot & Key, 72 HR Hydrating Gel Moisturizer + Probiotics. Region, full SKU and hydration duration are unconfirmed. The duration is a packaging claim.",
+    "observedSummary": "",
+    "reviewedDetail": "At about 2 s the carton reads Dot & Key, 72 HR Hydrating Gel Moisturizer + Probiotics. Region, full SKU and hydration duration are unconfirmed. The duration is a packaging claim.",
+    "materialsObserved": "Dot & Key 72 HR Hydrating Gel Moisturizer + Probiotics, carton text",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Uncertain product class and identity. No endorsement from swatch.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 1000,
+        "cue": "Jar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 1000,
+        "endMs": 3000,
+        "cue": "Texture lifted",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 4000,
+        "cue": "Carton",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 4000,
+        "endMs": 7000,
+        "cue": "Pump lid",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 7000,
+        "endMs": 10000,
+        "cue": "Forearm swatch",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 10000,
+        "endMs": 10133,
+        "cue": "Rubbed-in finish",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  },
+  {
+    "id": "V094",
+    "title": "Moisturizer comparison for dry and oily skin",
+    "category": "Skincare products",
+    "durationMs": 9100,
+    "description": "Overlay identifies moisturizers. Compare individual frames against V086 before treating these as distinct tutorials.",
+    "observedSummary": "",
+    "reviewedDetail": "Overlay identifies moisturizers. Compare individual frames against V086 before treating these as distinct tutorials.",
+    "materialsObserved": "moisturizer pairs, including Cetaphil and Pond's; compare V086",
+    "quantityNote": "",
+    "creatorClaimToReview": "",
+    "editorialAction": "Strong visual overlap with V086. Check rights and merge only after source review.",
+    "disposition": "Editorial candidate; review required",
+    "rightsStatus": "unverified",
+    "textApproved": false,
+    "mediaApproved": false,
+    "publicationEligible": false,
+    "chapterCandidates": [
+      {
+        "startMs": 0,
+        "endMs": 3000,
+        "cue": "Two tubes",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 3000,
+        "endMs": 6000,
+        "cue": "Lotion and jar",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 6000,
+        "endMs": 9000,
+        "cue": "Two jars",
+        "status": "sample anchor; verify first action frame"
+      },
+      {
+        "startMs": 9000,
+        "endMs": 9100,
+        "cue": "Final pair",
+        "status": "sample anchor; verify first action frame"
+      }
+    ]
+  }
+]

@@ -18,6 +18,7 @@ import 'skin_library.dart';
 import 'skin_plan.dart';
 import 'skin_routine.dart';
 import 'skin_setup.dart';
+import 'skin_video_library.dart';
 
 class SkinExploreScreen extends StatefulWidget {
   const SkinExploreScreen({super.key, this.onOpenRoutine});
@@ -161,6 +162,13 @@ class _SkinExploreScreenState extends State<SkinExploreScreen> {
         else ...[
           SliverToBoxAdapter(child: _BuildRoutineEntry(onOpenRoutine: widget.onOpenRoutine)),
           SliverToBoxAdapter(
+            child: _VideoLibraryEntry(
+              onTap: () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SkinVideoLibraryScreen()));
+              },
+            ),
+          ),
+          SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
               child: Text(t.skinBrowseTopics, style: Theme.of(context).textTheme.titleLarge),
@@ -228,6 +236,63 @@ class _SkinExploreScreenState extends State<SkinExploreScreen> {
     _route = null;
     _filtersOpen = false;
     _onSearchChanged(_searchController.text);
+  }
+}
+
+class _VideoLibraryEntry extends StatelessWidget {
+  const _VideoLibraryEntry({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+      child: Material(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(18),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: gc.border),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(14)),
+                  child: Icon(Icons.video_library_outlined, color: gc.accent),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Original video library',
+                        style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        '94 source lessons · member playback awaits review',
+                        style: AppTheme.f(12.5, color: gc.textSecondary),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.arrow_forward_ios_rounded, size: 16, color: gc.textSecondary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

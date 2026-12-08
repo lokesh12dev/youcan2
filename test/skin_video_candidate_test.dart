@@ -1,0 +1,49 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:youcan/models/skin_video_candidate.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('loads each source occurrence and keeps unverified chapter cues held', () async {
+    final candidates = await SkinVideoCandidate.loadAll();
+
+    expect(candidates, hasLength(94));
+    expect(candidates.map((item) => item.id).toSet(), hasLength(94));
+    expect(candidates.fold<int>(0, (total, item) => total + item.chapterCandidates.length), 579);
+    expect(candidates.every((item) => item.rightsStatus == 'unverified'), isTrue);
+    expect(candidates.every((item) => !item.publicationEligible && !item.mediaApproved), isTrue);
+    expect(
+      candidates.every(
+        (item) => item.chapterCandidates.every((cue) {
+          final status = cue.status.toLowerCase();
+          return status.contains('verify') || status.contains('pending');
+        }),
+      ),
+      isTrue,
+    );
+  });
+
+  test('source duration formatter handles minute and second boundaries', () {
+    final candidate = SkinVideoCandidate(
+      id: 'V001',
+      title: 'Example',
+      category: 'Daily routines',
+      durationMs: 60500,
+      description: '',
+      observedSummary: '',
+      reviewedDetail: '',
+      materialsObserved: '',
+      quantityNote: '',
+      creatorClaimToReview: '',
+      editorialAction: '',
+      disposition: '',
+      rightsStatus: 'unverified',
+      textApproved: false,
+      mediaApproved: false,
+      publicationEligible: false,
+      chapterCandidates: const [],
+    );
+
+    expect(candidate.durationLabel, '1:00');
+  });
+}
