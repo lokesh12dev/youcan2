@@ -28,11 +28,9 @@ Future<void> main() async {
     await capture('startup');
 
     // Check if welcome screen appears (fresh sign-in) or session was already restored
-    var welcomeShown = false;
     try {
       final welcome = find.byValueKey('auth-google');
       await driver.waitFor(welcome, timeout: const Duration(seconds: 15));
-      welcomeShown = true;
       await capture('welcome');
 
       await driver.tap(welcome);

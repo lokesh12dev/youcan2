@@ -13,6 +13,8 @@ import 'package:youcan/screens/nutrition/skin_explore.dart';
 import 'package:youcan/screens/nutrition/skin_category.dart';
 import 'package:youcan/screens/nutrition/skin_hub.dart';
 import 'package:youcan/screens/nutrition/skin_lesson.dart';
+import 'package:youcan/screens/nutrition/skin_library.dart';
+import 'package:youcan/screens/nutrition/skin_search.dart';
 import 'package:youcan/screens/nutrition/skin_setup.dart';
 import 'package:youcan/services/backup_zip.dart';
 import 'package:youcan/services/food_library.dart';
@@ -395,6 +397,23 @@ void main() {
         expect(known, contains(product.category), reason: product.id);
         expect(product.ingredients, isNotEmpty, reason: product.id);
       }
+    });
+
+    testWidgets('a search result ingredient opens its reviewed detail', (tester) async {
+      final ingredient = samples.ingredients.firstWhere((item) => item.name.isNotEmpty);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: SkinSearchScreen(initialQuery: ingredient.name, catalog: samples),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final result = find.descendant(of: find.byType(ListView), matching: find.text(ingredient.name)).first;
+      await tester.ensureVisible(result);
+      await tester.tap(result);
+      await tester.pumpAndSettle();
+      expect(find.byType(SkinIngredientScreen), findsOneWidget);
+      expect(find.text(ingredient.name), findsWidgets);
     });
   });
 

@@ -12,18 +12,22 @@ import '../../../theme/app_theme.dart';
 import '../../../widgets/svg_icon.dart';
 import '../../../widgets/ui_kit.dart';
 import 'skin_lesson.dart';
+import 'skin_library.dart';
 
 class SkinSearchScreen extends StatefulWidget {
-  const SkinSearchScreen({super.key, this.initialQuery = ''});
+  const SkinSearchScreen({super.key, this.initialQuery = '', this.catalog});
 
   final String initialQuery;
+
+  /// Test/embedding override; the app uses the loaded singleton.
+  final SkinCatalog? catalog;
 
   @override
   State<SkinSearchScreen> createState() => _SkinSearchScreenState();
 }
 
 class _SkinSearchScreenState extends State<SkinSearchScreen> {
-  final SkinCatalog _catalog = SkinCatalog.instance;
+  SkinCatalog get _catalog => widget.catalog ?? SkinCatalog.instance;
   final TextEditingController _controller = TextEditingController();
   String _query = '';
   SearchResultSet? _results;
@@ -174,7 +178,7 @@ class _SkinSearchScreenState extends State<SkinSearchScreen> {
                             ),
                           ),
                           for (final ing in _results!.ingredients)
-                            _SearchResultIngredientTile(ingredient: ing),
+                            _SearchResultIngredientTile(ingredient: ing, catalog: widget.catalog),
                         ],
                       ],
                     ),
@@ -255,9 +259,10 @@ class _SearchResultLessonTile extends StatelessWidget {
 }
 
 class _SearchResultIngredientTile extends StatelessWidget {
-  const _SearchResultIngredientTile({required this.ingredient});
+  const _SearchResultIngredientTile({required this.ingredient, this.catalog});
 
   final IngredientNode ingredient;
+  final SkinCatalog? catalog;
 
   @override
   Widget build(BuildContext context) {
@@ -265,9 +270,9 @@ class _SearchResultIngredientTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Pressable(
-        onTap: () {
-          // TODO: Open ingredient detail
-        },
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => SkinIngredientScreen(ingredientId: ingredient.id, catalog: catalog)),
+        ),
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
