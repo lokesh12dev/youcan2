@@ -1,8 +1,15 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:clerk_auth/clerk_auth.dart' as clerk;
 import 'package:clerk_flutter/clerk_flutter.dart';
+// The pinned beta SDK does not export its cache interface. A no-op cache keeps
+// authentication independent of path_provider (which has no web support).
+// ignore: implementation_imports
+import 'package:clerk_flutter/src/utils/clerk_file_cache.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../connect/connect_api.dart';
@@ -12,6 +19,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'auth_style.dart';
 import 'auth_welcome.dart';
+import 'http_client.dart';
 
 /// Whether this build has a usable Clerk configuration.
 ///
@@ -22,6 +30,85 @@ bool get youcanAuthConfigured {
   if (!RegExp(r'^pk_(test|live)_[A-Za-z0-9+/=_-]+$').hasMatch(clerkPublishableKey)) return false;
   if (kReleaseMode && clerkPublishableKey.startsWith('pk_test_')) return false;
   return true;
+}
+
+class _NoopFileCache implements ClerkFileCache {
+  const _NoopFileCache();
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  void terminate() {}
+
+  @override
+  Stream<File> stream(Uri uri, {Duration ttl = ClerkFileCache.defaultTTL, Map<String, String>? headers}) =>
+      const Stream.empty();
+}
+
+/// Browser-safe Clerk transport.
+///
+/// The pinned beta SDK still attaches a bearer client token on web, while the
+/// browser also sends `Origin`; Clerk rejects that combination
+/// (`origin_authorization_headers_conflict`). On web the session cookie is the
+/// credential, so the authorization header is omitted and the browser client
+/// is created with credentials enabled. Native builds keep the SDK's header.
+class _YouCanHttpService implements clerk.HttpService {
+  _YouCanHttpService() : _client = createAuthHttpClient();
+
+  final http.Client _client;
+
+  Map<String, String> _headers(Map<String, String> headers) {
+    if (!kIsWeb) return headers;
+    return {
+      for (final entry in headers.entries)
+        if (entry.key.toLowerCase() != 'authorization') entry.key: entry.value,
+    };
+  }
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  void terminate() => _client.close();
+
+  @override
+  Future<bool> ping(Uri uri, {required Duration timeout}) async {
+    try {
+      return (await _client.head(uri).timeout(timeout)).statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<http.Response> send(
+    clerk.HttpMethod method,
+    Uri uri, {
+    Map<String, String>? headers,
+    Map<String, dynamic>? params,
+    String? body,
+  }) async {
+    final request = http.Request(method.toString(), uri);
+    if (headers != null) request.headers.addAll(_headers(headers));
+    if (params != null) request.bodyFields = params.map((key, value) => MapEntry(key, '$value'));
+    if (body != null) request.body = body;
+    return http.Response.fromStream(await _client.send(request));
+  }
+
+  @override
+  Future<http.Response> sendByteStream(
+    clerk.HttpMethod method,
+    Uri uri,
+    http.ByteStream byteStream,
+    int length,
+    Map<String, String> headers,
+  ) async {
+    final request = http.MultipartRequest(method.toString(), uri)
+      ..headers.addAll(_headers(headers))
+      ..files.add(http.MultipartFile('file', byteStream, length));
+    return http.Response.fromStream(await _client.send(request));
+  }
 }
 
 /// The single application-wide Clerk identity.
@@ -140,6 +227,8 @@ class AuthGateState extends State<AuthGate> {
         config: ClerkAuthConfig(
           publishableKey: clerkPublishableKey,
           persistor: SecureClerkPersistor(),
+          fileCache: const _NoopFileCache(),
+          httpService: _YouCanHttpService(),
           supportsHardwareSecurityKeys: false,
           redirectionGenerator: kIsWeb
               ? (context, strategy) => Uri.base
@@ -160,6 +249,7 @@ class AuthGateState extends State<AuthGate> {
       _hasStoredSession = !kIsWeb && await _storedSessionExists();
       if (!mounted || attempt != _attempt) return;
     } catch (error) {
+      debugPrint('YouCan session restore failed: $error');
       if (mounted && attempt == _attempt) {
         _hasStoredSession = !kIsWeb && await _storedSessionExists();
       }
