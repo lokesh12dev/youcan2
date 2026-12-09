@@ -10,15 +10,19 @@ import '../theme/app_theme.dart';
 import 'auth_code_screen.dart';
 import 'auth_style.dart';
 import 'web_redirect.dart';
+import 'youcan_auth.dart';
+import 'oauth_callbacks.dart';
 
 /// The signed-out, first-install experience.
 ///
 /// Social providers are only offered when the Clerk instance actually has
 /// them enabled; taps run the SDK's real OAuth flow, never a placeholder.
 class AuthWelcomeScreen extends StatefulWidget {
-  const AuthWelcomeScreen({super.key, required this.auth});
+  const AuthWelcomeScreen({super.key, required this.auth, this.callbackState, this.onRetryCallback});
 
   final ClerkAuthState auth;
+  final OAuthCallbackState? callbackState;
+  final VoidCallback? onRetryCallback;
 
   @override
   State<AuthWelcomeScreen> createState() => _AuthWelcomeScreenState();
@@ -33,6 +37,26 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
 
   ClerkAuthState get _auth => widget.auth;
 
+  Widget _callbackNotice() {
+    final message = switch (widget.callbackState) {
+      OAuthCallbackState.failed => 'This sign-in link could not be completed. Start over to try again.',
+      OAuthCallbackState.retryable => 'The sign-in service could not be reached. You can retry this link.',
+      OAuthCallbackState.cancelled => 'Sign-in was cancelled.',
+      _ => null,
+    };
+    if (message == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Column(
+        children: [
+          Text(message, style: AppTheme.f(14, color: context.gc.textSecondary)),
+          if (widget.callbackState == OAuthCallbackState.retryable)
+            TextButton(onPressed: widget.onRetryCallback, child: const Text('Retry sign-in link')),
+        ],
+      ),
+    );
+  }
+
   clerk.SocialConnection? _connection(clerk.Strategy strategy) {
     if (_auth.isNotAvailable) return null;
     return _auth.env.socialConnections
@@ -40,11 +64,14 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
         .firstOrNull;
   }
 
-  bool get _applePlatform => !kIsWeb && (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.macOS);
+  bool get _applePlatform =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.macOS);
   bool get _appleVisible => (_applePlatform || kIsWeb);
 
   Future<void> _social(clerk.Strategy strategy) async {
     if (_busy != null) return;
+    beginYouCanSignIn(_auth);
     setState(() {
       _busy = strategy;
       _error = null;
@@ -63,11 +90,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
           redirectTo(url);
           return;
         }
-        await _auth.ssoSignIn(
-          context,
-          strategy,
-          launchMode: LaunchMode.externalApplication,
-        );
+        await _auth.ssoSignIn(context, strategy, launchMode: LaunchMode.externalApplication);
       },
       onError: (error) {
         if (mounted) setState(() => _error = error.message);
@@ -77,6 +100,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
   }
 
   void _open(YouCanAuthIntent intent, {YouCanAuthChannel? channel, bool trainer = false}) {
+    beginYouCanSignIn(_auth);
     setState(() {
       _intent = intent;
       _channel = channel;
@@ -108,10 +132,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
               trainer: _trainer,
               initialChannel: _channel,
               onBack: _back,
-              legal: const Padding(
-                padding: EdgeInsets.only(top: 26),
-                child: AuthLegalLinks(),
-              ),
+              legal: const Padding(padding: EdgeInsets.only(top: 26), child: AuthLegalLinks()),
             ),
     );
   }
@@ -137,15 +158,13 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                   Text('Finish signing in', style: authTitle(context, 32)),
                   const SizedBox(height: 8),
                   Text(
-                    'Google confirmed your identity. Complete the remaining account details to continue.',
+                    'Continue your sign-in or complete any remaining account details.',
                     style: AppTheme.f(14.5, color: gc.textSecondary, height: 1.4),
                   ),
                   const SizedBox(height: 18),
+                  _callbackNotice(),
                   const ClerkAuthentication(),
-                  TextButton(
-                    onPressed: () => _auth.resetClient(),
-                    child: const Text('Start over'),
-                  ),
+                  TextButton(onPressed: () => cancelYouCanSignIn(_auth), child: const Text('Start over')),
                 ],
               ),
             ),
@@ -179,11 +198,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                         constraints: const BoxConstraints(maxWidth: 520),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _brandPanel(context, compact: true),
-                            const SizedBox(height: 16),
-                            card,
-                          ],
+                          children: [_brandPanel(context, compact: true), const SizedBox(height: 16), card],
                         ),
                       ),
                     ),
@@ -238,6 +253,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
             style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 2.2),
           ),
           const SizedBox(height: 16),
+          _callbackNotice(),
           _actions(context, google: google, apple: apple, phone: phone, email: email),
           const SizedBox(height: 8),
           _footer(context),
@@ -256,10 +272,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [
-                  Color.alphaBlend(gc.accent.withValues(alpha: 0.16), gc.bgRaised),
-                  gc.bgRaised,
-                ],
+                colors: [Color.alphaBlend(gc.accent.withValues(alpha: 0.16), gc.bgRaised), gc.bgRaised],
               ),
               borderRadius: BorderRadius.circular(30),
               border: Border.all(color: gc.border.withValues(alpha: 0.7)),
@@ -285,7 +298,12 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
           const SizedBox(height: 14),
           Text(
             'Fitness, nutrition, personal care and professional coaching. All in one place.',
-            style: AppTheme.f(compact ? 14.5 : 17, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
+            style: AppTheme.f(
+              compact ? 14.5 : 17,
+              weight: FontWeight.w500,
+              color: gc.textSecondary,
+              height: 1.45,
+            ),
           ),
           SizedBox(height: compact ? 18 : 28),
           Wrap(
@@ -351,7 +369,9 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                 children: [
                   Icon(Icons.error_outline_rounded, size: 18, color: gc.danger),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(_error!, style: TextStyle(color: gc.danger, fontSize: 13))),
+                  Expanded(
+                    child: Text(_error!, style: TextStyle(color: gc.danger, fontSize: 13)),
+                  ),
                 ],
               ),
             ),
@@ -390,7 +410,9 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                 key: const ValueKey('auth-phone'),
                 icon: Icons.phone_outlined,
                 label: 'Phone number',
-                onPressed: phone && busy == null ? () => _open(YouCanAuthIntent.signIn, channel: YouCanAuthChannel.phone) : null,
+                onPressed: phone && busy == null
+                    ? () => _open(YouCanAuthIntent.signIn, channel: YouCanAuthChannel.phone)
+                    : null,
               ),
             ),
             const SizedBox(width: 12),
@@ -399,7 +421,9 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                 key: const ValueKey('auth-email'),
                 icon: Icons.mail_outline_rounded,
                 label: 'Email address',
-                onPressed: email && busy == null ? () => _open(YouCanAuthIntent.signIn, channel: YouCanAuthChannel.email) : null,
+                onPressed: email && busy == null
+                    ? () => _open(YouCanAuthIntent.signIn, channel: YouCanAuthChannel.email)
+                    : null,
               ),
             ),
           ],
@@ -466,7 +490,10 @@ class _FeatureChip extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: gc.accent),
           const SizedBox(width: 6),
-          Text(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+          Text(
+            label,
+            style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
+          ),
         ],
       ),
     );
@@ -574,10 +601,7 @@ class _AppleButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (busy)
-            SizedBox.square(
-              dimension: 19,
-              child: CircularProgressIndicator(strokeWidth: 2, color: gc.text),
-            )
+            SizedBox.square(dimension: 19, child: CircularProgressIndicator(strokeWidth: 2, color: gc.text))
           else
             Icon(PhosphorIconsRegular.appleLogo, size: 21, color: gc.text),
           const SizedBox(width: 12),
@@ -605,14 +629,15 @@ class _Monogram extends StatelessWidget {
     return Container(
       width: 34,
       height: 34,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(10),
-      ),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(10)),
       alignment: Alignment.center,
       child: Text(
         'Y',
-        style: TextStyle(color: accent == color ? Colors.black : context.gc.bg, fontSize: 18, fontWeight: FontWeight.w800),
+        style: TextStyle(
+          color: accent == color ? Colors.black : context.gc.bg,
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+        ),
       ),
     );
   }
@@ -653,9 +678,9 @@ class _BackdropPainter extends CustomPainter {
     );
     final center = Offset(size.width * 0.86, size.height * 0.08);
     final glow = Paint()
-      ..shader = RadialGradient(colors: [warm.withValues(alpha: 0.20), warm.withValues(alpha: 0)]).createShader(
-        Rect.fromCircle(center: center, radius: size.width * 0.9),
-      );
+      ..shader = RadialGradient(
+        colors: [warm.withValues(alpha: 0.20), warm.withValues(alpha: 0)],
+      ).createShader(Rect.fromCircle(center: center, radius: size.width * 0.9));
     canvas.drawRect(rect, glow);
 
     final linePaint = Paint()
@@ -715,7 +740,12 @@ class _GoogleGPainter extends CustomPainter {
 
     final bar = Paint()..color = _blue;
     canvas.drawRect(
-      Rect.fromLTRB(center.dx - side * 0.02, center.dy - stroke / 2, center.dx + radius + stroke / 2, center.dy + stroke / 2),
+      Rect.fromLTRB(
+        center.dx - side * 0.02,
+        center.dy - stroke / 2,
+        center.dx + radius + stroke / 2,
+        center.dy + stroke / 2,
+      ),
       bar,
     );
   }

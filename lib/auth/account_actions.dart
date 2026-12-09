@@ -6,6 +6,7 @@ import '../connect/connect_push.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'youcan_auth.dart';
 
 /// Account actions shared by the settings account card.
 Future<void> showAccountActions(BuildContext context, ClerkAuthState auth) async {
@@ -15,19 +16,22 @@ Future<void> showAccountActions(BuildContext context, ClerkAuthState auth) async
     builder: (context) {
       final gc = context.gc;
       return SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.logout_rounded),
-            title: const Text('Sign out'),
-            onTap: () => Navigator.pop(context, 'signout'),
-          ),
-          ListTile(
-            leading: Icon(Icons.delete_outline_rounded, color: gc.danger),
-            title: Text('Delete account', style: TextStyle(color: gc.danger)),
-            onTap: () => Navigator.pop(context, 'delete'),
-          ),
-          const SizedBox(height: 8),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.logout_rounded),
+              title: const Text('Sign out'),
+              onTap: () => Navigator.pop(context, 'signout'),
+            ),
+            ListTile(
+              leading: Icon(Icons.delete_outline_rounded, color: gc.danger),
+              title: Text('Delete account', style: TextStyle(color: gc.danger)),
+              onTap: () => Navigator.pop(context, 'delete'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
       );
     },
   );
@@ -36,12 +40,13 @@ Future<void> showAccountActions(BuildContext context, ClerkAuthState auth) async
     final confirmed = await _confirm(
       context,
       title: 'Sign out?',
-      body: 'You will return to the welcome screen. Your local workout and nutrition records stay on this device.',
+      body:
+          'You will return to the welcome screen. Your local workout and nutrition records stay on this device.',
       confirm: 'Sign out',
     );
     if (!confirmed || !context.mounted) return;
     await detachPushForAccount(auth);
-    await auth.signOut();
+    await signOutYouCan(auth);
   } else if (action == 'delete') {
     await _deleteAccount(context, auth);
   }
@@ -104,7 +109,7 @@ Future<void> _deleteAccount(BuildContext context, ClerkAuthState auth) async {
   fit.resetAllData();
   if (identityDeleted) {
     try {
-      await auth.signOut();
+      await signOutYouCan(auth);
     } catch (_) {}
     return;
   }
@@ -113,10 +118,10 @@ Future<void> _deleteAccount(BuildContext context, ClerkAuthState auth) async {
     context,
     'Coaching data deleted',
     'Your YouCan coaching data and local records were deleted, but the sign-in account could not be removed. '
-    'Sign in again to retry deleting the identity.',
+        'Sign in again to retry deleting the identity.',
   );
   try {
-    await auth.signOut();
+    await signOutYouCan(auth);
   } catch (_) {}
 }
 

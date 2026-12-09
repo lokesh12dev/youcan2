@@ -7,7 +7,7 @@ import 'package:flutter_driver/flutter_driver.dart';
 /// email one-time-code sign-in. Run with:
 ///
 /// flutter drive --driver=integration_test/live_auth_driver.dart \
-///   --target=integration_test/live_auth_simulator.dart -d <SIMULATOR_ID> \
+///   --target=integration_test/live_auth_simulator.dart -d `<SIMULATOR_ID>` \
 ///   --dart-define=CLERK_PUBLISHABLE_KEY=... \
 ///   --dart-define=YOUCAN_CONNECT_URL=http://127.0.0.1:4175
 Future<void> main() async {

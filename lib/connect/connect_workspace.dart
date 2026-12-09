@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import '../auth/youcan_auth.dart';
 import '../theme/app_colors.dart';
 import 'connect_api.dart';
 import 'connect_availability.dart';
@@ -87,7 +88,7 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
       await _push.disable();
       await _session.clearPrivateData();
       widget.onAccountChange(_switching);
-      await widget.auth.signOut();
+      await signOutYouCan(widget.auth);
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -796,9 +797,9 @@ class _ProfileEditorState extends State<_ProfileEditor> {
         if (widget.session.trainer) ...[
           OutlinedButton(onPressed: _trainer, child: const Text('Edit professional details')),
           OutlinedButton(
-            onPressed: () => Navigator.of(context).push<void>(
-              MaterialPageRoute(builder: (_) => ConnectAvailability(session: widget.session)),
-            ),
+            onPressed: () => Navigator.of(
+              context,
+            ).push<void>(MaterialPageRoute(builder: (_) => ConnectAvailability(session: widget.session))),
             child: const Text('Weekly availability'),
           ),
         ],
@@ -1280,9 +1281,13 @@ class _ConnectFormState extends State<_ConnectForm> {
                       maxLength: field.max,
                       minLines: field.multiline ? 2 : 1,
                       maxLines: field.multiline ? 5 : 1,
-                      decoration: InputDecoration(labelText: field.promptAbove ? null : field.label, counterText: ''),
-                      validator: (value) =>
-                          field.requiredValue && (value ?? '').trim().isEmpty ? 'This field is required' : null,
+                      decoration: InputDecoration(
+                        labelText: field.promptAbove ? null : field.label,
+                        counterText: '',
+                      ),
+                      validator: (value) => field.requiredValue && (value ?? '').trim().isEmpty
+                          ? 'This field is required'
+                          : null,
                       onSaved: (value) => _values[field.key] = (value ?? '').trim(),
                     ),
                   ),

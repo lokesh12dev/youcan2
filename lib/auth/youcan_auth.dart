@@ -20,6 +20,22 @@ import '../theme/app_theme.dart';
 import 'auth_style.dart';
 import 'auth_welcome.dart';
 import 'http_client.dart';
+import 'oauth_callbacks.dart';
+import 'session_validity.dart';
+
+final _callbackOwners = Expando<OAuthCallbacks>();
+
+void beginYouCanSignIn(ClerkAuthState auth) => _callbackOwners[auth]?.beginAttempt();
+
+Future<void> cancelYouCanSignIn(ClerkAuthState auth) async {
+  await _callbackOwners[auth]?.invalidate(logout: false);
+  await auth.resetClient();
+}
+
+Future<void> signOutYouCan(ClerkAuthState auth) async {
+  await _callbackOwners[auth]?.invalidate();
+  await auth.signOut();
+}
 
 /// Whether this build has a usable Clerk configuration.
 ///
@@ -57,6 +73,7 @@ class _YouCanHttpService implements clerk.HttpService {
   _YouCanHttpService() : _client = createAuthHttpClient();
 
   final http.Client _client;
+  void Function(Uri, http.Response)? onResponse;
 
   Map<String, String> _headers(Map<String, String> headers) {
     if (!kIsWeb) return headers;
@@ -93,7 +110,9 @@ class _YouCanHttpService implements clerk.HttpService {
     if (headers != null) request.headers.addAll(_headers(headers));
     if (params != null) request.bodyFields = params.map((key, value) => MapEntry(key, '$value'));
     if (body != null) request.body = body;
-    return http.Response.fromStream(await _client.send(request));
+    final response = await http.Response.fromStream(await _client.send(request));
+    onResponse?.call(uri, response);
+    return response;
   }
 
   @override
@@ -118,14 +137,18 @@ class _YouCanHttpService implements clerk.HttpService {
 typedef YouCanClerkAuth = ClerkAuthState;
 
 class YouCanAuthScope extends InheritedNotifier<ClerkAuthState> {
-  const YouCanAuthScope({super.key, required ClerkAuthState auth, required super.child}) : super(notifier: auth);
+  const YouCanAuthScope({super.key, required ClerkAuthState auth, required super.child})
+    : super(notifier: auth);
 
   static ClerkAuthState? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<YouCanAuthScope>()?.notifier;
 
   static ClerkAuthState of(BuildContext context) {
     final auth = maybeOf(context);
-    assert(auth != null, 'YouCanAuthScope is missing. Authentication must be resolved at the application root.');
+    assert(
+      auth != null,
+      'YouCanAuthScope is missing. Authentication must be resolved at the application root.',
+    );
     return auth!;
   }
 }
@@ -141,6 +164,7 @@ class AuthGate extends StatefulWidget {
     this.onAccessChanged,
     this.authOverride,
     this.initialDeepLink,
+    this.authFactory,
   });
 
   final Widget child;
@@ -160,6 +184,10 @@ class AuthGate extends StatefulWidget {
   /// OAuth callback received before the gate was first built.
   final Uri? initialDeepLink;
 
+  /// Async initialization seam; returned states are owned by the gate.
+  @visibleForTesting
+  final Future<ClerkAuthState> Function()? authFactory;
+
   @override
   State<AuthGate> createState() => AuthGateState();
 }
@@ -172,8 +200,12 @@ class AuthGateState extends State<AuthGate> {
   bool _hasStoredSession = false;
   int _attempt = 0;
   Timer? _slowTimer;
-  Uri? _pendingDeepLink;
-  Uri? _lastCallback;
+  final _callbacks = OAuthCallbacks();
+  bool _wasSignedIn = false;
+  SessionValidity? _validity;
+
+  @visibleForTesting
+  OAuthCallbackState? callbackState(Uri uri) => _callbacks.stateOf(uri);
 
   /// The OAuth redirect used by native apps. It is registered by iOS and
   /// Android and must also be allowed in the Clerk instance's redirect URLs.
@@ -182,55 +214,104 @@ class AuthGateState extends State<AuthGate> {
   @override
   void initState() {
     super.initState();
-    _pendingDeepLink = widget.initialDeepLink;
+    _callbacks.addListener(_callbackChanged);
+    if (widget.initialDeepLink case final uri?) unawaited(handleDeepLink(uri));
     if (widget.authOverride case final auth?) {
-      _auth = auth;
+      unawaited(_attachAuth(auth));
       _loading = false;
-    } else if (youcanAuthConfigured) {
+    } else if (youcanAuthConfigured || widget.authFactory != null) {
       unawaited(_restore());
     }
   }
 
+  void _callbackChanged() {
+    if (_callbacks.blocked) widget.onAccessChanged?.call(false);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _attachAuth(ClerkAuthState auth) async {
+    _validity?.dispose();
+    _auth?.removeListener(_authChanged);
+    _auth = auth;
+    _callbackOwners[auth] = _callbacks;
+    _wasSignedIn = auth.isSignedIn;
+    auth.addListener(_authChanged);
+    _validity = SessionValidity(auth);
+    if (auth.config.httpService case final _YouCanHttpService service) {
+      service.onResponse = _validity!.observe;
+    }
+    await _callbacks.attach((uri, isCurrent) => _finishOAuth(auth, uri, isCurrent));
+  }
+
+  void _authChanged() {
+    final signedIn = _auth?.isSignedIn == true;
+    if (_wasSignedIn && !signedIn) unawaited(_callbacks.invalidate());
+    _wasSignedIn = signedIn;
+  }
+
   /// Completes an OAuth sign-in after the external browser returns through
   /// the app's custom URL scheme.
-  Future<void> handleDeepLink(Uri uri) async {
-    // The platform can deliver the same callback more than once (cold start
-    // plus a warm intent). Never replay a consumed OAuth exchange.
-    if (uri == _lastCallback) return;
-    _lastCallback = uri;
-    final auth = _auth;
-    if (auth == null) {
-      _pendingDeepLink = uri;
-      return;
-    }
-    await _finishOAuth(auth, uri);
-  }
+  Future<void> handleDeepLink(Uri uri, {bool retry = false}) => _callbacks.receive(uri, retry: retry);
 
   /// Parses the callback, then finishes the session the SDK may have created
   /// without activating it. Returning from Google must never leave a valid
   /// session sitting inactive (which looks like a redirect back to sign-in).
-  Future<void> _finishOAuth(ClerkAuthState auth, Uri uri) async {
-    bool handled;
+  Future<OAuthCallbackState> _finishOAuth(ClerkAuthState auth, Uri uri, bool Function() isCurrent) async {
+    final native = uri.scheme == nativeOAuthRedirect.scheme && uri.host == nativeOAuthRedirect.host;
+    final web = kIsWeb && uri.origin == Uri.base.origin;
+    if (!native && !web) return OAuthCallbackState.failed;
+    if (uri.queryParameters['error'] == 'access_denied') return OAuthCallbackState.cancelled;
+    if (uri.queryParameters.containsKey('error')) return OAuthCallbackState.failed;
+    final nonce = uri.queryParameters['rotating_token_nonce'];
+    if (nonce == null || nonce.isEmpty) return OAuthCallbackState.failed;
+    if (auth.isSignedIn) return OAuthCallbackState.consumed;
+    // The beta parser returns true even when it did nothing. Require an
+    // actual pending OAuth attempt before presenting the nonce to Clerk.
+    final verification = auth.signIn?.verification;
+    if (verification == null || !verification.strategy.isSSO) return OAuthCallbackState.failed;
+    clerk.ClerkError? sdkError;
+    final errors = auth.errorStream.listen((error) => sdkError = error);
+    OAuthCallbackState failure() {
+      const retryableCodes = {'socket_exception', 'too_many_requests'};
+      return sdkError?.errors?.errors?.any((e) => retryableCodes.contains(e.code)) == true
+          ? OAuthCallbackState.retryable
+          : OAuthCallbackState.failed;
+    }
+
     try {
-      handled = await auth.parseDeepLink(uri);
-    } catch (error) {
-      debugPrint('Sign-in link could not be completed: $error');
-      return;
+      await auth.completeOAuthSignIn(token: nonce);
+      // Clerk's error stream is asynchronous; a completed Future alone does
+      // not mean the exchange succeeded.
+      await Future<void>.value();
+      if (!isCurrent()) return OAuthCallbackState.invalidatedByLogout;
+      if (sdkError != null) return failure();
+      await reconcileSession(auth, isCurrent: isCurrent);
+      await Future<void>.value();
+      if (sdkError != null) return failure();
+      final created = auth.signIn?.createdSessionId ?? auth.signUp?.createdSessionId;
+      if (created != null && auth.client.lastActiveSessionId != created) return OAuthCallbackState.failed;
+      final verified =
+          auth.signIn?.verification?.status.isVerified == true || auth.signUp?.isTransferable == true;
+      return auth.isSignedIn || verified ? OAuthCallbackState.consumed : OAuthCallbackState.failed;
+    } on TimeoutException {
+      return OAuthCallbackState.retryable;
+    } on http.ClientException {
+      return OAuthCallbackState.retryable;
+    } catch (_) {
+      return OAuthCallbackState.failed;
+    } finally {
+      unawaited(errors.cancel());
     }
-    if (!handled) {
-      debugPrint('Sign-in link was not recognized; leaving the current state intact.');
-      return;
-    }
-    await reconcileSession(auth);
   }
 
   @visibleForTesting
-  static Future<void> reconcileSession(ClerkAuthState auth) async {
-    if (auth.isSignedIn) return;
+  static Future<void> reconcileSession(ClerkAuthState auth, {bool Function()? isCurrent}) async {
+    if (isCurrent?.call() == false) return;
     try {
       if (auth.signIn?.isTransferable == true || auth.signUp?.isTransferable == true) {
         await auth.transfer();
       }
+      if (isCurrent?.call() == false) return;
       // Only the session created by this authentication attempt may be
       // activated. Falling back to a historical session could silently sign a
       // user back in after an explicit sign-out.
@@ -238,9 +319,9 @@ class AuthGateState extends State<AuthGate> {
       if (wanted == null) return;
       final sessions = auth.client.sessions;
       final session = sessions.where((item) => item.id == wanted).firstOrNull;
-      if (session != null && !auth.isSignedIn) await auth.activate(session);
-    } catch (error) {
-      debugPrint('OAuth session completion failed: $error');
+      if (session != null && auth.client.lastActiveSessionId != wanted) await auth.activate(session);
+    } catch (_) {
+      debugPrint('OAuth session completion failed.');
     }
     debugPrint(
       'OAuth completion: signedIn=${auth.isSignedIn} signIn=${auth.signIn?.status} signUp=${auth.signUp?.status}',
@@ -250,6 +331,10 @@ class AuthGateState extends State<AuthGate> {
   @override
   void dispose() {
     _slowTimer?.cancel();
+    _validity?.dispose();
+    _auth?.removeListener(_authChanged);
+    if (_auth case final auth?) _callbackOwners[auth] = null;
+    _callbacks.dispose();
     if (widget.authOverride == null) _auth?.terminate();
     super.dispose();
   }
@@ -265,35 +350,32 @@ class AuthGateState extends State<AuthGate> {
       if (mounted && _loading) setState(() => _slow = true);
     });
     try {
-      final auth = await ClerkAuthState.create(
-        config: ClerkAuthConfig(
-          publishableKey: clerkPublishableKey,
-          persistor: SecureClerkPersistor(),
-          fileCache: const _NoopFileCache(),
-          httpService: _YouCanHttpService(),
-          // clerk-sdk-flutter#425: the 9.7 s periodic client refresh can race
-          // the rotating-token exchange and replace a signed-in client with a
-          // stale session-less one. Disabling the timer removes the race; the
-          // client still refreshes after every API response and session-token
-          // polling keeps the JWT current.
-          clientRefreshPeriod: Duration.zero,
-          supportsHardwareSecurityKeys: false,
-          redirectionGenerator: kIsWeb
-              ? (context, strategy) => Uri.base
-              : (context, strategy) => AuthGateState.nativeOAuthRedirect,
-        ),
-      );
+      final auth =
+          await (widget.authFactory?.call() ??
+              ClerkAuthState.create(
+                config: ClerkAuthConfig(
+                  publishableKey: clerkPublishableKey,
+                  persistor: SecureClerkPersistor(),
+                  fileCache: const _NoopFileCache(),
+                  httpService: _YouCanHttpService(),
+                  // clerk-sdk-flutter#425: the 9.7 s periodic client refresh can race
+                  // the rotating-token exchange and replace a signed-in client with a
+                  // stale session-less one. Disabling the timer removes the race; the
+                  // auth-operation responses still update the client and token polling
+                  // keeps JWTs current. SessionValidity handles expiry and rejection.
+                  clientRefreshPeriod: Duration.zero,
+                  supportsHardwareSecurityKeys: false,
+                  redirectionGenerator: kIsWeb
+                      ? (context, strategy) => Uri.base
+                      : (context, strategy) => AuthGateState.nativeOAuthRedirect,
+                ),
+              ));
       if (!mounted || attempt != _attempt) {
         auth.terminate();
         return;
       }
-      _auth = auth;
+      await _attachAuth(auth);
       if (kIsWeb) await _completeWebRedirect(auth);
-      final pending = _pendingDeepLink;
-      if (pending != null) {
-        _pendingDeepLink = null;
-        await handleDeepLink(pending);
-      }
       _hasStoredSession = !kIsWeb && await _storedSessionExists();
       if (!mounted || attempt != _attempt) return;
     } catch (error) {
@@ -323,11 +405,12 @@ class AuthGateState extends State<AuthGate> {
   /// Web OAuth returns to this page with a Clerk handshake/token parameter.
   Future<void> _completeWebRedirect(ClerkAuthState auth) async {
     final uri = Uri.base;
-    final callback = uri.queryParameters.containsKey('rotating_token_nonce') ||
+    final callback =
+        uri.queryParameters.containsKey('rotating_token_nonce') ||
         uri.queryParameters.containsKey('__clerk_handshake') ||
         uri.queryParameters.containsKey('__clerk_status');
     if (!callback) return;
-    await _finishOAuth(auth, uri);
+    await handleDeepLink(uri);
   }
 
   Future<void> _resetCredentials() async {
@@ -345,17 +428,23 @@ class AuthGateState extends State<AuthGate> {
         authState: auth,
         child: ClerkErrorListener(
           child: ClerkAuthBuilder(
-            signedInBuilder: (context, auth) => _SignedInGate(
-              key: ValueKey('signed-in-${auth.user!.id}'),
-              auth: auth,
-              onAccessChanged: widget.onAccessChanged,
-              child: widget.child,
-            ),
+            signedInBuilder: (context, auth) => _callbacks.blocked || _callbacks.processing
+                ? const _RestoringScreen(slow: false, onRetry: null)
+                : _SignedInGate(
+                    key: ValueKey('signed-in-${auth.user!.id}'),
+                    auth: auth,
+                    onAccessChanged: widget.onAccessChanged,
+                    child: widget.child,
+                  ),
             signedOutBuilder: (context, auth) {
               widget.onAccessChanged?.call(false);
               return YouCanAuthScope(
                 auth: auth,
-                child: AuthWelcomeScreen(auth: auth),
+                child: AuthWelcomeScreen(
+                  auth: auth,
+                  callbackState: _callbacks.latestState,
+                  onRetryCallback: _callbacks.retryLast,
+                ),
               );
             },
           ),
@@ -374,10 +463,7 @@ class AuthGateState extends State<AuthGate> {
       return widget.child;
     }
     if (_loading) {
-      return _RestoringScreen(
-        slow: _slow,
-        onRetry: _restore,
-      );
+      return _RestoringScreen(slow: _slow, onRetry: _restore);
     }
     return _AuthFailureScreen(
       canGoOffline: _hasStoredSession && Store.instance.hasSavedState,
@@ -492,7 +578,7 @@ class _SignedInGateState extends State<_SignedInGate> {
           child: _OwnerAdoptPanel(
             accountLabel: _accountLabel,
             onAdopt: _adopt,
-            onSignOut: () => widget.auth.signOut(),
+            onSignOut: () => signOutYouCan(widget.auth),
           ),
         );
       case LocalOwnerDecision.blocked:
@@ -501,7 +587,7 @@ class _SignedInGateState extends State<_SignedInGate> {
           child: _OwnerBlockedPanel(
             accountLabel: _accountLabel,
             busy: _busy,
-            onSignOut: () => widget.auth.signOut(),
+            onSignOut: () => signOutYouCan(widget.auth),
             onErase: _eraseAndContinue,
           ),
         );
@@ -628,7 +714,7 @@ class _RestoringScreen extends StatelessWidget {
   const _RestoringScreen({required this.slow, required this.onRetry});
 
   final bool slow;
-  final VoidCallback onRetry;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -645,16 +731,15 @@ class _RestoringScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             alignment: Alignment.center,
-            child: Text('Y', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: gc.bg)),
+            child: Text(
+              'Y',
+              style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: gc.bg),
+            ),
           ),
           const SizedBox(height: 28),
           Text('YouCan', style: authTitle(context, 32)),
           const SizedBox(height: 24),
-          SizedBox(
-            width: 22,
-            height: 22,
-            child: CircularProgressIndicator(strokeWidth: 2, color: gc.accent),
-          ),
+          SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: gc.accent)),
           const SizedBox(height: 16),
           Text(
             slow ? 'This is taking longer than expected.' : 'Restoring your secure session…',
