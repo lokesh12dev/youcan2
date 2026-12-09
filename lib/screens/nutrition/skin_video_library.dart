@@ -119,6 +119,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
           mediaUrl: item.publicVideoUrl ?? '$_localMediaBase/clip/${item.id}',
           isSaved: _saved.contains(item.id),
           onToggleSaved: () => _toggleSaved(item.id),
+          reviewMode: _isLoopbackWeb,
         ),
       ),
     );
@@ -164,12 +165,14 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${_all.length} original source videos',
+                          _isLoopbackWeb ? '${_all.length} original source videos' : 'Guided wellness lessons',
                           style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          _localServer
+                          !_isLoopbackWeb
+                              ? 'Video demonstrations appear as they are published. Written guidance is available now.'
+                              : _localServer
                               ? 'Private localhost review is ready. These source clips are not member-published.'
                               : 'All source records are indexed. Rights and safety review is incomplete, so no public playback is offered.',
                           style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
@@ -335,6 +338,7 @@ class SkinVideoCandidateDetailScreen extends StatefulWidget {
     required this.mediaUrl,
     required this.isSaved,
     this.onToggleSaved,
+    this.reviewMode = false,
   });
 
   final SkinVideoCandidate candidate;
@@ -342,6 +346,10 @@ class SkinVideoCandidateDetailScreen extends StatefulWidget {
   final String mediaUrl;
   final bool isSaved;
   final VoidCallback? onToggleSaved;
+
+  /// Review mode exposes internal editorial/safety provenance. Member mode
+  /// keeps the same content without publication-internal messaging.
+  final bool reviewMode;
 
   @override
   State<SkinVideoCandidateDetailScreen> createState() => _SkinVideoCandidateDetailScreenState();
@@ -358,7 +366,7 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
     final colors = theme.colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(item.id),
+        title: Text(widget.reviewMode ? item.id : item.title),
         actions: [
           if (widget.onToggleSaved != null)
             IconButton(
@@ -379,28 +387,34 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
           const SizedBox(height: 8),
           Text(item.title, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
-          Text('${item.durationLabel} · ${item.chapterCandidates.length} candidate chapter cues'),
-          const SizedBox(height: 18),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: colors.errorContainer, borderRadius: BorderRadius.circular(16)),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.warning_amber_rounded, color: colors.onErrorContainer),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    item.disposition.toLowerCase().contains('hold')
-                        ? 'Safety hold · do not follow this source demonstration. Local playback is for editorial review only.'
-                        : 'Editorial review required · this source is not approved member guidance.',
-                    style: theme.textTheme.bodyMedium?.copyWith(color: colors.onErrorContainer),
-                  ),
-                ),
-              ],
-            ),
+          Text(
+            widget.reviewMode
+                ? '${item.durationLabel} · ${item.chapterCandidates.length} candidate chapter cues'
+                : item.durationLabel,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 18),
+          if (widget.reviewMode) ...[
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: colors.errorContainer, borderRadius: BorderRadius.circular(16)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.warning_amber_rounded, color: colors.onErrorContainer),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      item.disposition.toLowerCase().contains('hold')
+                          ? 'Safety hold · do not follow this source demonstration. Local playback is for editorial review only.'
+                          : 'Editorial review required · this source is not approved member guidance.',
+                      style: theme.textTheme.bodyMedium?.copyWith(color: colors.onErrorContainer),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           if (widget.playbackEnabled)
             _LocalSourcePlayer(key: _playerKey, candidate: item, mediaUrl: widget.mediaUrl)
           else
@@ -416,11 +430,14 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
                 children: [
                   const Icon(Icons.lock_outline_rounded),
                   const SizedBox(height: 10),
-                  Text(t.skinVideoPlaybackDisabled, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 5),
                   Text(
-                    t.skinVideoRightsNotApproved,
+                    widget.reviewMode ? t.skinVideoPlaybackDisabled : t.skinVideoComingSoon,
+                    style: theme.textTheme.titleMedium,
                   ),
+                  if (widget.reviewMode) ...[
+                    const SizedBox(height: 5),
+                    Text(t.skinVideoRightsNotApproved),
+                  ],
                 ],
               ),
             ),
@@ -430,9 +447,9 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
             _DetailSection(title: t.skinVideoMaterials, body: item.materialsObserved),
           if (item.quantityNote.isNotEmpty)
             _DetailSection(title: t.skinVideoQuantity, body: item.quantityNote),
-          if (item.creatorClaimToReview.isNotEmpty)
+          if (widget.reviewMode && item.creatorClaimToReview.isNotEmpty)
             _DetailSection(title: t.skinVideoCreatorClaim, body: item.creatorClaimToReview),
-          if (item.editorialAction.isNotEmpty)
+          if (widget.reviewMode && item.editorialAction.isNotEmpty)
             _DetailSection(title: t.skinVideoEditorialReview, body: item.editorialAction),
           const SizedBox(height: 6),
           Text(
@@ -450,7 +467,7 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.schedule_rounded),
               title: Text('${(cue.startMs / 1000).toStringAsFixed(1)} s · ${cue.cue}'),
-              subtitle: Text(cue.status),
+              subtitle: widget.reviewMode ? Text(cue.status) : null,
               onTap: widget.playbackEnabled ? () => _playerKey.currentState?.seekTo(cue.startMs) : null,
             ),
           const SizedBox(height: 10),

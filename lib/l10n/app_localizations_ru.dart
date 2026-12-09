@@ -10586,4 +10586,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get skinPauseAtStep => 'Pause at each step';
+
+  @override
+  String get skinVideoComingSoon =>
+      'A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.';
 }

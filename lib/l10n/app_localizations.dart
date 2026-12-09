@@ -18163,6 +18163,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pause at each step'**
   String get skinPauseAtStep;
+
+  /// No description provided for @skinVideoComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.'**
+  String get skinVideoComingSoon;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

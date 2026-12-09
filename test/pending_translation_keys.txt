@@ -269,3 +269,4 @@ skinExploreOriginalVideoLibrary
 skinExploreSourceLessons
 skinReplayStep
 skinPauseAtStep
+skinVideoComingSoon
