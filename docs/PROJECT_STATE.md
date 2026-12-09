@@ -1,0 +1,116 @@
+# YouCan project state
+
+Snapshot: **2026-12-09** (branch checkpoint). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
+
+## Repository checkpoint
+
+| Item | Value |
+| --- | --- |
+| Authorized repository | `lokesh12dev/youcan2` |
+| Local checkout | `/Users/m.lokesh/newyoucan1/YouCan` |
+| Branch | `codex/skin-video-library-local-review` |
+| Code checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
+| Previous checkpoint | `41055fb` — `fix(auth): remove the OAuth callback race and rebuild the welcome experience` |
+| Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
+| Working tree | Clean after the documentation commit; no uncommitted owner work is being discarded. |
+| Live web | https://youcan2.vercel.app/ returns HTTP 200 (verified 2026-12-09). Latest deployed revision not re-confirmed. |
+
+## What works (verified)
+
+- Offline fitness logging, workout sessions, routines, history, nutrition diary, scanner flows and local backup/export.
+- Root Clerk authentication on iOS: email OTP sign-in, session restore from the Keychain, shared Connect identity, signed-out welcome, deep-link guard and destination resumption.
+- Local record ownership: explicit adoption of unowned history; another account is blocked.
+- Connect member/trainer development workspaces and native messaging between two iOS simulators (text, replies, edits, reactions, pins, receipts), including cold-restart outbox recovery with a PostgreSQL row check.
+- Coaching journeys: workout assignment/acceptance, check-in request/response, meal-plan authoring/save, consultation request/confirmation/video-room join.
+- Private attachments: real MP4/M4A/PDF exchange, outsider denial, native PDF Quick Look, video form review, fixture audio playback.
+- Skin & Nutrition member shell: Explore categories, search, filters, written/guided lessons, routine checklist, recipe portion → diary → Undo, saved/history, privacy scoping. Member catalog is intentionally approval-gated.
+- Design system: bundled Inter 4.1, graphite/warm-peach palette, responsive layouts.
+- Current verification (this checkpoint):
+  - `flutter analyze --no-pub`: **No issues found**.
+  - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — log `build/acceptance-flutter-v18-current.log`.
+  - Focused auth suite: **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`).
+
+## Unverified functionality (implemented but not proven end-to-end)
+
+- Google OAuth interactive account selection on iOS and web.
+- Web sign-in in a real browser (blocked by Clerk's development browser check).
+- Structured trainer availability editor and the client slot picker (API-tested, UI run pending).
+- Full invitation/share/revocation UI.
+- Live microphone voice capture, waveform from a real recording, per-format save to device.
+- LiveKit on physical devices/network transitions; camera and microphone quality.
+- Push notification delivery and routing (no Firebase/APNs credentials/device).
+- WhatsApp delivery through OpenWA (no paired handset/webhook).
+- Apple sign-in (provider disabled).
+- Production Clerk delivery, production Connect database, App Store signing.
+
+## Incomplete features
+
+- **Recipe Studio** — no implementation exists (`PROD-01`).
+- **Personal Skin Coach** — no implementation under that name; only partial Skin setup/routine (`PROD-02`).
+- **Photography** — workout session photos/crop exist; no dedicated Skin & Nutrition or coach photography flow (`PROD-03`).
+- Native end-to-end encryption for Connect messages (`CON-12`).
+- Approved original member videos, diet plans, branded product profiles and measured recipes (`SKIN-05` etc.).
+- Skin plan adoption UI, reminder delivery edge cases and cross-device privacy paths.
+
+## Authentication defects and limits
+
+**Google authentication**
+- Provider button is wired to Clerk `ssoSignIn`; it is disabled when the Clerk environment does not list Google.
+- OAuth callback double-exchange race (cold start + warm intent) and inactive-session-after-return are **fixed in the current checkpoint** with automated coverage. The interactive Google return is still **unverified**.
+- The Clerk instance must allow the redirect URL (`youcan://auth-callback` native, current page web) and enable Google. Apple is disabled in the development instance.
+- No production Clerk publishable key is stored in the repository.
+
+**Web authentication**
+- Full web sign-in is **blocked** by Clerk's development-instance browser check (`dev_browser_unauthenticated`); this is external configuration, not an app crash.
+- Use `localhost`, not `127.0.0.1` (Clerk rejects the latter).
+- Web Clerk persistence uses `ConnectStorage`'s in-memory map. Session survival across a page reload is **unverified** and must be checked before claiming complete web auth.
+
+## Trainer acceptance
+
+**PARTIAL.** Verified in development UI: trainer approval gate, Clients workspace, workout delivery, check-in, meal plan, consultation confirmation and Schedule. Structured availability is implemented and PostgreSQL-tested; the trainer editor and client slot picker still need a two-account interactive run. Invitation/share UI is API-only. Push and live WhatsApp are blocked.
+
+## Messaging acceptance
+
+**VERIFIED for the core native path** on two simulators: direct messages, replies, edits, reactions, pins, read receipts, sync while open, and outbox across app termination/service outage. Remaining: live push, WhatsApp delivery/inbox merge, native E2E encryption, live voice attachments on a real microphone.
+
+## Original video availability
+
+**BLOCKED for publication.** The owner-only inventory has 94 original MP4s (537,474,203 bytes) across 8 categories, all hash-matched locally. Rights are unverified for all 94 and 34 have additional technique/claim holds. **Approved for members: 0.** No Vercel Blob/media store is configured. The public GitHub repo and static web output are not media storage. The private editorial review page is owner-only and outside the app tree.
+
+## Guided lesson implementation
+
+**IMPLEMENTED, FIXTURE-VERIFIED.** `skin_lesson.dart` supports written and guided modes; `skin_player.dart` implements hash-bound playback, chapter/action sync, serialized seeking, speed, captions/description gates, retry, fullscreen and lifecycle handling. There is no approved source video, so member playback of an original is unverified; only a fixture and the owner-only V052 draft exist.
+
+## Recipe Studio / Personal Skin Coach / Photography
+
+See `docs/PRODUCT_REQUIREMENTS.md` §"Required product surfaces not yet built". Recipe Studio and Personal Skin Coach must not be reported as implemented. Photography is limited to the existing workout session photo feature.
+
+## Production configuration
+
+- Flutter reads `CLERK_PUBLISHABLE_KEY`, `YOUCAN_CONNECT_URL`, `YOUCAN_CONNECT_TERMS_URL`, `YOUCAN_CONNECT_PRIVACY_URL` and `YOUCAN_SKIN_VIDEO_BASE` through `--dart-define`; `scripts/build-vercel.sh` forwards them from the Vercel environment.
+- Local `.env.local` exists and is excluded from Git (now also by the tracked `.gitignore`); never commit it or its values.
+- Vercel environment variables could not be inspected from this checkout. The live site responds, but that does not prove auth, Connect or content are configured in production.
+- Connect server production database, Clerk production instance, Firebase/APNs, LiveKit and OpenWA credentials are owner-side external configuration.
+
+## Deployment status
+
+- Vercel project `youcan2` is live and returns HTTP 200.
+- A previous acceptance record verified a Vercel build at source `b817f6b` (Flutter web). The current branch tip has **not** been proven deployed; check Vercel/GitHub before claiming it.
+- iOS distribution: **blocked** by signing certificates/profiles and App Store configuration.
+
+## External blockers
+
+1. Clerk production instance, providers (Google/Apple), redirect URLs and real email/SMS delivery.
+2. Vercel environment variables and Clerk web-browser behavior for the beta SDK.
+3. Rights clearance and editorial approval for 94 videos + stills; media storage.
+4. Firebase/APNs credentials and a physical iOS device for push.
+5. LiveKit production credentials and physical camera/microphone testing.
+6. Authorized WhatsApp handset/webhook for OpenWA.
+7. Apple signing identity/profiles and App Store Connect configuration.
+8. Owner approval of account-deletion retention periods.
+
+## Exact next implementation task
+
+**Complete the two-account iOS Simulator acceptance of structured trainer availability and consultation booking** (trainer weekly windows/blocked dates → client sees real slots → booking → conflict/out-of-window rejection), fix any defects found, and record the evidence. This is the largest implemented-but-unverified Trainer flow and does not depend on the external content or push configuration.
+
+Immediately after that: the full invitation/share UI run. If Clerk provider configuration becomes available, switch to interactive Google OAuth verification (native + web), which is the highest-priority auth gap.

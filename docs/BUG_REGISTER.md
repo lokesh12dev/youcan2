@@ -1,0 +1,57 @@
+# YouCan bug register
+
+Last updated: 2026-12-09. Only record defects that are observed or explicitly unverified; never mark a fix verified without evidence. Historical detail for Skin & Nutrition is in `docs/skin-nutrition/MISTAKE_REGISTER.md` (SN-01…SN-15) and is not duplicated here.
+
+Status: **OPEN** · **FIXED / AUTOMATED** (regression test) · **FIXED / VERIFIED** (test + runtime) · **BLOCKED** (external) · **NOT IMPLEMENTED**.
+
+## Authentication
+
+| ID | Severity | Defect | Status | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| AUTH-B01 | Critical | An OAuth callback URL could be exchanged twice when delivered on cold start and again as a warm intent, corrupting the sign-in/session state. | **FIXED / AUTOMATED** | `OAuthCallbacks` serializes exchange per URL and logs no URLs; `auth_gate_test.dart` covers duplicate delivery. Interactive Google return remains unverified. |
+| AUTH-B02 | Critical | Returning from Google could leave a valid session created but inactive, appearing as a redirect back to sign-in. | **FIXED / AUTOMATED** | `reconcileSession` activates only the session created by this attempt; never a historical session. Needs interactive Google verification. |
+| AUTH-B03 | Critical | Beta SDK could renew a JWT without updating its Client after token rejection, leaving an expired identity on screen. | **FIXED / AUTOMATED** | `SessionValidity` observes expiry and terminal token errors without restarting the racing refresh timer; tests cover expiry, 401, old-session rejection. |
+| AUTH-B04 | High | Web sign-in cannot complete in the development Clerk instance (`dev_browser_unauthenticated`). | **BLOCKED** | External Clerk configuration/browser policy. Use `localhost`; verify with the production instance when supplied. |
+| AUTH-B05 | High | Web Clerk persistence is in-memory (`ConnectStorage` web path); session survival across page reload is unverified. | **OPEN / UNVERIFIED** | Reproduce: sign in on web, reload, observe state. Fix with browser-safe persistence or document SDK behavior. |
+| AUTH-B06 | Medium | Google provider interactive flow has never been executed end-to-end. | **UNVERIFIED** | Requires Google enabled in Clerk + allowed redirect URL. Run native (iOS Simulator) and web, capture result. |
+| AUTH-B07 | Medium | Apple sign-in unavailable (provider disabled). | **BLOCKED** | Owner must enable the provider; UI already hides/disables it when absent. |
+| AUTH-B08 | Medium | `.env.local` was ignored only by the local `.git/info/exclude`, not the tracked `.gitignore`, so another clone could commit secrets. | **FIXED** | Tracked `.gitignore` now excludes `.env`, `.env.local`, `.env.*.local`. Never commit secret values. |
+
+## Connect / Trainer
+
+| ID | Severity | Defect | Status | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| CON-B01 | High | Structured availability editor and client slot picker lack an interactive two-account UI run. | **OPEN (IMPLEMENTED, UNVERIFIED)** | API/PostgreSQL tests pass. Run trainer → client booking on iOS Simulator; verify conflict and out-of-window rejection. |
+| CON-B02 | High | Invitation, Skin sharing and revocation are verified only at the API layer. | **OPEN** | Full member/trainer UI run needed. |
+| CON-B03 | High | Live microphone recording and waveform generation abort on the simulator (`AURemoteIO` timeout); per-format device save unverified. | **OPEN / HARDWARE-BLOCKED** | Fixture audio playback is verified. Retry on a physical iPhone before changing code. |
+| CON-B04 | High | Push notification delivery/routing is unverified. | **BLOCKED** | Firebase/APNs credentials + physical device. Opt-in, coalescing and routing code exist. |
+| CON-B05 | Medium | WhatsApp delivery and in-app WhatsApp inbox merge. | **BLOCKED / NOT IMPLEMENTED** | OpenWA adapter verified locally; live handset/webhook missing; inbox merge is not implemented. |
+| CON-B06 | Medium | Connect messages are server-readable; native E2E encryption is absent. | **NOT IMPLEMENTED** | Product/security decision required before implementation. |
+| CON-B07 | Medium | LiveKit physical-device camera/microphone and network transitions unverified. | **OPEN / HARDWARE-BLOCKED** | Simulator call setup/history verified; test on physical devices. |
+
+## Skin & Nutrition
+
+| ID | Severity | Defect | Status | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| SKIN-B01 | Critical | No original video is approved for members; the video-first library is effectively empty. | **BLOCKED BY CONTENT APPROVAL** | 94 originals held, 0 approved; rights and editorial review required. Never bypass `skin_release.dart`. |
+| SKIN-B02 | High | Member playback of a released original is unverified (only fixture + owner-only draft). | **BLOCKED** | Follows SKIN-B01; verify chapters/captions against the encoded rendition hash on iOS. |
+| SKIN-B03 | High | Most recipes lack verified measured portions/edible yield/nutrition basis. | **OPEN** | Only the Greek yogurt bowl is measured. Requires qualified review. |
+| SKIN-B04 | High | Reminder permission denial/DST/travel behavior and web private-data migration are unverified. | **OPEN** | Native platform checks pending; web session-only path needs a real browser check. |
+| SKIN-B05 | Medium | Reviewed diet-plan adoption UI has no populated evidence. | **OPEN** | No approved plan exists; add test data only in tests, never member catalog. |
+| SKIN-B06 | Medium | External accessibility review absent; width/theme/text-scale/RTL coverage is widget-level. | **OPEN** | Run VoiceOver and large-text review on iOS. |
+
+## Product gaps (not defects, but required and unfinished)
+
+| ID | Item | Status |
+| --- | --- | --- |
+| GAP-01 | Recipe Studio | **NOT IMPLEMENTED** |
+| GAP-02 | Personal Skin Coach | **NOT IMPLEMENTED** (partial setup/routine only) |
+| GAP-03 | Skin/Nutrition Photography | **NOT IMPLEMENTED** (only workout session photos exist) |
+
+## Template for new entries
+
+```
+| <ID> | <Critical/High/Medium/Low> | <observed behavior vs expected> | <status> | <test/log/screenshot link; exact next action> |
+```
+
+Rules: reproduce before fixing; add a regression test; double-verify important fixes (automated + runtime); record the exact commit when closed.
