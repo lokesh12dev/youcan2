@@ -198,11 +198,39 @@ class AuthGateState extends State<AuthGate> {
       _pendingDeepLink = uri;
       return;
     }
+    await _finishOAuth(auth, uri);
+  }
+
+  /// Parses the callback, then finishes the session the SDK may have created
+  /// without activating it. Returning from Google must never leave a valid
+  /// session sitting inactive (which looks like a redirect back to sign-in).
+  Future<void> _finishOAuth(ClerkAuthState auth, Uri uri) async {
     try {
       await auth.parseDeepLink(uri);
     } catch (error) {
       debugPrint('Sign-in link could not be completed: $error');
     }
+    await reconcileSession(auth);
+  }
+
+  @visibleForTesting
+  static Future<void> reconcileSession(ClerkAuthState auth) async {
+    if (auth.isSignedIn) return;
+    try {
+      if (auth.signIn?.isTransferable == true || auth.signUp?.isTransferable == true) {
+        await auth.transfer();
+      }
+      final wanted = auth.signIn?.createdSessionId ?? auth.signUp?.createdSessionId ?? auth.client.lastActiveSessionId;
+      if (wanted == null) return;
+      final sessions = auth.client.sessions;
+      final session = sessions.where((item) => item.id == wanted).firstOrNull;
+      if (session != null && !auth.isSignedIn) await auth.activate(session);
+    } catch (error) {
+      debugPrint('OAuth session completion failed: $error');
+    }
+    debugPrint(
+      'OAuth completion: signedIn=${auth.isSignedIn} signIn=${auth.signIn?.status} signUp=${auth.signUp?.status}',
+    );
   }
 
   @override
@@ -279,11 +307,7 @@ class AuthGateState extends State<AuthGate> {
         uri.queryParameters.containsKey('__clerk_handshake') ||
         uri.queryParameters.containsKey('__clerk_status');
     if (!callback) return;
-    try {
-      await auth.parseDeepLink(uri);
-    } catch (error) {
-      debugPrint('OAuth callback could not be completed: $error');
-    }
+    await _finishOAuth(auth, uri);
   }
 
   Future<void> _resetCredentials() async {

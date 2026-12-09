@@ -94,12 +94,13 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     final flow = _intent;
+    final pending = !_auth.isSignedIn && (_auth.signIn != null || _auth.signUp != null);
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 280),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeInCubic,
       child: flow == null
-          ? _welcome(context)
+          ? (pending ? _pending(context) : _welcome(context))
           : YouCanAuthScreen(
               key: ValueKey((flow, _channel, _trainer)),
               auth: _auth,
@@ -112,6 +113,45 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                 child: AuthLegalLinks(),
               ),
             ),
+    );
+  }
+
+  /// OAuth returned but the account still needs a step (for example a new
+  /// sign-up that must collect required fields). Never bounce silently to the
+  /// welcome buttons as if nothing happened.
+  Widget _pending(BuildContext context) {
+    final gc = context.gc;
+    return Scaffold(
+      key: const ValueKey('auth-pending'),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Icon(Icons.verified_user_outlined, size: 32, color: gc.accent),
+                  const SizedBox(height: 16),
+                  Text('Finish signing in', style: authTitle(context, 32)),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Google confirmed your identity. Complete the remaining account details to continue.',
+                    style: AppTheme.f(14.5, color: gc.textSecondary, height: 1.4),
+                  ),
+                  const SizedBox(height: 18),
+                  const ClerkAuthentication(),
+                  TextButton(
+                    onPressed: () => _auth.resetClient(),
+                    child: const Text('Start over'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 

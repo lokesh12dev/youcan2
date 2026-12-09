@@ -169,6 +169,17 @@ void main() {
     expect(find.byKey(const ValueKey('auth-google')), findsOneWidget);
   });
 
+  testWidgets('OAuth completion never re-activates a session after an explicit sign-out', (tester) async {
+    final auth = await authState(signedIn: true);
+    addTearDown(auth.terminate);
+    final inactive = {..._clientJson(signedIn: true), 'last_active_session_id': null};
+    auth.client = _clientFrom(inactive);
+
+    await AuthGateState.reconcileSession(auth);
+
+    expect(auth.client.lastActiveSessionId, isNull, reason: 'a leftover session must not be re-activated');
+  });
+
   testWidgets('A13 another account is blocked from this device’s local records', (tester) async {
     fit.ownerAccountId = 'a_different_account';
     final auth = await authState(signedIn: true);
