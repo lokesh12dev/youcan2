@@ -1,6 +1,6 @@
 # YouCan agent handover
 
-Last updated: 2026-12-09, after the persistent-memory foundation was established.
+Last updated: 2026-12-09, after V18 Google-only authentication commit.
 
 **Read order:** `AGENTS.md` → `docs/PROJECT_STATE.md` → this file → `docs/PRODUCT_REQUIREMENTS.md` → the relevant detailed report.
 
@@ -8,48 +8,50 @@ Last updated: 2026-12-09, after the persistent-memory foundation was established
 
 - Repository: `lokesh12dev/youcan2`, local `/Users/m.lokesh/newyoucan1/YouCan`.
 - Branch: `codex/skin-video-library-local-review`; PR #1 open against `main`.
-- Code checkpoint before this documentation commit: **`6df086d`** (`fix(auth): serialize OAuth callbacks and invalidate expired sessions`).
-- Parent checkpoint: `41055fb` (`fix(auth): remove the OAuth callback race and rebuild the welcome experience`).
-- Working tree is expected to be clean after the documentation commit. Confirm with `git status` before editing.
+- Code checkpoint: **`792766f`** (`feat(auth): V18 Google-only public authentication`).
+- Parent checkpoint: `6df086d` (`fix(auth): serialize OAuth callbacks and invalidate expired sessions`).
+- Working tree is clean after commit `792766f`. Confirm with `git status` before editing.
 
-## What changed in this checkpoint
+## What changed in this checkpoint (V18 Google-only)
 
-1. Serialized OAuth callback exchanges per URL, so cold-start + warm-intent duplicate callbacks are exchanged once.
-2. Invalidated queued callbacks on explicit sign-out; a sign-out can never be followed by a callback re-activating a session.
-3. Added session expiry/revocation handling (`SessionValidity`) without restarting the beta SDK's racing client-refresh timer.
-4. Routed all sign-out paths (Settings account actions, Connect profile) through the callback lifecycle.
-5. Fixed the analyzer doc-comment lint; added tracked `.gitignore` entries for `.env`, `.env.local` and `.env.*.local`.
-6. Created the persistent instruction and continuity documentation set.
+1. **Public welcome is now Google-only**: Single "Continue with Google" button for new/returning members and trainers (Inter, graphite, warm peach palette). Phone/SMS, email/OTP, country selector, passwords, and separate manual registration removed from public experience.
+2. **Trainer path preserved via Google identity**: Same Google sign-in → Connect → Profile → Request trainer review. No separate trainer registration.
+3. **Clerk Application A preserved**: `app_3N8Hppv2IGKejPdvGTo05Vi3fo9`, `ins_3N8Hpt8jY8P1vOO9IFzoiR6dbvL`. Existing user IDs, data, roles, relationships retained.
+4. **Account-linking migration gate** (`docs/GOOGLE_AUTH_MIGRATION.md`): Legacy Clerk methods (email OTP, phone) remain enabled until migration is verified. Never delete accounts.
+5. **OAuth callback serialization + SessionValidity retained**: Cold-start queue, duplicates/concurrency, failure/retry/cancel/logout handled; expiry/revocation guard without SDK refresh race.
+6. **Apple support reserved**: Behind `YOUCAN_ENABLE_APPLE_SIGN_IN` (false by default) + provider setting; no paid provider enabled.
+7. **AuthGate signed-in child keyed `auth-signed-in-app`**: Live drivers wait for this key; `live_session_driver.dart` waits for `auth-google`.
+8. **Welcome pending panel simplified**: Legal links, start-over, callback failure/retry/cancel diagnostics retained.
+9. **30 focused auth tests pass**; full suite 1,409 pass; `flutter analyze --no-pub` clean; web release build succeeds.
+10. **Committed and pushed**: Remote SHA `792766f`, PR #1 updated.
 
 ## Verification evidence
 
 | Check | Result |
 | --- | --- |
 | `flutter analyze --no-pub` | **No issues found** |
-| Full Flutter suite | **1,409 passed, 3 skipped, 0 failed** (`build/acceptance-flutter-v18-current.log`) |
+| Full Flutter suite | **1,409 passed, 3 skipped, 0 failed** (`build/acceptance-flutter-google-only.log`) |
 | Focused auth tests | **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`) |
+| Web release build | **Success** (`build/web-release-google-only.log`) |
 | Web live site | HTTP 200 at `https://youcan2.vercel.app/` (does not prove current revision or auth) |
+| iOS Simulator Google build | Running — waiting for owner's interactive account selection (up to 10 min) |
 
-Not run in this checkpoint: Connect PostgreSQL integration tests, iOS Simulator interactive session, Google OAuth return, web sign-in, physical-device checks. Do not claim them.
+Not yet run/verified: Interactive Google OAuth return on iOS, web sign-in (blocked by `dev_browser_unauthenticated`), reload persistence, physical-device checks. Do not claim them.
 
 ## Remaining defects / gaps
 
 See `docs/BUG_REGISTER.md`. Highest priority:
 
-1. **AUTH-B06** Google OAuth interactive verification (native + web) once Clerk enables Google and the redirect URL.
-2. **AUTH-B04/B05** Web sign-in blocked by Clerk's development browser check; reload persistence unverified.
+1. **AUTH-B06 / AUTH-B09** Google OAuth interactive verification (native + web) and account-linking migration before disabling legacy Clerk methods.
+2. **AUTH-B04/B05** Web sign-in blocked by Clerk's development browser check; needs supported Clerk JS adapter (`SignIn.sso` + `handleRedirectCallback`) and reload persistence verification.
 3. **CON-B01** Two-account UI run for structured trainer availability + consultation slots.
 4. **CON-B02** Invitation/share/revocation UI run.
 5. **SKIN-B01/B02** Content approval and released-video playback (external editorial gate).
-6. **GAP-01/02/03** Recipe Studio, Personal Skin Coach, Skin/Nutrition Photography are not implemented.
+6. **GAP-01/02/03** Recipe Studio, Personal Skin Coach, Skin/Nutrition Photography not implemented.
 
 ## Exact next action
 
-**Complete the two-account iOS Simulator acceptance of structured trainer availability and consultation booking**, fix defects found, and record evidence in `BUG_REGISTER.md` and `PROJECT_STATE.md`. If Clerk provider configuration becomes available first, switch to interactive Google OAuth verification.
-
-## Concurrent work observed (not authored here)
-
-On 2026-12-09 around 15:04–15:06 IST this checkout contained uncommitted V18 "Google-only authentication" changes (`lib/auth/auth_welcome.dart`, `auth_code_screen.dart`, `youcan_auth.dart`, auth/integration tests, `docs/youcan-connect-handover.md` and new `docs/GOOGLE_AUTH_MIGRATION.md`). They were made by another concurrently running agent/model, not by this session, and were deliberately left uncommitted and untouched. Preserve them, inspect them, and do not report them as verified until their author or a later session tests them.
+**Implement the supported Clerk JS web adapter** (`SignIn.sso` + `handleRedirectCallback` or legacy API for the pinned SDK) for `dev_browser_unauthenticated` and reload persistence, then verify web sign-in at `http://localhost:8650` serving compiled `build/web`. In parallel, wait for owner to complete Google account selection on iOS Simulator, then verify dashboard entry, reload/restart, logout + delayed callback, account switching, and Connect access without second sign-in.
 
 ## Rules for the next agent
 
@@ -71,3 +73,12 @@ On 2026-12-09 around 15:04–15:06 IST this checkout contained uncommitted V18 "
 - Exact next action: <one task>
 - Blockers: <external only>
 ```
+
+### 2026-12-09 — V18 Google-only public authentication committed
+- Changes: `lib/auth/auth_welcome.dart`, `lib/auth/youcan_auth.dart`, `lib/auth/auth_code_screen.dart`, `test/auth_gate_test.dart`, `integration_test/live_auth_driver.dart`, `integration_test/live_session_driver.dart`, `docs/GOOGLE_AUTH_MIGRATION.md`, `docs/youcan-connect-handover.md`, `docs/PROJECT_STATE.md`, `docs/BUG_REGISTER.md`, `docs/AGENT_HANDOVER.md`
+- Verification: `flutter analyze --no-pub` clean; focused auth tests 30 passed; full suite 1,409 passed; web release build success; iOS build running
+- Bugs fixed: AUTH-B01, B02, B03 (automated); AUTH-B08 (gitignore)
+- Bugs remaining: AUTH-B04, B05, B06, B09, B10; CON-B01, B02, B03, B04, B05, B06, B07; SKIN-B01–B06; GAP-01–03
+- Commit: `792766f`  PR: #1
+- Exact next action: Implement Clerk JS web adapter for `dev_browser_unauthenticated` + reload persistence; verify web sign-in at localhost:8650; complete iOS Google live verification with owner
+- Blockers: Clerk JS adapter implementation; owner's interactive Google account selection on iOS; Clerk dashboard web persistence behavior

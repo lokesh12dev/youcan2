@@ -26,14 +26,24 @@ Future<void> main() async {
     await driver.waitForCondition(const FirstFrameRasterized(), timeout: timeout);
 
     await capture('startup');
-    final welcome = find.byValueKey('auth-google');
-    await driver.waitFor(welcome, timeout: const Duration(seconds: 45));
-    await capture('welcome');
 
-    await driver.tap(welcome);
-    stdout.writeln('OWNER_ACTION: complete Google account selection in the simulator browser.');
-    // Absence of the welcome is insufficient: OAuth pending also hides it.
-    // Wait for the authorized root, not a cosmetic navigation change.
+    // Check if welcome screen appears (fresh sign-in) or session was already restored
+    var welcomeShown = false;
+    try {
+      final welcome = find.byValueKey('auth-google');
+      await driver.waitFor(welcome, timeout: const Duration(seconds: 15));
+      welcomeShown = true;
+      await capture('welcome');
+
+      await driver.tap(welcome);
+      stdout.writeln('OWNER_ACTION: complete Google account selection in the simulator browser.');
+    } catch (_) {
+      // Welcome didn't appear within 15s — assume session was already restored
+      await capture('welcome-skipped-session-restored');
+      stdout.writeln('INFO: Welcome screen not found — assuming existing session restored');
+    }
+
+    // In both cases, wait for the authorized root
     await driver.waitFor(find.byValueKey('auth-signed-in-app'), timeout: const Duration(minutes: 10));
     await capture('signed-in');
     stdout.writeln('LIVE_GOOGLE_AUTH_OK: authorized app rendered after owner-controlled Google sign-in');

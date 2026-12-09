@@ -1,6 +1,6 @@
 # YouCan project state
 
-Snapshot: **2026-12-09** (branch checkpoint). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
+Snapshot: **2026-12-09** (branch checkpoint, V18 Google-only authentication committed). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
 
 ## Repository checkpoint
 
@@ -9,11 +9,11 @@ Snapshot: **2026-12-09** (branch checkpoint). This is the fast-recovery view; de
 | Authorized repository | `lokesh12dev/youcan2` |
 | Local checkout | `/Users/m.lokesh/newyoucan1/YouCan` |
 | Branch | `codex/skin-video-library-local-review` |
-| Code checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
-| Previous checkpoint | `41055fb` — `fix(auth): remove the OAuth callback race and rebuild the welcome experience` |
+| Code checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
+| Previous checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
 | Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Branch tip (docs) | `d8ca53f` — continuity documents + concurrent-agent safety rule |
-| Working tree | This session's files are committed and pushed. At handover, uncommitted V18 "Google-only authentication" work from another concurrent agent was present; it is preserved, not discarded. See `docs/AGENT_HANDOVER.md` §"Concurrent work observed". |
+| Branch tip (docs) | `792766f` — V18 Google-only authentication + documentation |
+| Working tree | Clean after commit 792766f. |
 | Live web | https://youcan2.vercel.app/ returns HTTP 200 (verified 2026-12-09). Latest deployed revision not re-confirmed. |
 
 ## What works (verified)
@@ -26,10 +26,12 @@ Snapshot: **2026-12-09** (branch checkpoint). This is the fast-recovery view; de
 - Private attachments: real MP4/M4A/PDF exchange, outsider denial, native PDF Quick Look, video form review, fixture audio playback.
 - Skin & Nutrition member shell: Explore categories, search, filters, written/guided lessons, routine checklist, recipe portion → diary → Undo, saved/history, privacy scoping. Member catalog is intentionally approval-gated.
 - Design system: bundled Inter 4.1, graphite/warm-peach palette, responsive layouts.
+- **V18 Google-only public authentication**: Single "Continue with Google" button for new/returning users and trainers; phone/SMS/email/OTP/password/country selector/registration removed from public experience; Apple reserved behind `YOUCAN_ENABLE_APPLE_SIGN_IN`.
 - Current verification (this checkpoint):
   - `flutter analyze --no-pub`: **No issues found**.
-  - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — log `build/acceptance-flutter-v18-current.log`.
+  - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — log `build/acceptance-flutter-google-only.log`.
   - Focused auth suite: **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`).
+  - Web release build: **success** — log `build/web-release-google-only.log`.
 
 ## Unverified functionality (implemented but not proven end-to-end)
 
