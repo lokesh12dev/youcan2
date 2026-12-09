@@ -75,6 +75,8 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 
 **PARTIAL.** Verified in development UI: trainer approval gate, Clients workspace, workout delivery, check-in, meal plan, consultation confirmation and Schedule. Structured availability is implemented and PostgreSQL-tested; the trainer editor and client slot picker still need a two-account interactive run. Invitation/share UI is API-only. Push and live WhatsApp are blocked.
 
+**V18 trainer/Connect continuation (worktree `codex/trainer-connect-v18`, 2026-12-09):** The T01–T30 matrix is not archived in the repo, so only documented journeys can be executed. Static audit confirmed the Connect server enforces authentication on all `/v1` routes and `requireTrainer` on trainer-only endpoints (`/trainer`, `/invitations` management, work dashboard); `npm run check` passes. The Connect service is running and healthy at `127.0.0.1:4175`. Fixed the stale post-profile trainer tab (CON-B08, 5 regression tests) and updated the stale Google-only acceptance drivers (CON-B09, analyzed). Interactive journeys are **BLOCKED** in this checkout: no Clerk publishable key is available and the auth agent owns the Google sign-in files. No trainer/Connect journey was claimed as executed.
+
 ## Messaging acceptance
 
 **VERIFIED for the core native path** on two simulators: direct messages, replies, edits, reactions, pins, read receipts, sync while open, and outbox across app termination/service outage. Remaining: live push, WhatsApp delivery/inbox merge, native E2E encryption, live voice attachments on a real microphone.

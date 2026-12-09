@@ -92,3 +92,14 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Vercel verification: `youcan2.vercel.app` (HTTP 200) serves production deployment `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG`, Ready but created 2026-12-08 23:03 IST; the latest Preview is `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` from 2026-12-09 15:25 IST. No production promotion was performed (owner authorization required).
 - Exact next action: repair web Google authentication (supported Clerk browser integration or approved production-instance configuration) and verify reload persistence at `http://localhost:8650`; fall back to the two-account trainer-availability UI run if Clerk access is unavailable.
 - Blockers: Clerk dashboard/browser integration; owner's interactive Google account selection; content rights and approved editorial assets.
+
+### 2026-12-09 — Trainer/Connect V18 continuation (isolated worktree)
+- Branch/worktree: `codex/trainer-connect-v18` at `/Users/m.lokesh/newyoucan1/youcan-trainer-v18`, based on `bbb0560`. The auth agent's checkout was not touched.
+- Scope: trainer portal navigation/role resolution, Connect/messaging audit, acceptance-driver maintenance.
+- Changes: `lib/connect/connect_workspace.dart` (role-aware landing tab), `test/connect_navigation_test.dart` (5 cases), `integration_test/connect_screenshot_driver.dart` (Google-only orchestration; optional `YOUCAN_TEST_GOOGLE=1` owner sign-in), `integration_test/live_connect_driver.dart` (current second-login labels), `docs/BUG_REGISTER.md`, `docs/PROJECT_STATE.md`.
+- Verification: `flutter analyze --no-pub` **clean**; full worktree suite **1,415 passed / 3 skipped / 0 failed** (`build/acceptance-trainer-v18.log`); `test/connect_navigation_test.dart` **5 passed**; Connect server `npm run check` **passes**; Connect service healthy at `127.0.0.1:4175` (`/health/ready` → ok).
+- Not executed: T01–T30 (the matrix is not archived in the repository); interactive trainer/Connect journeys (no Clerk publishable key in this checkout and the auth agent owns the Google sign-in files); Connect PostgreSQL integration tests (no `DATABASE_URL`/`.env` in this checkout).
+- Bugs fixed: CON-B08 (automated); CON-B09 (analyzed, run blocked).
+- Commit: `c2aed7b` (code)
+- Exact next action: after the auth work is integrated, run `connect_screenshot_driver.dart` on the "YouCan Trainer" simulator with a restored session and execute the trainer/Connect journeys (clients, invitations, coaching work, availability/booking, messaging).
+- Blockers: authentication integration; owner Google sign-in; database env for server integration tests.
