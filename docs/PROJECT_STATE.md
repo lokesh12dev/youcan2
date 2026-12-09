@@ -1,6 +1,6 @@
 # YouCan project state
 
-Snapshot: **2026-12-09** (V18 Google-only authentication committed; continuity docs current). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
+Snapshot: **2026-12-10** (public 94-clip Skin & Nutrition video library live; V18 Google-only authentication committed; continuity docs current). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
 
 Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exists, no test/runtime proof) · **AUTOMATED-TEST VERIFIED** · **RUNTIME-VERIFIED** (actual UI/device evidence) · **PARTIAL** · **BLOCKED** (external dependency) · **NOT IMPLEMENTED**.
 
@@ -11,12 +11,13 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 | Authorized repository | `lokesh12dev/youcan2` |
 | Local checkout | `/Users/m.lokesh/newyoucan1/YouCan` |
 | Branch | `codex/skin-video-library-local-review` |
-| Code checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
-| Previous checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
+| Code checkpoint | `b1c53d1` — `chore(deploy): never upload env files to Vercel source` |
+| Previous checkpoint | `7c3ec0c` — `feat(skin): publish all 94 video lessons with hosted media` |
+| V18 auth checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
 | Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Branch tip | `bbb0560` before the web-adapter commit; confirm with `git log -1` |
-| Working tree | Web Clerk JS adapter work (this session) is uncommitted until the next commit; confirm with `git status`. |
-| Live web | https://youcan2.vercel.app/ returns HTTP 200 (verified 2026-12-09). Latest deployed revision not re-confirmed. |
+| Branch tip | `b1c53d1`; remote confirmed equal to local after push |
+| Working tree | Clean at the `b1c53d1` checkpoint; confirm with `git status`. |
+| Live web | https://youcan2.vercel.app/ serves production `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (Ready 2026-12-10 00:12 IST) with the 94 published lessons (verified in browser). |
 
 ## What works (verified)
 
@@ -26,7 +27,8 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 - Connect member/trainer development workspaces and native messaging between two iOS simulators (text, replies, edits, reactions, pins, receipts), including cold-restart outbox recovery with a PostgreSQL row check.
 - Coaching journeys: workout assignment/acceptance, check-in request/response, meal-plan authoring/save, consultation request/confirmation/video-room join.
 - Private attachments: real MP4/M4A/PDF exchange, outsider denial, native PDF Quick Look, video form review, fixture audio playback.
-- Skin & Nutrition member shell: Explore categories, search, filters, written/guided lessons, routine checklist, recipe portion → diary → Undo, saved/history, privacy scoping. Member catalog is intentionally approval-gated.
+- Skin & Nutrition member shell: Explore categories, search, filters, written/guided lessons, routine checklist, recipe portion → diary → Undo, saved/history, privacy scoping. Member catalog is intentionally approval-gated for guides/recipes.
+- Public Skin & Nutrition video library: all 94 source lessons and 94 posters served from the Vercel Blob store, with the publication basis recorded as owner-confirmed written permission (not independently verified). Live playback verified on the public web build.
 - Design system: bundled Inter 4.1, graphite/warm-peach palette, responsive layouts.
 - **V18 Google-only public authentication**: Single "Continue with Google" button for new/returning users and trainers; phone/SMS/email/OTP/password/country selector/registration removed from public experience; Apple reserved behind `YOUCAN_ENABLE_APPLE_SIGN_IN`.
 - **Web Clerk JS adapter (this session)**: `lib/auth/clerk_web_auth*.dart` loads clerk-js 6.50.1 as a pinned ES module, constructs `new Clerk(pk)` + `load()`, starts Google OAuth with `client.signIn.authenticateWithRedirect`, and processes returns with `handleRedirectCallback()`; the Dart SDK then `refreshClient()`s the cookie-authenticated client. Runtime-verified in the browser at `http://localhost:8650` (profile web build): welcome screen renders with zero console errors and "Continue with Google" navigates to `accounts.google.com/signin/oauth` for the Clerk instance's Google client. Final session completion awaits the owner's Google account selection.
@@ -105,15 +107,16 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 ## Production configuration
 
 - Flutter reads `CLERK_PUBLISHABLE_KEY`, `YOUCAN_CONNECT_URL`, `YOUCAN_CONNECT_TERMS_URL`, `YOUCAN_CONNECT_PRIVACY_URL` and `YOUCAN_SKIN_VIDEO_BASE` through `--dart-define`; `scripts/build-vercel.sh` forwards them from the Vercel environment.
-- Local `.env.local` exists and is excluded from Git (now also by the tracked `.gitignore`); never commit it or its values.
-- Vercel environment variables could not be inspected from this checkout. The live site responds, but that does not prove auth, Connect or content are configured in production.
+- Local `.env.local` exists and is excluded from Git (tracked `.gitignore`); `.vercelignore` also excludes every `.env*` file so deployment source never carries tokens.
+- Vercel currently has one environment variable, `BLOB_READ_WRITE_TOKEN` (Production/Preview/Development, auto-added when the store was created). No Clerk/Connect defines are present, so the live web build runs the approved no-login release and Connect is not configured in this deployment.
 - Connect server production database, Clerk production instance, Firebase/APNs, LiveKit and OpenWA credentials are owner-side external configuration.
 
 ## Deployment status
 
-- **Production alias** `https://youcan2.vercel.app` returns HTTP 200 and serves deployment `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG` (`youcan2-qb7j1ec76-lokesh-online.vercel.app`, target `production`, status Ready), created **2026-12-08 23:03 IST** — about 17 hours old at verification on 2026-12-09. It does **not** contain the V18 Google-only commits.
-- **Latest preview** `youcan2-kg1jg6ima-lokesh-online.vercel.app` (`dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n`, target `preview`, Ready), created 2026-12-09 15:25 IST. Recent branch work is Preview-only.
-- Verified with the authenticated Vercel CLI (`vercel ls youcan2`, `vercel inspect <url>`) in project `lokesh-online/youcan2`. **No production promotion was performed**; deploying is a separate owner-authorized action.
+- **Production** `https://youcan2.vercel.app` serves deployment `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (`youcan2-924l3ybos-lokesh-online.vercel.app`, target `production`, **Ready**), built from branch tip `b1c53d1` on 2026-12-10; build duration 6m 7s. Alias verified with `curl -sI` (HTTP 200) and in the browser.
+- **Runtime proof for the public video launch:** Explore shows `94 video lessons · free to watch`; the library rendered 35 real Blob posters on the first screen; `V003` loaded `clips/V003.mp4` (readyState 4, duration 45.7 s) and played past 0:03 with no login. Evidence: `build/evidence/public-video-V003.jpeg` and `build/vercel-public-videos.log`.
+- **History:** production previously served `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG` (2026-12-08, without V18 or video publication). The 2026-12-09 preview `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` is superseded.
+- **Not deployed by this project:** the Connect API/PostgreSQL backend; Connect production configuration remains owner-side.
 - iOS distribution: **blocked** by signing certificates/profiles and App Store configuration.
 
 ## External blockers
@@ -129,9 +132,9 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 
 ## Exact next implementation task
 
-**Complete and verify the web Google sign-in return**: the handshake from `http://localhost:8650` to Google is runtime-verified; the owner must select the Google account so the callback (`__clerk_handshake` / `rotating_token_nonce`) lands on the app. Then verify: session appears without a second sign-in, reload keeps the session (Clerk cookie + Dart `refreshClient`), logout clears it, account switching works, and Connect opens without re-authentication. Mirror the same acceptance on iOS Simulator.
+**Owner-gated:** complete and verify the web Google sign-in return. The handshake from `http://localhost:8650` to Google is runtime-verified; the owner must select the Google account so the callback (`__clerk_handshake` / `rotating_token_nonce`) lands on the app. Then verify: session appears without a second sign-in, reload keeps the session (Clerk cookie + Dart `refreshClient`), logout clears it, account switching works, and Connect opens without re-authentication. Mirror the same acceptance on iOS Simulator.
 
-If the owner is unavailable, continue with: **two-account iOS Simulator acceptance of structured trainer availability and consultation booking** (trainer weekly windows/blocked dates → client sees real slots → booking → conflict/out-of-window rejection), then the full invitation/share UI run.
+**Otherwise continue V19:** Recipe Studio, Personal Skin Coach and the 8 primary category interfaces; then run one published Blob clip on the iOS Simulator and remove the SKIN-B10 library-localization exemption. The full public video library is already live and browser-verified.
 
 ## 2026-12-09 - V19 local demo: media server, member video library and isolated Connect demo
 

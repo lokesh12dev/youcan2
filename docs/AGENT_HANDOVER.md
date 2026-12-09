@@ -1,6 +1,6 @@
 # YouCan agent handover
 
-Last updated: 2026-12-09, V18 continuation after the Google-only commit.
+Last updated: 2026-12-10, public 94-clip Skin & Nutrition video library deployed.
 
 **Read order:** `AGENTS.md` → `docs/PROJECT_STATE.md` → this file → `docs/PRODUCT_REQUIREMENTS.md` → the relevant detailed report.
 
@@ -8,9 +8,11 @@ Last updated: 2026-12-09, V18 continuation after the Google-only commit.
 
 - Repository: `lokesh12dev/youcan2`, local `/Users/m.lokesh/newyoucan1/YouCan`.
 - Branch: `codex/skin-video-library-local-review`; PR #1 open against `main`.
-- Code checkpoint: **`792766f`** (`feat(auth): V18 Google-only public authentication`).
-- Parent checkpoint: `6df086d` (`fix(auth): serialize OAuth callbacks and invalidate expired sessions`).
-- Working tree is clean at `3559d03`. Confirm with `git status` before editing.
+- Code checkpoint: **`b1c53d1`** (`chore(deploy): never upload env files to Vercel source`).
+- Video publication: `7c3ec0c` (`feat(skin): publish all 94 video lessons with hosted media`).
+- V18 auth checkpoint: `792766f` (`feat(auth): V18 Google-only public authentication`).
+- Working tree: docs-only update after `b1c53d1`; confirm with `git status` before editing.
+- Production: `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH`, Ready, aliased to `https://youcan2.vercel.app`.
 
 ## What changed in this checkpoint (V18 Google-only)
 
@@ -146,3 +148,17 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Journey executed: profile named Coach Lokesh -> trainer review requested -> operator approved -> client invited from UI (code captured from the app's clipboard write) -> client accepted via API -> trainer message from UI -> client reply via API -> realtime in UI -> reaction + edit live -> receipt read + pin live -> server stopped, message queued -> server restarted -> delivered automatically, single row.
 - Verification: `flutter analyze --no-pub` clean; `connect_navigation_test` + `connect_outbox_test` 6 passed.
 - Cleanup note: `/tmp/youcan-e2e` holds the run's private key/tokens and the database is `youcan_connect_e2e`; delete both when the run is no longer needed.
+
+### 2026-12-09/10 — Public 94-clip Skin & Nutrition video library deployed
+- Authorization: the owner explicitly directed publication of the complete library on 2026-12-09 and confirmed in writing that written permission exists. The catalog records `rightsStatus: "owner-confirmed written permission 2026-12-09"`; this is the owner's representation, **not** independent provenance verification (source audit remains "Unverified; internal reference only"; clips show TikTok/Pinterest watermarks).
+- Media: public Vercel Blob store `youcan-media` (`store_QgDSXE4e7PZ4VQAF`, `iad1`), paths `clips/V001.mp4`…`clips/V094.mp4` and `posters/V001.jpg`…`posters/V094.jpg`; 537,474,203 bytes of clips + 4.18 MB of generated posters. Upload script: `node /tmp/youcan-e2e/blob-upload/upload.mjs` (resumable, `allowOverwrite`); result **188/188 uploaded, 0 failed**.
+- Catalog: all 94 records now carry HTTPS `publicVideoUrl`/`publicPosterUrl` and open `textApproved`/`mediaApproved`/`publicationEligible`; 579 chapter cues remain candidate anchors and the 34 held-technique clips keep the member safety warning.
+- Code: `SkinVideoCandidate.publicPosterUrl`; hosted poster rendering and public related-lesson playback in `skin_video_library.dart`; public entry point text localized as `skinExplorePublishedLessons` in all 22 languages (20 new ARB translations added); repeatable `scripts/publish_skin_video_library.py` and `scripts/verify_skin_video_publication.py`.
+- Localization debt: the video-library screen chrome and the 94 catalog records are still English-only; `test/i18n_test.dart` exempts only `skin_video_library.dart` for this launch and SKIN-B10 tracks removal of the exemption.
+- Security: `.vercelignore` previously did not exclude `.env.local`, so `vercel deploy` could upload the Blob write token with deployment source. Commit `b1c53d1` excludes every `.env*` file. If deployment source is shared beyond the owner, rotate the Blob token in the Vercel dashboard and update the project env.
+- Verification: `python3 scripts/verify_skin_video_publication.py` → **94/94 clips HTTP 206 `video/mp4`, 94/94 posters HTTP 200 `image/jpeg`**; `flutter analyze --no-pub` clean; full suite **1,432 passed / 3 skipped / 0 failed** (`build/acceptance-flutter-public-videos-2.log`); `flutter build web --release` succeeded with 188 Blob URLs in the bundled catalog.
+- Deployment: `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (`youcan2-924l3ybos-lokesh-online.vercel.app`), target production, Ready 2026-12-10 00:12 IST, aliased to `https://youcan2.vercel.app` (HTTP 200). Browser run on the alias: Explore shows `94 video lessons · free to watch`; library loaded 35 real Blob posters; V003 played `clips/V003.mp4` past 0:03 without login. Evidence: `build/evidence/public-video-V003.jpeg`, `build/vercel-public-videos.log`.
+- Commits: `7c3ec0c` (publication), `b1c53d1` (Vercel env exclusion), both pushed; PR #1 head = `b1c53d1`. Docs update follows.
+- Bugs: SKIN-B01 **FIXED / RUNTIME-VERIFIED (WEB)**; SKIN-B02 **PARTIAL / RUNTIME-VERIFIED (WEB)** (iOS and chapter sync unverified); SKIN-B10 **OPEN / DOCUMENTED EXEMPTION**.
+- Not verified: iOS playback of a published Blob clip; chapter/caption accuracy against the encoded renditions; independent rights clearance; 34 held techniques and all creator claims remain editorial work.
+- Exact next action: finish the V19 product surfaces (Recipe Studio, Personal Skin Coach, 8 category interfaces), remove SKIN-B10 by localizing the library, and run one published clip on the iOS Simulator. Owner-side: rotate the Blob write token if deployment source is shared, and configure Clerk/Connect production env before enabling auth.
