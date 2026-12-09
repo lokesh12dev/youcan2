@@ -3065,5 +3065,13 @@
     }
   },
   "progLevelMasteredBody": "Objetivos del último nivel alcanzados. Sigue sumando repeticiones limpias o añade lastre.",
-  "connect": "Connect"
+  "connect": "Connect",
+  "motionLab": "Laboratorio de movimiento",
+  "motionLabTitle": "Movimiento",
+  "motionPressMe": "Pulsa aquí",
+  "motionOpen": "Abrir",
+  "motionExpand": "Expandir",
+  "motionMorphedCard": "Tarjeta transformada",
+  "motionOrigin": "Origen",
+  "motionSharedElement": "El mismo elemento, otra ruta"
 }

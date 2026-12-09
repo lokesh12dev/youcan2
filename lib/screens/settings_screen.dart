@@ -72,6 +72,7 @@ import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
 import 'profile_screen.dart';
+import 'motion_lab_screen.dart';
 import 'strava_sheet.dart';
 
 import '../services/host.dart';
@@ -904,6 +905,8 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
           ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
         ];
+      case 'motion':
+        return const [MotionLabScreen(embedded: true)];
       default:
         return [
           _linkGroup(gc, [
@@ -957,6 +960,7 @@ class SettingsScreen extends StatelessWidget {
         'widgets' => t.sectionWidgets,
         'beta' => t.sectionBeta,
         'data' => t.sectionData,
+        'motion' => t.motionLabTitle,
         'about' => t.aboutYoucan,
         _ => titleCase(t.support),
       };
@@ -1055,6 +1059,9 @@ class SettingsScreen extends StatelessWidget {
         (t.stravaRow, PhosphorIconsRegular.export),
         (t.clearWorkouts, PhosphorIconsRegular.barbell),
         (t.resetData, PhosphorIconsRegular.trash),
+      ]),
+      _Category('motion', PhosphorIconsRegular.sparkle, _sectionTitle('motion'), [
+        (t.motionLab, PhosphorIconsRegular.sparkle),
       ]),
       _Category('support', PhosphorIconsRegular.heart, _sectionTitle('support'), [
         (t.reportBug, PhosphorIconsRegular.bug),
@@ -2926,7 +2933,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                             const SizedBox(height: 15),
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
-                              (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),
+                              (const {'home', 'widgets', 'beta', 'motion'}, t.settingsGroupHome),
                               (const {'data', 'support', 'about'}, t.settingsGroupData),
                             ]) ...[
                               Padding(

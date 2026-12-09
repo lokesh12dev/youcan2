@@ -10327,4 +10327,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get skinVideoComingSoon =>
       'A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.';
+
+  @override
+  String get motionLab => 'Motion lab';
+
+  @override
+  String get motionLabTitle => 'Motion';
+
+  @override
+  String get motionPressMe => 'Press me';
+
+  @override
+  String get motionOpen => 'Open';
+
+  @override
+  String get motionExpand => 'Expand';
+
+  @override
+  String get motionMorphedCard => 'Morphed card';
+
+  @override
+  String get motionOrigin => 'Origin';
+
+  @override
+  String get motionSharedElement => 'Same element, new route';
 }

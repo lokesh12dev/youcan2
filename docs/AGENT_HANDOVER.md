@@ -123,3 +123,10 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Commit: see `git log` on `codex/trainer-connect-v18`.
 - Exact next action: with an owner-authenticated simulator session, run `connect_screenshot_driver.dart` for client and trainer roles and execute T01–T30; then integrate this branch into PR #1 after the auth branch lands.
 - Blockers: interactive Clerk session; physical microphone/camera; content approval.
+
+### 2026-12-09 — Motion & interaction layer (19 principles) + Motion lab
+- Changes: new `lib/motion/` toolkit (`motion.dart` tokens, `spring.dart`, `press.dart`, `transitions.dart`, `scroll.dart`, `controls.dart`, `feedback.dart`, `collections.dart`, `rolling_counter.dart`, `motion_library.dart`); new `lib/screens/motion_lab_screen.dart`; Settings gains a Motion category (App group) with the lab; 8 new l10n keys (en/es, others pending); `test/motion_test.dart` (15 tests).
+- Principles implemented: rolling numbers, stack ranks, exaggeration, shared-element transition, origin awareness, morph, scroll snap, squash & stretch, rubber banding, lever illusion, Doherty threshold, anticipation, skeleton screens, Fitts' law, Von Restorff, change blindness, interruptible motion, pick and roll, fling.
+- Verification: `flutter analyze --no-pub` clean; motion suite **15 passed**; i18n **29 passed**; settings **15 passed**; full suite **1,432 passed / 3 skipped / 0 failed** (`build/acceptance-flutter-motion.log`); web runtime at `http://localhost:8650`: Settings shows Motion → lab renders every section with **zero console errors**; iPhone 18 Pro simulator run available.
+- Not verified: per-effect visual polish judgement on a physical device; iOS run of the motion build re-launched but not re-checked interactively.
+- Exact next action: owner reviews Settings → Motion → Motion lab and names any effect to tune; then continue the remaining V18 audit items.

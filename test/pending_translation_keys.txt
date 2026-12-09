@@ -270,3 +270,11 @@ skinExploreSourceLessons
 skinReplayStep
 skinPauseAtStep
 skinVideoComingSoon
+motionLab
+motionLabTitle
+motionPressMe
+motionOpen
+motionExpand
+motionMorphedCard
+motionOrigin
+motionSharedElement

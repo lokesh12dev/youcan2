@@ -5803,5 +5803,13 @@
   "skinExploreSourceLessons": "94 source lessons · member playback awaits review",
   "skinReplayStep": "Replay this step",
   "skinPauseAtStep": "Pause at each step",
-  "skinVideoComingSoon": "A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content."
+  "skinVideoComingSoon": "A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.",
+  "motionLab": "Motion lab",
+  "motionLabTitle": "Motion",
+  "motionPressMe": "Press me",
+  "motionOpen": "Open",
+  "motionExpand": "Expand",
+  "motionMorphedCard": "Morphed card",
+  "motionOrigin": "Origin",
+  "motionSharedElement": "Same element, new route"
 }

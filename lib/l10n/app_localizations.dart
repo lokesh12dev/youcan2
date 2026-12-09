@@ -18169,6 +18169,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.'**
   String get skinVideoComingSoon;
+
+  /// No description provided for @motionLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion lab'**
+  String get motionLab;
+
+  /// No description provided for @motionLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get motionLabTitle;
+
+  /// No description provided for @motionPressMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Press me'**
+  String get motionPressMe;
+
+  /// No description provided for @motionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get motionOpen;
+
+  /// No description provided for @motionExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get motionExpand;
+
+  /// No description provided for @motionMorphedCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Morphed card'**
+  String get motionMorphedCard;
+
+  /// No description provided for @motionOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get motionOrigin;
+
+  /// No description provided for @motionSharedElement.
+  ///
+  /// In en, this message translates to:
+  /// **'Same element, new route'**
+  String get motionSharedElement;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
