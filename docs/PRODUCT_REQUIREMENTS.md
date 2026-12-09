@@ -6,14 +6,15 @@ Last updated: 2026-12-09. Statuses describe verified evidence at this checkpoint
 
 The V12–V18 requirement prompts were delivered in past conversations and are **not archived in this repository**. This document preserves the applicable requirements from the existing project reports plus the V18 instruction set, without inventing details that cannot be traced. Authoritative detail lives in:
 
+- `docs/specifications/` (owner-supplied V12–V18 text, verbatim; currently partial)
 - `docs/youcan-acceptance.md` (acceptance, evidence, blockers, scores)
 - `docs/youcan-connect-handover.md` (Connect/Trainer detail)
 - `docs/youcan-account-deletion.md` (deletion/retention)
 - `docs/skin-nutrition/` (Skin & Nutrition implementation, traceability, mistakes, publication)
 
-If the owner supplies missing V12–V18 prompt text, append it here. Never mark a requirement complete merely because it is absent from this summary.
+If the owner supplies missing V12–V18 prompt text, store it verbatim in `docs/specifications/` and link it here. Never mark a requirement complete merely because it is absent from this summary.
 
-Status legend: **VERIFIED** (runtime evidence) · **PARTIAL** · **IMPLEMENTED BUT UNVERIFIED** · **NOT IMPLEMENTED** · **BLOCKED** (external dependency).
+Status legend: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exists, no test/runtime proof) · **AUTOMATED-TEST VERIFIED** · **RUNTIME-VERIFIED** (actual UI/device evidence) · **PARTIAL** · **NOT IMPLEMENTED** · **BLOCKED** (external dependency).
 
 ## Authentication and identity
 
@@ -74,7 +75,23 @@ Status legend: **VERIFIED** (runtime evidence) · **PARTIAL** · **IMPLEMENTED B
 | --- | --- | --- | --- |
 | PROD-01 | **Recipe Studio** | **NOT IMPLEMENTED** | No named implementation exists in `lib/`. Do not claim it. Next step: owner supplies detailed V12–V18 spec or confirms scope. |
 | PROD-02 | **Personal Skin Coach** | **NOT IMPLEMENTED** | The closest existing surfaces are Skin setup/routine, which are partial and content-gated. |
-| PROD-03 | **Photography** | **PARTIAL** | Workout session photos and image pick/crop exist (`session_photos.dart`, `photo_source_sheet.dart`, `photo_crop.dart`); no dedicated Skin & Nutrition or coach photography flow was found. |
+| PROD-03 | **Photography / editorial imagery** | **PARTIAL** | Required: premium integrated editorial images for authentication, trainers, Skin & Nutrition, individual recipes, drinks, ingredients, products and video posters. This is an imagery requirement, **not** merely photo capture. See the per-surface table below. |
+
+## Editorial imagery (Photography)
+
+Owner requirement (2026-12-09): **premium integrated editorial images** for authentication, trainers, Skin & Nutrition, individual recipes, drinks, ingredients, products and video posters. This is an imagery/art-direction requirement, **not** merely a photo-capture feature. The existing workout session-photo flow (`session_photos.dart`, `photo_crop.dart`) is unrelated to it.
+
+| Surface | What exists today | Status |
+| --- | --- | --- |
+| Authentication | Typographic/drawn welcome composition in `lib/auth/auth_welcome.dart`; no editorial image asset | **PLANNED** |
+| Trainers / Connect | No editorial imagery in `lib/connect/` | **PLANNED** |
+| Skin & Nutrition hub | Six category JPGs in `assets/skin/editorial/` (daily routines, food recipes, glow drinks, diet plans, homemade masks, ingredients); unmapped categories use a drawn fallback | **PARTIAL** |
+| Individual recipes and drinks | No per-item editorial images; only category-level art and generic food/ingredient art | **PLANNED** |
+| Ingredients | `assets/food/*.webp` ingredient art via `nutrition_art.dart`; not a curated editorial set | **PARTIAL** |
+| Products | No branded product imagery; no approved branded product profiles exist | **PLANNED / BLOCKED** |
+| Video posters | `skin_video_library.dart` reads posters from the owner-local media base; none are bundled or approved | **BLOCKED** |
+
+Static asset audit only (2026-12-09); no runtime visual acceptance of a complete editorial set exists. Next: the owner supplies approved, licensed assets; integrate them through the existing theme/widgets with precaching and graceful fallbacks; verify each surface on the iOS Simulator.
 
 ## Design system
 
@@ -100,9 +117,10 @@ Status legend: **VERIFIED** (runtime evidence) · **PARTIAL** · **IMPLEMENTED B
 
 ## Highest-priority unfinished work
 
-1. Finish and interactively verify Google OAuth (native and web) once Clerk/provider configuration is available.
+1. Google authentication repair: complete the Google-only migration safely (account-linking inventory before disabling legacy Clerk methods), fix the web redirect/persistence path, then interactively verify Google OAuth on iOS and web.
 2. Complete the two-account UI run for structured trainer availability and consultation slots.
 3. Verify the full invitation UI and live voice capture.
-4. Obtain content approval/rights clearance for the 94 original videos; implement measured portions for remaining recipes.
-5. Implement Recipe Studio and Personal Skin Coach from the owner's detailed specification.
-6. Complete production Clerk/Firebase/APNs/LiveKit/OpenWA configuration and physical-device checks.
+4. Deliver the premium editorial-imagery set across authentication, trainers, Skin & Nutrition, recipes, drinks, ingredients, products and video posters (owner-supplied licensed assets).
+5. Obtain content approval/rights clearance for the 94 original videos; implement measured portions for remaining recipes.
+6. Implement Recipe Studio and Personal Skin Coach from the owner's detailed specification.
+7. Complete production Clerk/Firebase/APNs/LiveKit/OpenWA configuration and physical-device checks.

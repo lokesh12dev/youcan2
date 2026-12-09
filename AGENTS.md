@@ -27,6 +27,7 @@ These instructions apply to every coding agent and model working on YouCan, rega
 - **Skin & Nutrition is video-first**: preserve the video library, guided lessons, chapter-synced player, recipe/portion logging, plans, products, routine and privacy model. Content is approval-gated; never publish unreviewed media or claims. See `docs/skin-nutrition/`.
 - **Recipe Studio** and **Personal Skin Coach** are required product surfaces. They are not implemented yet; do not claim them complete.
 - **Design system**: bundled **Inter** variable font, graphite/warm-peach palette, premium responsive layout. Use `AppTheme`/`AppColors`; do not introduce a competing style.
+- **Editorial imagery (Photography)** is a required premium visual layer across authentication, trainers, Skin & Nutrition, recipes, drinks, ingredients, products and video posters. It is not merely photo capture. Use owner-approved licensed assets with graceful fallbacks.
 
 ## Platforms and testing
 
@@ -38,7 +39,7 @@ These instructions apply to every coding agent and model working on YouCan, rega
 ## Preservation, security and privacy
 
 - Inspect `git status` before editing. Never discard, overwrite or revert uncommitted owner/agent work. If the tree is dirty, understand the changes first and preserve them.
-- Multiple agents/models may share this checkout concurrently. Stage only files you changed (`git add <paths>`), never `git add -A` while another session is active, and never commit or revert someone else's uncommitted work.
+- Multiple agents/models may share this checkout concurrently. Prefer **one primary implementation agent per checkout**; for parallel work use **isolated Git worktrees** with a designated integration owner. Never let two agents edit the same file concurrently. Stage only files you changed (`git add <paths>`), never `git add -A` while another session is active, and never commit or revert someone else's uncommitted work.
 - Do not commit secrets, tokens, keys, private user data, `.env.local`, or unredacted logs. Keep production credentials in the deployment environment.
 - Server resources are authorized by the Connect API, never by a hidden route or client-side check.
 - Skin/Nutrition private data stays local or in the account's own server data; respect the web session-only rules and the scoped wipe/export paths.
@@ -78,4 +79,4 @@ Connect backend: see `connect-server/README.md`; run its type check and PostgreS
 
 ## Requirement provenance
 
-The V12–V18 prompt series is not archived in this repository. The applicable requirements are preserved in `docs/PRODUCT_REQUIREMENTS.md` and the existing detailed reports. If the owner supplies missing prompt text, add it there instead of recreating requirements from memory.
+The V12–V18 prompt series is not fully archived in this repository. Owner-supplied specification text is preserved verbatim in `docs/specifications/` (currently partial: V12–V17 not supplied), with consolidated status in `docs/PRODUCT_REQUIREMENTS.md` and the existing detailed reports. Do not reconstruct missing requirements from memory; ask the owner and record the gap.

@@ -1,6 +1,8 @@
 # YouCan project state
 
-Snapshot: **2026-12-09** (branch checkpoint, V18 Google-only authentication committed). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
+Snapshot: **2026-12-09** (V18 Google-only authentication committed; continuity docs current). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
+
+Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exists, no test/runtime proof) · **AUTOMATED-TEST VERIFIED** · **RUNTIME-VERIFIED** (actual UI/device evidence) · **PARTIAL** · **BLOCKED** (external dependency) · **NOT IMPLEMENTED**.
 
 ## Repository checkpoint
 
@@ -12,14 +14,14 @@ Snapshot: **2026-12-09** (branch checkpoint, V18 Google-only authentication comm
 | Code checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
 | Previous checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
 | Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Branch tip (docs) | `792766f` — V18 Google-only authentication + documentation |
-| Working tree | Clean after commit 792766f. |
+| Branch tip | `3559d03` — docs/checkpoint update after the Google-only commit |
+| Working tree | Clean at `3559d03`; this session's V18 continuation edits (spec archive, editorial-imagery requirement, search-detail fix) are uncommitted until the next commit. |
 | Live web | https://youcan2.vercel.app/ returns HTTP 200 (verified 2026-12-09). Latest deployed revision not re-confirmed. |
 
 ## What works (verified)
 
 - Offline fitness logging, workout sessions, routines, history, nutrition diary, scanner flows and local backup/export.
-- Root Clerk authentication on iOS: email OTP sign-in, session restore from the Keychain, shared Connect identity, signed-out welcome, deep-link guard and destination resumption.
+- Root Clerk authentication on iOS: historically verified email/phone OTP sign-in, session restore from the Keychain, shared Connect identity, signed-out welcome, deep-link guard and destination resumption. The public OTP experience is **superseded by V18 Google-only**; the legacy screen is not routed.
 - Local record ownership: explicit adoption of unowned history; another account is blocked.
 - Connect member/trainer development workspaces and native messaging between two iOS simulators (text, replies, edits, reactions, pins, receipts), including cold-restart outbox recovery with a PostgreSQL row check.
 - Coaching journeys: workout assignment/acceptance, check-in request/response, meal-plan authoring/save, consultation request/confirmation/video-room join.
@@ -28,10 +30,11 @@ Snapshot: **2026-12-09** (branch checkpoint, V18 Google-only authentication comm
 - Design system: bundled Inter 4.1, graphite/warm-peach palette, responsive layouts.
 - **V18 Google-only public authentication**: Single "Continue with Google" button for new/returning users and trainers; phone/SMS/email/OTP/password/country selector/registration removed from public experience; Apple reserved behind `YOUCAN_ENABLE_APPLE_SIGN_IN`.
 - Current verification (this checkpoint):
-  - `flutter analyze --no-pub`: **No issues found**.
-  - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — log `build/acceptance-flutter-google-only.log`.
+  - `flutter analyze --no-pub`: **No issues found** (after removing an unused driver variable).
+  - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — independently re-run at `3559d03` in `build/acceptance-flutter-v18-head.log`; earlier Google-only run in `build/acceptance-flutter-google-only.log`.
   - Focused auth suite: **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`).
-  - Web release build: **success** — log `build/web-release-google-only.log`.
+  - Skin search → ingredient detail regression: **passing** (`skin_nutrition_test.dart`, SKIN-B07).
+  - Web release build: **success at `792766f`** — `build/web-release-google-only.log` (not re-run this session).
 
 ## Unverified functionality (implemented but not proven end-to-end)
 
@@ -50,7 +53,7 @@ Snapshot: **2026-12-09** (branch checkpoint, V18 Google-only authentication comm
 
 - **Recipe Studio** — no implementation exists (`PROD-01`).
 - **Personal Skin Coach** — no implementation under that name; only partial Skin setup/routine (`PROD-02`).
-- **Photography** — workout session photos/crop exist; no dedicated Skin & Nutrition or coach photography flow (`PROD-03`).
+- **Photography / editorial imagery** — six Skin category images and generic ingredient art exist; premium editorial imagery for authentication, trainers, individual recipes, drinks, products and video posters is missing (`PROD-03`). This is an imagery requirement, not photo capture.
 - Native end-to-end encryption for Connect messages (`CON-12`).
 - Approved original member videos, diet plans, branded product profiles and measured recipes (`SKIN-05` etc.).
 - Skin plan adoption UI, reminder delivery edge cases and cross-device privacy paths.
@@ -86,7 +89,7 @@ Snapshot: **2026-12-09** (branch checkpoint, V18 Google-only authentication comm
 
 ## Recipe Studio / Personal Skin Coach / Photography
 
-See `docs/PRODUCT_REQUIREMENTS.md` §"Required product surfaces not yet built". Recipe Studio and Personal Skin Coach must not be reported as implemented. Photography is limited to the existing workout session photo feature.
+See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product surfaces not yet built. Recipe Studio and Personal Skin Coach must not be reported as implemented. "Photography" means the required premium editorial-imagery layer across the product, not the existing workout session-photo feature.
 
 ## Production configuration
 
@@ -114,6 +117,6 @@ See `docs/PRODUCT_REQUIREMENTS.md` §"Required product surfaces not yet built". 
 
 ## Exact next implementation task
 
-**Complete the two-account iOS Simulator acceptance of structured trainer availability and consultation booking** (trainer weekly windows/blocked dates → client sees real slots → booking → conflict/out-of-window rejection), fix any defects found, and record the evidence. This is the largest implemented-but-unverified Trainer flow and does not depend on the external content or push configuration.
+**Repair web Google authentication**: implement a supported Clerk browser integration (or an approved production-instance configuration) that removes `dev_browser_unauthenticated`, persists the session across reload and completes the OAuth redirect exactly once; verify at `http://localhost:8650` serving the compiled web build. Native iOS Google return still requires the owner's interactive account selection.
 
-Immediately after that: the full invitation/share UI run. If Clerk provider configuration becomes available, switch to interactive Google OAuth verification (native + web), which is the highest-priority auth gap.
+If Clerk/browser access blocks that work, fall back to the next unblocked task: **two-account iOS Simulator acceptance of structured trainer availability and consultation booking** (trainer weekly windows/blocked dates → client sees real slots → booking → conflict/out-of-window rejection), then the full invitation/share UI run.

@@ -1,6 +1,6 @@
 # YouCan agent handover
 
-Last updated: 2026-12-09, after V18 Google-only authentication commit.
+Last updated: 2026-12-09, V18 continuation after the Google-only commit.
 
 **Read order:** `AGENTS.md` → `docs/PROJECT_STATE.md` → this file → `docs/PRODUCT_REQUIREMENTS.md` → the relevant detailed report.
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-09, after V18 Google-only authentication commit.
 - Branch: `codex/skin-video-library-local-review`; PR #1 open against `main`.
 - Code checkpoint: **`792766f`** (`feat(auth): V18 Google-only public authentication`).
 - Parent checkpoint: `6df086d` (`fix(auth): serialize OAuth callbacks and invalidate expired sessions`).
-- Working tree is clean after commit `792766f`. Confirm with `git status` before editing.
+- Working tree is clean at `3559d03`. Confirm with `git status` before editing.
 
 ## What changed in this checkpoint (V18 Google-only)
 
@@ -47,7 +47,7 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 3. **CON-B01** Two-account UI run for structured trainer availability + consultation slots.
 4. **CON-B02** Invitation/share/revocation UI run.
 5. **SKIN-B01/B02** Content approval and released-video playback (external editorial gate).
-6. **GAP-01/02/03** Recipe Studio, Personal Skin Coach, Skin/Nutrition Photography not implemented.
+6. **GAP-01/02/03** Recipe Studio and Personal Skin Coach are not implemented; premium editorial imagery is only partial (this is not photo capture).
 
 ## Exact next action
 
@@ -82,3 +82,12 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Commit: `792766f`  PR: #1
 - Exact next action: Implement Clerk JS web adapter for `dev_browser_unauthenticated` + reload persistence; verify web sign-in at localhost:8650; complete iOS Google live verification with owner
 - Blockers: Clerk JS adapter implementation; owner's interactive Google account selection on iOS; Clerk dashboard web persistence behavior
+
+### 2026-12-09 — V18 continuation: verified Google-only HEAD, spec archive, imagery correction, search-detail fix
+- Changes: `AGENTS.md` (worktree/concurrency and editorial-imagery rules); `docs/specifications/README.md` + `V18.md`; `docs/PRODUCT_REQUIREMENTS.md` editorial-imagery section and status legend; `docs/BUG_REGISTER.md` GAP-03 + SKIN-B07; `docs/PROJECT_STATE.md`; `lib/screens/nutrition/skin_search.dart` and `skin_library.dart` (catalog injection, ingredient-detail navigation); `test/skin_nutrition_test.dart`; `integration_test/live_auth_driver.dart` (unused variable removed).
+- Verification: `flutter analyze --no-pub` clean; full suite independently re-run at `3559d03` → **1,409 passed / 3 skipped / 0 failed** (`build/acceptance-flutter-v18-head.log`); focused auth **30 passed**; Skin suite **27 passed** including the new search → ingredient-detail regression.
+- Bugs fixed: SKIN-B07 (automated test); analyzer unused-variable warning.
+- Bugs remaining: AUTH-B04, B05, B06, B09, B10; CON-B01–B07; SKIN-B01–B06; GAP-01/02/03.
+- Commit: `e294cca` (code)  PR: #1
+- Exact next action: repair web Google authentication (supported Clerk browser integration or approved production-instance configuration) and verify reload persistence at `http://localhost:8650`; fall back to the two-account trainer-availability UI run if Clerk access is unavailable.
+- Blockers: Clerk dashboard/browser integration; owner's interactive Google account selection; content rights and approved editorial assets.

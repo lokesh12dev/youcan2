@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09. Only record defects that are observed or explicitly unverified; never mark a fix verified without evidence. Historical detail for Skin & Nutrition is in `docs/skin-nutrition/MISTAKE_REGISTER.md` (SN-01…SN-15) and is not duplicated here.
 
-Status: **OPEN** · **FIXED / AUTOMATED** (regression test) · **FIXED / VERIFIED** (test + runtime) · **BLOCKED** (external) · **NOT IMPLEMENTED**.
+Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTIME-VERIFIED** · **OPEN** · **FIXED / AUTOMATED** · **FIXED / VERIFIED** · **BLOCKED** (external) · **NOT IMPLEMENTED**.
 
 ## Authentication
 
@@ -41,6 +41,7 @@ Status: **OPEN** · **FIXED / AUTOMATED** (regression test) · **FIXED / VERIFIE
 | SKIN-B04 | High | Reminder permission denial/DST/travel behavior and web private-data migration are unverified. | **OPEN** | Native platform checks pending; web session-only path needs a real browser check. |
 | SKIN-B05 | Medium | Reviewed diet-plan adoption UI has no populated evidence. | **OPEN** | No approved plan exists; add test data only in tests, never member catalog. |
 | SKIN-B06 | Medium | External accessibility review absent; width/theme/text-scale/RTL coverage is widget-level. | **OPEN** | Run VoiceOver and large-text review on iOS. |
+| SKIN-B07 | Medium | Search-result ingredient tiles had a dead tap handler (`TODO`), so ingredient detail could not be opened from search. | **FIXED / AUTOMATED** | `skin_search.dart` now pushes `SkinIngredientScreen`; catalog injection added for tests. Regression: `skin_nutrition_test.dart` → "a search result ingredient opens its reviewed detail". iOS runtime check pending. |
 
 ## Product gaps (not defects, but required and unfinished)
 
@@ -48,7 +49,7 @@ Status: **OPEN** · **FIXED / AUTOMATED** (regression test) · **FIXED / VERIFIE
 | --- | --- | --- |
 | GAP-01 | Recipe Studio | **NOT IMPLEMENTED** |
 | GAP-02 | Personal Skin Coach | **NOT IMPLEMENTED** (partial setup/routine only) |
-| GAP-03 | Skin/Nutrition Photography | **NOT IMPLEMENTED** (only workout session photos exist) |
+| GAP-03 | Premium **editorial imagery** (Photography) across authentication, trainers, Skin & Nutrition, recipes, drinks, ingredients, products and video posters | **PARTIAL** — six Skin category images and generic ingredient art exist; auth, trainer, per-recipe/drink, product and video-poster editorial imagery is missing. This is not a photo-capture feature. See `PRODUCT_REQUIREMENTS.md` §Editorial imagery. |
 
 ## Template for new entries
 
