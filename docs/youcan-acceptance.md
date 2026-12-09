@@ -2,6 +2,14 @@
 
 ## V11.1 authentication checkpoint
 
+### Live development verification (V14)
+
+- **Email OTP sign-in: VERIFIED ON IOS SIMULATOR.** The configured app (Application A, `ins_3N8Hpt8jY8P1vOO9IFzoiR6dbvL`) signed in as the synthetic client account through the real Clerk API; the welcome screen was removed only after the session was established (`integration_test/live_auth_driver.dart`).
+- **Session restoration: VERIFIED ON IOS SIMULATOR.** After relaunch, the Keychain-backed session skipped the welcome screen (`integration_test/live_session_driver.dart`).
+- **Connect shared identity: VERIFIED ON IOS SIMULATOR.** Connect opened with the existing session and showed no client/trainer sign-in or session-required screen (`integration_test/live_connect_driver.dart`).
+- **Web:** the configured build renders the real Clerk environment and welcome at `http://localhost:8650/`. Full web sign-in is blocked by Clerk's development-instance browser check (`dev_browser_unauthenticated`), which requires a Clerk dev-browser cookie the Flutter beta SDK does not establish. `127.0.0.1` is also rejected by Clerk; use `localhost`.
+- **Google OAuth:** the button is enabled from the real environment, but interactive account selection was not executed. **Apple:** disabled in Application A.
+
 Authentication ownership moved to the application root. `YouCanApp` now starts an `AuthGate` that owns the single `ClerkAuthState`; the fitness shell is only built after a session is resolved. Connect consumes that shared identity through `YouCanAuthScope` and no longer starts its own Clerk flow (`lib/connect/connect_auth.dart` was removed).
 
 - Signed-out first launch shows the branded welcome screen with real Google/Apple OAuth actions through `ClerkAuthState.ssoSignIn`, phone and email code flows, registration and recovery.
