@@ -138,3 +138,11 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - `youcan_auth.dart`: no-key release builds now run the local app (owner V19 decision); invalid or test keys in release still show the configuration screen.
 - Verification: `flutter analyze --no-pub` clean; focused auth/motion suite 45 passed.
 - Next: category-wise browsing polish, individual lesson completion, Recipe Studio, Personal Skin Coach, trainer messaging depth - per the spec's implementation order.
+
+### 2026-12-09 - Real Connect inbox end-to-end (no Clerk, real API + PostgreSQL)
+- Infrastructure used: Homebrew PostgreSQL 16 at 127.0.0.1:5432, fresh database `youcan_connect_e2e` migrated with `node src/migrate.ts`; Connect API on 127.0.0.1:4175 with `CLERK_JWT_KEY` = a locally generated RSA public key, `CLERK_ISSUER` = the dev Clerk issuer, `CLERK_AUTHORIZED_PARTIES=http://localhost:8650`, `ATTACHMENT_ROOT=/tmp/youcan-e2e/attachments`.
+- Dev identity: tokens are RS256 JWTs minted locally (header `cat: cl_B7d4PD111AAA` is required by `@clerk/backend`; claims iss/sub/sid/sts/azp/exp). The app reads `YOUCAN_DEV_CONNECT_JWT` + `YOUCAN_DEV_CONNECT_USER`; `lib/connect/connect_dev.dart` ignores them in release builds and for non-loopback `YOUCAN_CONNECT_URL`.
+- Web build: `flutter build web --profile --no-pub --no-web-resources-cdn --dart-define=YOUCAN_DEV_BYPASS_AUTH=true --dart-define=YOUCAN_CONNECT_URL=http://127.0.0.1:4175 --dart-define=YOUCAN_DEV_CONNECT_JWT=... --dart-define=YOUCAN_DEV_CONNECT_USER=user_e2etrainer000000000000001`, served on localhost:8650.
+- Journey executed: profile named Coach Lokesh -> trainer review requested -> operator approved -> client invited from UI (code captured from the app's clipboard write) -> client accepted via API -> trainer message from UI -> client reply via API -> realtime in UI -> reaction + edit live -> receipt read + pin live -> server stopped, message queued -> server restarted -> delivered automatically, single row.
+- Verification: `flutter analyze --no-pub` clean; `connect_navigation_test` + `connect_outbox_test` 6 passed.
+- Cleanup note: `/tmp/youcan-e2e` holds the run's private key/tokens and the database is `youcan_connect_e2e`; delete both when the run is no longer needed.

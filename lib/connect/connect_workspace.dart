@@ -13,6 +13,7 @@ import 'connect_availability.dart';
 import 'connect_calls.dart';
 import 'connect_contact.dart';
 import 'connect_demo_data.dart';
+import 'connect_dev.dart';
 import 'connect_entry.dart';
 import 'connect_image.dart';
 import 'connect_push.dart';
@@ -25,15 +26,20 @@ class ConnectWorkspace extends StatefulWidget {
     super.key,
     this.auth,
     this.demoRole,
+    this.devIdentity,
     required this.preference,
     required this.onAccountChange,
     this.onExit,
-  }) : assert(auth != null || demoRole != null, 'Connect needs either a Clerk identity or a demo role');
+  }) : assert(auth != null || demoRole != null || devIdentity != null,
+            'Connect needs a Clerk identity, a demo role or a development identity');
   final ClerkAuthState? auth;
 
   /// When set, the workspace runs against the isolated in-memory demo service
   /// instead of the production Connect API.
   final DemoRole? demoRole;
+
+  /// Development-only identity for a loopback Connect server (see [devConnectIdentity]).
+  final DevConnectIdentity? devIdentity;
   final String preference;
   final ValueChanged<bool> onAccountChange;
   final VoidCallback? onExit;
@@ -56,10 +62,15 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
 
   late final _session = ConnectSession(
     _demo == null
-        ? ConnectApi(
-            () async => (await widget.auth!.sessionToken()).jwt,
-            ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${widget.auth!.user!.id}'),
-          )
+        ? widget.devIdentity != null
+            ? ConnectApi(
+                () async => widget.devIdentity!.token,
+                ConnectStorage('youcan.connect.dev.${widget.devIdentity!.userId}'),
+              )
+            : ConnectApi(
+                () async => (await widget.auth!.sessionToken()).jwt,
+                ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${widget.auth!.user!.id}'),
+              )
         : DemoConnectApi(_demo!),
   );
   late final _push = ConnectPush(_session.api);
@@ -84,7 +95,7 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
 
   Future<void> _logout({bool? switchAccount}) async {
     if (_signingOut) return;
-    if (_demo != null) {
+    if (_demo != null || widget.devIdentity != null) {
       await _session.clearPrivateData();
       if (mounted) Navigator.of(context).maybePop();
       return;

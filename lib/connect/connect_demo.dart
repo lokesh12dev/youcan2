@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import 'connect_demo_data.dart';
+import 'connect_dev.dart';
 import 'connect_entry.dart';
 import 'connect_workspace.dart';
 
@@ -22,6 +23,22 @@ class ConnectDemoEntry extends StatelessWidget {
         builder: (context) => ConnectWorkspace(
           demoRole: role,
           preference: role == DemoRole.trainer ? 'trainer' : 'client',
+          onAccountChange: (_) {},
+          onExit: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
+  }
+
+  /// Opens the real workspace against the loopback Connect server using the
+  /// development identity. No Clerk session is involved, but the local server
+  /// still authenticates the request.
+  void _openReal(BuildContext context, DevConnectIdentity identity) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => ConnectWorkspace(
+          devIdentity: identity,
+          preference: 'trainer',
           onAccountChange: (_) {},
           onExit: () => Navigator.of(context).maybePop(),
         ),
@@ -52,6 +69,15 @@ class ConnectDemoEntry extends StatelessWidget {
               style: TextStyle(fontSize: 14.5, height: 1.45, color: gc.textSecondary),
             ),
             const SizedBox(height: 26),
+            if (devConnectIdentity case final identity?) ...[
+              _DemoRoleCard(
+                icon: Icons.storage_rounded,
+                title: 'Open local server workspace',
+                subtitle: 'Real Connect API and database · trainer view · no Clerk',
+                onTap: () => _openReal(context, identity),
+              ),
+              const SizedBox(height: 14),
+            ],
             _DemoRoleCard(
               icon: Icons.fitness_center_rounded,
               title: 'Enter Member Demo',
