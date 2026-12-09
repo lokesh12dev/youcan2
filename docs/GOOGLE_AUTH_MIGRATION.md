@@ -21,7 +21,9 @@ Use **Application A only**, `app_3N8Hppv2IGKejPdvGTo05Vi3fo9`, development insta
 5. Remove required phone, password, username and unnecessary registration fields. Keep Google-provided verified identity; do not bypass Clerk verification or MFA already protecting an account.
 6. Re-test new and existing Google users after the configuration change. Keep a private rollback record of provider settings. Never delete/recreate users or change their IDs.
 
-**Current status:** public UI simplified; remote Clerk settings and account migration **not yet verified or changed by this implementation**. The connected administrative browser is offline. Disabling existing methods without these checks would strand users and is prohibited by the owner requirement.
+**Current status:** public UI simplified; remote Clerk settings and account migration **not yet verified or changed by this implementation**. Disabling existing methods without these checks would strand users and is prohibited by the owner requirement.
+
+**Account-linking audit (2026-12-09, authorized dev instance only, sanitized):** the instance has five users - four email test accounts and one phone-only account. The phone-only account has a phone identity only: no email address, no social account and no password. No Google identity exists in the instance yet. Consequently a Google sign-in would not match the phone-only user automatically (Clerk matches by identifier; there is no email on record). Migration options, in order of safety: (1) the user adds the same email to the existing account and then signs in with Google; (2) the owner links identities from the Clerk dashboard; (3) no action, and the user keeps using a legacy method. Do not disable legacy methods until the chosen path is executed and the original user ID, data and roles are verified intact. No production-instance users are reachable from this checkout, so production migration remains unverified.
 
 ## Callback/session implementation
 
@@ -48,4 +50,4 @@ All rows below are **UNVERIFIED for real Google authentication** until evidence 
 | Provider cancellation/outage | Clear recovery; no false success or silent bounce |
 | Trainer onboarding | Same Google identity; application does not grant approval |
 
-Web uses `http://localhost:8650` serving compiled Flutter output. `dev_browser_unauthenticated` remains open; a supported Clerk JS adapter is still required/evaluated before web completion can be claimed. Do not manually forge development cookies or weaken security.
+Web uses `http://localhost:8650` serving compiled Flutter output. The Clerk JS adapter is implemented and the Google handshake from localhost is runtime-verified (welcome renders with no console errors; the Google action reaches Google's OAuth consent for the instance's client). Completion of the return journey, reload persistence, logout, account switching and Connect reuse still require the owner's Google account selection. Do not manually forge development cookies or weaken security.
