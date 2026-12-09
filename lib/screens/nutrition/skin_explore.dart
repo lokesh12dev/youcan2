@@ -300,7 +300,7 @@ class _VideoLibraryEntry extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        t.skinExploreSourceLessons,
+                        t.skinExplorePublishedLessons,
                         style: AppTheme.f(12.5, color: gc.textSecondary),
                       ),
                     ],

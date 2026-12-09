@@ -92,7 +92,7 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 
 ## Original video availability
 
-**BLOCKED for publication.** The owner-only inventory has 94 original MP4s (537,474,203 bytes) across 8 categories, all hash-matched locally. Rights are unverified for all 94 and 34 have additional technique/claim holds. **Approved for members: 0.** No Vercel Blob/media store is configured. The public GitHub repo and static web output are not media storage. The private editorial review page is owner-only and outside the app tree.
+**PUBLISHED — owner-authorized.** All 94 original MP4s (537,474,203 bytes) and 94 matching posters are hosted in the public Vercel Blob store `youcan-media` (region `iad1`). `assets/skin/video_candidates.json` carries `publicVideoUrl`, `publicPosterUrl`, `textApproved`, `mediaApproved` and `publicationEligible` for every record. `scripts/verify_skin_video_publication.py` verified **94/94 clips** answer a range request with HTTP 206 + `video/mp4` and **94/94 posters** answer HTTP 200 + `image/jpeg` on 2026-12-09; public web playback of V003 was exercised in the browser. The publication basis is the owner's explicit written permission, recorded as `owner-confirmed written permission 2026-12-09`; provenance was **not** independently verified (the source audit still marks the files unverified and most are third-party creator clips, some carrying TikTok/Pinterest watermarks). The 34 clips whose disposition holds a technique or claim keep the member safety warning; all 579 chapter cues remain candidate/unverified sampling anchors.
 
 ## Guided lesson implementation
 
@@ -120,7 +120,7 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 
 1. Clerk production instance, providers (Google/Apple), redirect URLs and real email/SMS delivery.
 2. Vercel environment variables and Clerk web-browser behavior for the beta SDK.
-3. Rights clearance and editorial approval for 94 videos + stills; media storage.
+3. Independent rights verification and editorial review of the 94 source clips' chapter cues and held techniques (owner-confirmed written permission recorded; media storage resolved); stills/editorial imagery.
 4. Firebase/APNs credentials and a physical iOS device for push.
 5. LiveKit production credentials and physical camera/microphone testing.
 6. Authorized WhatsApp handset/webhook for OpenWA.

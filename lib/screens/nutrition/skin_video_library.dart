@@ -789,9 +789,12 @@ class _Poster extends StatelessWidget {
       ),
       child: Center(child: Icon(collectionIcon(candidate.category), size: 30, color: gc.accentSoft)),
     );
-    if (!posterAvailable) return fallback;
+    final hostedPoster = candidate.publicPosterUrl ??
+        (_hostedConfigured ? '$_hostedMediaBase/poster/${candidate.id}' : null);
+    final posterUrl = hostedPoster ?? (posterAvailable ? '$_localMediaBase/poster/${candidate.id}' : null);
+    if (posterUrl == null) return fallback;
     return Image.network(
-      '$_localMediaBase/poster/${candidate.id}',
+      posterUrl,
       fit: fit,
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => fallback,
@@ -1300,8 +1303,9 @@ class _RelatedLessonsState extends State<_RelatedLessons> {
               MaterialPageRoute(
                 builder: (_) => SkinVideoLessonScreen(
                   candidate: item,
-                  playbackEnabled: true,
-                  mediaUrl: '$_localMediaBase/clip/${item.id}',
+                  playbackEnabled: item.hasPublishedVideo || _isLoopbackWeb,
+                  mediaUrl: item.publicVideoUrl ??
+                      (_hostedConfigured ? '$_hostedMediaBase/clip/${item.id}' : '$_localMediaBase/clip/${item.id}'),
                   isSaved: false,
                 ),
               ),

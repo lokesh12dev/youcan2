@@ -9913,6 +9913,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get skinExploreOriginalVideoLibrary => 'Original video library';
 
   @override
+  String get skinExplorePublishedLessons => '94 节视频课程 · 免费';
+
+  @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 
   @override
@@ -18530,4 +18533,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get connect => 'Connect';
+
+  @override
+  String get skinExplorePublishedLessons => '94 堂影片課程 · 免費';
 }

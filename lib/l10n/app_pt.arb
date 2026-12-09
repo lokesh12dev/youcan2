@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "Esqueceu de terminar?",
   "forgotEndBody": "A sua última série foi às {time}. Se você parou aí, termine o treino a essa hora para a duração ficar certa.",
   "forgotEndAction": "Terminar às {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 lições em vídeo · grátis"
 }

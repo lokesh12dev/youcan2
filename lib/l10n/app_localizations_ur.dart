@@ -10184,6 +10184,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get skinExploreOriginalVideoLibrary => 'Original video library';
 
   @override
+  String get skinExplorePublishedLessons => '94 ویڈیو اسباق · مفت';
+
+  @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 
   @override

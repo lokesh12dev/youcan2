@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "Vergeten te stoppen?",
   "forgotEndBody": "Je laatste set was om {time}. Als je daar stopte, sluit de training dan op dat tijdstip af zodat de duur klopt.",
   "forgotEndAction": "Afsluiten om {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 videolessen · gratis"
 }

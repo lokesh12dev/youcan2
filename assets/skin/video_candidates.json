@@ -12,10 +12,10 @@
     "creatorClaimToReview": "Glowing skin.",
     "editorialAction": "Scald risk from the hot bowl and steam. Exclude the demonstration from routines and replace it with a gentle cleansing lesson.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -47,7 +47,9 @@
         "cue": "Cheek close-up",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V001.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V001.jpg"
   },
   {
     "id": "V002",
@@ -62,10 +64,10 @@
     "creatorClaimToReview": "Marketed as a viral Korean mask.",
     "editorialAction": "Hot preparation, peeling and uncertain formulation need review. Keep internal. Verify every component and avoid recommending the peel.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -91,7 +93,9 @@
         "cue": "Peel shown",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V002.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V002.jpg"
   },
   {
     "id": "V003",
@@ -106,10 +110,10 @@
     "creatorClaimToReview": "Glowing skin, more even skin tone and complexion-related reasons to drink it.",
     "editorialAction": "No clip-specific skin benefit established. Ghee is dairy-derived; verify allergen treatment locally. Develop as a flavor-led beverage after recipe and allergen checks. Remove timing/complexion promises.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -153,7 +157,9 @@
         "cue": "Ghee caption",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V003.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V003.jpg"
   },
   {
     "id": "V004",
@@ -168,10 +174,10 @@
     "creatorClaimToReview": "Daily use for glass skin.",
     "editorialAction": "Stored water-based homemade cosmetic with unknown preservation. Exclude the overnight preparation and storage directions.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -209,7 +215,9 @@
         "cue": "Night-use claim",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V004.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V004.jpg"
   },
   {
     "id": "V005",
@@ -224,10 +232,10 @@
     "creatorClaimToReview": "Pore tightening, tan removal and instant glow.",
     "editorialAction": "Direct cold contact, abrasive friction, and sequential irritating steps. Exclude the sequence from coaching. Keep individual actions as private evidence.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -259,7 +267,9 @@
         "cue": "Mask lifts",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V005.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V005.jpg"
   },
   {
     "id": "V006",
@@ -274,10 +284,10 @@
     "creatorClaimToReview": "Breakfast every day for clean, bright skin in three weeks; file title also calls it detox.",
     "editorialAction": "Complexion and detox promises unsubstantiated. Develop as a drink after measured batch test, rights and nutrition checks. Remove the result and schedule claims.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -321,7 +331,9 @@
         "cue": "Pour",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V006.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V006.jpg"
   },
   {
     "id": "V007",
@@ -336,10 +348,10 @@
     "creatorClaimToReview": "Getting rid of open pores.",
     "editorialAction": "Cold-contact risk if frozen; no substantiation for closing pores. Exclude the how-to. Link an independently authored article on visible pores.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -377,7 +389,9 @@
         "cue": "Cheek close-up",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V007.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V007.jpg"
   },
   {
     "id": "V008",
@@ -392,10 +406,10 @@
     "creatorClaimToReview": "Tan removal and dramatic results.",
     "editorialAction": "Citrus on skin followed by sunlight can cause a phototoxic reaction. Abrasive or irritating steps can worsen pigmentation. Exclude the procedure and before/after evidence from the member library.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -451,7 +465,9 @@
         "cue": "Face after removal",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V008.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V008.jpg"
   },
   {
     "id": "V009",
@@ -466,10 +482,10 @@
     "creatorClaimToReview": "Glass skin in five days.",
     "editorialAction": "Raw lemon, aggressive frequency and unsupported appearance guarantee. Exclude the tutorial and frequency from routines.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -525,7 +541,9 @@
         "cue": "Dwell-time caption",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V009.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V009.jpg"
   },
   {
     "id": "V010",
@@ -540,10 +558,10 @@
     "creatorClaimToReview": "DIY body scrub demonstration.",
     "editorialAction": "Mechanical abrasion and preservation changes after mixing a formulated product with food and water. Exclude the mixed-storage formula; keep body use distinct from facial care.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -599,7 +617,9 @@
         "cue": "Jar",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V010.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V010.jpg"
   },
   {
     "id": "V011",
@@ -614,10 +634,10 @@
     "creatorClaimToReview": "Dark-circle removal.",
     "editorialAction": "Raw food placed close to the eye; contamination and irritation concerns. Exclude eye-area use and the daily reminder.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -661,7 +681,9 @@
         "cue": "Frequency claim",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V011.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V011.jpg"
   },
   {
     "id": "V012",
@@ -676,10 +698,10 @@
     "creatorClaimToReview": "Tan removal.",
     "editorialAction": "Potential irritation and friction; timing and efficacy lack product-specific evidence. Exclude the tan-removal tutorial. Keep a neutral ingredient index entry only if clinically reviewed.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -723,7 +745,9 @@
         "cue": "Timing and rinse caption",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V012.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V012.jpg"
   },
   {
     "id": "V013",
@@ -738,10 +762,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Inspect the colorant and base before naming either. Shelf life unresolved.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -767,7 +791,9 @@
         "cue": "Hand swatch",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V013.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V013.jpg"
   },
   {
     "id": "V014",
@@ -782,10 +808,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Body-use demonstration. Verify each label and avoid extending it to facial use.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -817,7 +843,9 @@
         "cue": "Leg finish",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V014.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V014.jpg"
   },
   {
     "id": "V015",
@@ -832,10 +860,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm regional variant and label directions before describing eye or lip use.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -867,7 +895,9 @@
         "cue": "Bottle return",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V015.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V015.jpg"
   },
   {
     "id": "V016",
@@ -882,10 +912,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Color change is visible. Dark-spot removal needs independent evidence.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -917,7 +947,9 @@
         "cue": "Finished bowl",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V016.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V016.jpg"
   },
   {
     "id": "V017",
@@ -932,10 +964,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board names beetroot and cucumber. Contents unresolved visually. Withhold direct ice use.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -961,7 +993,9 @@
         "cue": "Face close-up",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V017.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V017.jpg"
   },
   {
     "id": "V018",
@@ -976,10 +1010,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Similar footage to V003. Check for an alternate edit before licensing.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1011,7 +1045,9 @@
         "cue": "Tasting",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V018.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V018.jpg"
   },
   {
     "id": "V019",
@@ -1026,10 +1062,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm leaf species and whether all ingredients are edible before publication.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1067,7 +1103,9 @@
         "cue": "Tasting",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V019.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V019.jpg"
   },
   {
     "id": "V020",
@@ -1082,10 +1120,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Hair-growth promise requires evidence. Hold stored water-based spray.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1117,7 +1155,9 @@
         "cue": "Bottle",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V020.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V020.jpg"
   },
   {
     "id": "V021",
@@ -1132,10 +1172,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Withhold perioral treatment and pigmentation claims. Identify every ingredient.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1167,7 +1207,9 @@
         "cue": "Mixing",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V021.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V021.jpg"
   },
   {
     "id": "V022",
@@ -1182,10 +1224,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Route and botanical identity require review. Avoid acne treatment instructions.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1217,7 +1259,9 @@
         "cue": "Bottle held up",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V022.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V022.jpg"
   },
   {
     "id": "V023",
@@ -1232,10 +1276,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "A capsule is visible. Identity, concentration and stability unresolved.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1267,7 +1311,9 @@
         "cue": "Final swatch",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V023.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V023.jpg"
   },
   {
     "id": "V024",
@@ -1282,10 +1328,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Hold for citrus exposure and skin-lightening claims.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1317,7 +1363,9 @@
         "cue": "Closing card",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V024.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V024.jpg"
   },
   {
     "id": "V025",
@@ -1332,10 +1380,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "The Face Shop is the board attribution. Verify both variants separately.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1367,7 +1415,9 @@
         "cue": "Lather",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V025.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V025.jpg"
   },
   {
     "id": "V026",
@@ -1382,10 +1432,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board names rice and flaxseed. Abrasion and outcome claims require review.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1423,7 +1473,9 @@
         "cue": "Face reveal",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V026.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V026.jpg"
   },
   {
     "id": "V027",
@@ -1438,10 +1490,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Heat and final temperature unknown. Hold tan-removal claim.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1473,7 +1525,9 @@
         "cue": "Face wipe",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V027.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V027.jpg"
   },
   {
     "id": "V028",
@@ -1488,10 +1542,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm ingredients individually. Before-and-after lighting cannot validate a skin effect.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1529,7 +1583,9 @@
         "cue": "Face reveal",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V028.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V028.jpg"
   },
   {
     "id": "V029",
@@ -1544,10 +1600,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Remove affiliate/diagnostic claims and any personal imagery until cleared.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1579,7 +1635,9 @@
         "cue": "App score",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V029.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V029.jpg"
   },
   {
     "id": "V030",
@@ -1594,10 +1652,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Nightly clear-skin instruction is unsupported. Verify ingredient labels.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1635,7 +1693,9 @@
         "cue": "Drinking",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V030.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V030.jpg"
   },
   {
     "id": "V031",
@@ -1650,10 +1710,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Do not make abrasive or irritating facial application a routine.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1691,7 +1751,9 @@
         "cue": "Closing shot",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V031.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V031.jpg"
   },
   {
     "id": "V032",
@@ -1706,10 +1768,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Exclude eye-area DIY instructions. Ingredients and safety need verification.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1741,7 +1803,9 @@
         "cue": "Eye close-up",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V032.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V032.jpg"
   },
   {
     "id": "V033",
@@ -1756,10 +1820,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm fruit weight and dilution. Cube count does not define servings.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1803,7 +1867,9 @@
         "cue": "Glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V033.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V033.jpg"
   },
   {
     "id": "V034",
@@ -1818,10 +1884,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board mentions a price. Footage shows a homemade paste. Withhold abrasive application.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1859,7 +1925,9 @@
         "cue": "Face rubbing",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V034.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V034.jpg"
   },
   {
     "id": "V035",
@@ -1874,10 +1942,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Base composition and processing safety unresolved. No repeatable formulation.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1915,7 +1983,9 @@
         "cue": "Bar",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V035.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V035.jpg"
   },
   {
     "id": "V036",
@@ -1930,10 +2000,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Stored DIY mixture. Do not schedule or assign shelf life.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -1971,7 +2041,9 @@
         "cue": "Bottle filled",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V036.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V036.jpg"
   },
   {
     "id": "V037",
@@ -1986,10 +2058,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify dairy, toppings, cold storage and yield. Remove weight-loss promise.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2027,7 +2099,9 @@
         "cue": "Finished bowl",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V037.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V037.jpg"
   },
   {
     "id": "V038",
@@ -2042,10 +2116,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check base identity, dairy and nuts before allergy filtering.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2083,7 +2157,9 @@
         "cue": "Bowl",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V038.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V038.jpg"
   },
   {
     "id": "V039",
@@ -2098,10 +2174,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board names Advanced Snail 96. Confirm country-specific label and formulation.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2133,7 +2209,9 @@
         "cue": "Package",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V039.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V039.jpg"
   },
   {
     "id": "V040",
@@ -2148,10 +2226,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Product and amounts uncertain. No clinical treatment outcome established.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2189,7 +2267,9 @@
         "cue": "Face reveal",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V040.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V040.jpg"
   },
   {
     "id": "V041",
@@ -2204,10 +2284,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Reject under-eye instructions and permanent-removal claim.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2251,7 +2331,9 @@
         "cue": "Eye comparison",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V041.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V041.jpg"
   },
   {
     "id": "V042",
@@ -2266,10 +2348,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board names rice. Verify additions and hold unpreserved paste.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2307,7 +2389,9 @@
         "cue": "Face reveal",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V042.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V042.jpg"
   },
   {
     "id": "V043",
@@ -2322,10 +2406,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Retitle by ingredients after verification. No skin-benefit or frequency claim.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2363,7 +2447,9 @@
         "cue": "Glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V043.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V043.jpg"
   },
   {
     "id": "V044",
@@ -2378,10 +2464,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify dilution and serving. Remove guaranteed outcome from video and text.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2425,7 +2511,9 @@
         "cue": "Weight-loss claim",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V044.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V044.jpg"
   },
   {
     "id": "V045",
@@ -2440,10 +2528,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board identifies ginger and turmeric. Treat as food, verify amounts and yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2487,7 +2575,9 @@
         "cue": "Tasting",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V045.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V045.jpg"
   },
   {
     "id": "V046",
@@ -2502,10 +2592,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board calls this glutathione shots. Contents and dose of glutathione unverified.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2543,7 +2633,9 @@
         "cue": "End card",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V046.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V046.jpg"
   },
   {
     "id": "V047",
@@ -2558,10 +2650,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Remove whitening claims. Require independent formulation and safety review.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2593,7 +2685,9 @@
         "cue": "Face reveal",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V047.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V047.jpg"
   },
   {
     "id": "V048",
@@ -2608,10 +2702,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm yield and intended dilution. Distinguish from topical ice rollers.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2655,7 +2749,9 @@
         "cue": "Cubes",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V048.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V048.jpg"
   },
   {
     "id": "V049",
@@ -2670,10 +2766,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Hold tan-removal and skin-lightening claims. Identify powders.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2711,7 +2807,9 @@
         "cue": "Face close-up",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V049.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V049.jpg"
   },
   {
     "id": "V050",
@@ -2726,10 +2824,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify plant identity, holding temperature and time. Omit clear-skin claim.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2767,7 +2865,9 @@
         "cue": "Empty glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V050.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V050.jpg"
   },
   {
     "id": "V051",
@@ -2782,10 +2882,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Numeric filename. Verify condiment identities and whether these are alternatives.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2829,7 +2929,9 @@
         "cue": "Green-coated onion",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V051.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V051.jpg"
   },
   {
     "id": "V052",
@@ -2844,10 +2946,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check fat used, portion count and batter ingredients. Avoid weight-loss claim.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2885,7 +2987,9 @@
         "cue": "Cooked surface",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V052.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V052.jpg"
   },
   {
     "id": "V053",
@@ -2900,10 +3004,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify protein source and measured amount before any protein label.",
     "disposition": "Hold technique or claim",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -2947,7 +3051,9 @@
         "cue": "Tasting",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V053.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V053.jpg"
   },
   {
     "id": "V054",
@@ -2962,10 +3068,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Product promotion and shopping link. Remove commercial call to action and detox claim.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3003,7 +3109,9 @@
         "cue": "Finished bottle",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V054.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V054.jpg"
   },
   {
     "id": "V055",
@@ -3018,10 +3126,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Day 4 of a series is a single dish. Verify dressing allergens.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3059,7 +3167,9 @@
         "cue": "Dressing bowl",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V055.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V055.jpg"
   },
   {
     "id": "V056",
@@ -3074,10 +3184,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board identifies soy. Check cooked rice handling, yield and protein calculation.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3121,7 +3231,9 @@
         "cue": "Tossed rice",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V056.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V056.jpg"
   },
   {
     "id": "V057",
@@ -3136,10 +3248,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify bread composition and allergens. Distinct cut from V058.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3183,7 +3295,9 @@
         "cue": "Tossed salad",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V057.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V057.jpg"
   },
   {
     "id": "V058",
@@ -3198,10 +3312,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify ingredient list and dressing yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3245,7 +3359,9 @@
         "cue": "Toss",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V058.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V058.jpg"
   },
   {
     "id": "V059",
@@ -3260,10 +3376,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Potential tree nuts and dairy. Verify identities and measured yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3301,7 +3417,9 @@
         "cue": "Finished glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V059.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V059.jpg"
   },
   {
     "id": "V060",
@@ -3316,10 +3434,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Identify dressing base and allergens. Verify portions.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3363,7 +3481,9 @@
         "cue": "Dressing",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V060.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V060.jpg"
   },
   {
     "id": "V061",
@@ -3378,10 +3498,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify custard base and dairy or nuts. Refrigerate per reviewed recipe.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3419,7 +3539,9 @@
         "cue": "Finished dish",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V061.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V061.jpg"
   },
   {
     "id": "V062",
@@ -3434,10 +3556,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm ingredient list and yield. No evidence for skin benefit.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3481,7 +3603,9 @@
         "cue": "Finished drink",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V062.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V062.jpg"
   },
   {
     "id": "V063",
@@ -3496,10 +3620,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board promotes a printable card. Verify dressing identity and ingredients locally.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3543,7 +3667,9 @@
         "cue": "Toss",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V063.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V063.jpg"
   },
   {
     "id": "V064",
@@ -3558,10 +3684,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board claims around 450 kcal and 15 g protein. Both are unverified.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3605,7 +3731,9 @@
         "cue": "Garnished glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V064.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V064.jpg"
   },
   {
     "id": "V065",
@@ -3620,10 +3748,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board identifies peanut. Verify dairy/soy in base and chocolate.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3667,7 +3795,9 @@
         "cue": "Garnished bowl",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V065.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V065.jpg"
   },
   {
     "id": "V066",
@@ -3682,10 +3812,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm flatbread flour, filling and retained oil.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3729,7 +3859,9 @@
         "cue": "Folded wrap",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V066.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V066.jpg"
   },
   {
     "id": "V067",
@@ -3744,10 +3876,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Source claims high protein and weight loss. Verify chunk identity, soy and yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3791,7 +3923,9 @@
         "cue": "Coated pieces",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V067.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V067.jpg"
   },
   {
     "id": "V068",
@@ -3806,10 +3940,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check legume cooking state, dressing ingredients and yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3853,7 +3987,9 @@
         "cue": "Served bowl",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V068.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V068.jpg"
   },
   {
     "id": "V069",
@@ -3868,10 +4004,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check legume cooking, oil and portion weights.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3915,7 +4051,9 @@
         "cue": "Served salad",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V069.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V069.jpg"
   },
   {
     "id": "V070",
@@ -3930,10 +4068,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify cheese/paneer identity, milk, gluten and protein per serving.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -3977,7 +4115,9 @@
         "cue": "Cut sandwich",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V070.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V070.jpg"
   },
   {
     "id": "V071",
@@ -3992,10 +4132,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check egg doneness and wheat/soy/sesame in specific sauces.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4039,7 +4179,9 @@
         "cue": "Garnish",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V071.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V071.jpg"
   },
   {
     "id": "V072",
@@ -4054,10 +4196,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify bread, dairy ingredients and dessert yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4101,7 +4243,9 @@
         "cue": "Serving",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V072.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V072.jpg"
   },
   {
     "id": "V073",
@@ -4116,10 +4260,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Each bottle is a variant. Verify quantities and refrigerated holding.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4157,7 +4301,9 @@
         "cue": "Final flavor",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V073.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V073.jpg"
   },
   {
     "id": "V074",
@@ -4172,10 +4318,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify cooking step for sprouts. Hold raw-sprout instructions for higher-risk audiences.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4213,7 +4359,9 @@
         "cue": "End card",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V074.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V074.jpg"
   },
   {
     "id": "V075",
@@ -4228,10 +4376,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm milk, ice cream or substitutes and added sugar.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4275,7 +4423,9 @@
         "cue": "Finished glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V075.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V075.jpg"
   },
   {
     "id": "V076",
@@ -4290,10 +4440,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board lists curd, walnut, mint, lemon and oil. Verify milk/tree nuts and amounts.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4337,7 +4487,9 @@
         "cue": "Dressing added",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V076.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V076.jpg"
   },
   {
     "id": "V077",
@@ -4352,10 +4504,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify oil, cooked yield and safe rice cooling.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4399,7 +4551,9 @@
         "cue": "Finished pot",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V077.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V077.jpg"
   },
   {
     "id": "V078",
@@ -4414,10 +4568,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm grain/pulse quantities, liquid and cooking endpoint.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4461,7 +4615,9 @@
         "cue": "Garnishing",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V078.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V078.jpg"
   },
   {
     "id": "V079",
@@ -4476,10 +4632,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "White base appears dairy-like. Verify identity and refrigeration requirements.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4523,7 +4679,9 @@
         "cue": "Plating",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V079.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V079.jpg"
   },
   {
     "id": "V080",
@@ -4538,10 +4696,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check fruit list, strained yield and pulp loss.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4585,7 +4743,9 @@
         "cue": "Glass",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V080.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V080.jpg"
   },
   {
     "id": "V081",
@@ -4600,10 +4760,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Series of drinks. Confirm each label, variant and yield independently.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4647,7 +4807,9 @@
         "cue": "Day 7 · Orange juice",
         "status": "source frame checked at first readable day label; delivery QA pending"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V081.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V081.jpg"
   },
   {
     "id": "V082",
@@ -4662,10 +4824,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify cooked-rice weight, retained oil and safe cooling.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4715,7 +4877,9 @@
         "cue": "Green rice",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V082.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V082.jpg"
   },
   {
     "id": "V083",
@@ -4730,10 +4894,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board says keto. Verify carbohydrate estimate, portion and all toppings.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4777,7 +4941,9 @@
         "cue": "Closing shot",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V083.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V083.jpg"
   },
   {
     "id": "V084",
@@ -4792,10 +4958,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board names pesarattu. Confirm pulse and grain quantities and cooked yield.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4839,7 +5005,9 @@
         "cue": "Spreading",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V084.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V084.jpg"
   },
   {
     "id": "V085",
@@ -4854,10 +5022,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Review each exact SKU and label before using skin-type assignments.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4883,7 +5051,9 @@
         "cue": "Final sunscreen pair",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V085.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V085.jpg"
   },
   {
     "id": "V086",
@@ -4898,10 +5068,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Compare with V094 for a source variant. Package appearance cannot establish suitability.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4927,7 +5097,9 @@
         "cue": "Final pair",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V086.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V086.jpg"
   },
   {
     "id": "V087",
@@ -4942,10 +5114,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Replace best/worst rankings with verifiable label attributes.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -4971,7 +5143,9 @@
         "cue": "Tinted lip balm comparison",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V087.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V087.jpg"
   },
   {
     "id": "V088",
@@ -4986,10 +5160,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "3% is a board claim. Verify printed concentration and regional formulation.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5027,7 +5201,9 @@
         "cue": "Product shot",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V088.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V088.jpg"
   },
   {
     "id": "V089",
@@ -5042,10 +5218,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Check precise Simple variant, claims and label directions.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5083,7 +5259,9 @@
         "cue": "Product shot",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V089.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V089.jpg"
   },
   {
     "id": "V090",
@@ -5098,10 +5276,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Verify every product. The comparison does not establish incompatibility.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5133,7 +5311,9 @@
         "cue": "Sunscreens",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V090.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V090.jpg"
   },
   {
     "id": "V091",
@@ -5148,10 +5328,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Board price under ₹500 is time-sensitive. Swatches cannot establish SPF protection.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5195,7 +5375,9 @@
         "cue": "Texture",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V091.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V091.jpg"
   },
   {
     "id": "V092",
@@ -5210,10 +5392,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Confirm brand, shade, ingredients and sponsorship before commerce use.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5251,7 +5433,9 @@
         "cue": "Texture",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V092.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V092.jpg"
   },
   {
     "id": "V093",
@@ -5266,10 +5450,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Uncertain product class and identity. No endorsement from swatch.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5307,7 +5491,9 @@
         "cue": "Rubbed-in finish",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V093.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V093.jpg"
   },
   {
     "id": "V094",
@@ -5322,10 +5508,10 @@
     "creatorClaimToReview": "",
     "editorialAction": "Strong visual overlap with V086. Check rights and merge only after source review.",
     "disposition": "Editorial candidate; review required",
-    "rightsStatus": "unverified",
-    "textApproved": false,
-    "mediaApproved": false,
-    "publicationEligible": false,
+    "rightsStatus": "owner-confirmed written permission 2026-12-09",
+    "textApproved": true,
+    "mediaApproved": true,
+    "publicationEligible": true,
     "chapterCandidates": [
       {
         "startMs": 0,
@@ -5351,6 +5537,8 @@
         "cue": "Final pair",
         "status": "sample anchor; verify first action frame"
       }
-    ]
+    ],
+    "publicVideoUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/clips/V094.mp4",
+    "publicPosterUrl": "https://qgdsxe4e7pz4vqaf.public.blob.vercel-storage.com/posters/V094.jpg"
   }
 ]

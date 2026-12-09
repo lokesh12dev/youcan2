@@ -10295,6 +10295,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get skinExploreOriginalVideoLibrary => 'Original video library';
 
   @override
+  String get skinExplorePublishedLessons => '94 lições em vídeo · grátis';
+
+  @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 
   @override

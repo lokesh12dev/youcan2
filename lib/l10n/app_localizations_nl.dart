@@ -10293,6 +10293,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get skinExploreOriginalVideoLibrary => 'Original video library';
 
   @override
+  String get skinExplorePublishedLessons => '94 videolessen · gratis';
+
+  @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 
   @override

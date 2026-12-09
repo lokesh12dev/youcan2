@@ -10161,6 +10161,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get skinExploreOriginalVideoLibrary => 'Original video library';
 
   @override
+  String get skinExplorePublishedLessons => '۹۴ درس ویدیویی · رایگان';
+
+  @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 
   @override

@@ -10249,6 +10249,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get skinExploreOriginalVideoLibrary => 'Original video library';
 
   @override
+  String get skinExplorePublishedLessons => '৯৪টি ভিডিও পাঠ · বিনামূল্যে';
+
+  @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 
   @override

@@ -18146,6 +18146,12 @@ abstract class AppLocalizations {
   /// **'Original video library'**
   String get skinExploreOriginalVideoLibrary;
 
+  /// No description provided for @skinExplorePublishedLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'94 video lessons · free to watch'**
+  String get skinExplorePublishedLessons;
+
   /// No description provided for @skinExploreSourceLessons.
   ///
   /// In en, this message translates to:

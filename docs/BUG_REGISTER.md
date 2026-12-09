@@ -37,12 +37,13 @@ Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTI
 
 | ID | Severity | Defect | Status | Evidence / next action |
 | --- | --- | --- | --- | --- |
-| SKIN-B01 | Critical | No original video is approved for members; the video-first library is effectively empty. | **BLOCKED BY CONTENT APPROVAL** | 94 originals held, 0 approved; rights and editorial review required. Never bypass `skin_release.dart`. |
-| SKIN-B02 | High | Member playback of a released original is unverified (only fixture + owner-only draft). | **BLOCKED** | Follows SKIN-B01; verify chapters/captions against the encoded rendition hash on iOS. |
+| SKIN-B01 | Critical | No original video is approved for members; the video-first library is effectively empty. | **FIXED / RUNTIME-VERIFIED (WEB)** | 94/94 records published in `assets/skin/video_candidates.json` with HTTPS Blob clip + poster URLs and gates open on the owner's explicit written-permission basis (`owner-confirmed written permission 2026-12-09`; independently unverified). `scripts/verify_skin_video_publication.py`: 94 clips HTTP 206 `video/mp4`, 94 posters HTTP 200 `image/jpeg`. V003 played in the public web build. iOS playback not re-run. |
+| SKIN-B02 | High | Member playback of a released original is unverified (only fixture + owner-only draft). | **PARTIAL / RUNTIME-VERIFIED (WEB)** | Public V003 clip initialized (readyState 4, 45.7 s) and advanced in the browser. Chapter cues remain candidate sampling anchors; iOS playback and caption/chapter sync against the encoded rendition remain unverified. |
 | SKIN-B03 | High | Most recipes lack verified measured portions/edible yield/nutrition basis. | **OPEN** | Only the Greek yogurt bowl is measured. Requires qualified review. |
 | SKIN-B04 | High | Reminder permission denial/DST/travel behavior and web private-data migration are unverified. | **OPEN** | Native platform checks pending; web session-only path needs a real browser check. |
 | SKIN-B05 | Medium | Reviewed diet-plan adoption UI has no populated evidence. | **OPEN** | No approved plan exists; add test data only in tests, never member catalog. |
 | SKIN-B06 | Medium | External accessibility review absent; width/theme/text-scale/RTL coverage is widget-level. | **OPEN** | Run VoiceOver and large-text review on iOS. |
+| SKIN-B10 | Medium | The public video-library screen chrome and its 94 lesson records are English-only in every app language. | **OPEN / DOCUMENTED EXEMPTION** | `test/i18n_test.dart` exempts only `skin_video_library.dart` for the launch; translate the chrome and catalog text, then remove the exemption. The explore entry point is localized. |
 | SKIN-B07 | Medium | Search-result ingredient tiles had a dead tap handler (`TODO`), so ingredient detail could not be opened from search. | **FIXED / AUTOMATED** | `skin_search.dart` now pushes `SkinIngredientScreen`; catalog injection added for tests. Regression: `skin_nutrition_test.dart` → "a search result ingredient opens its reviewed detail". iOS runtime check pending. |
 
 ## Deployment / operations

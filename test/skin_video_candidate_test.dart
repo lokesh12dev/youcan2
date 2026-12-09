@@ -10,8 +10,10 @@ void main() {
     expect(candidates, hasLength(94));
     expect(candidates.map((item) => item.id).toSet(), hasLength(94));
     expect(candidates.fold<int>(0, (total, item) => total + item.chapterCandidates.length), 579);
-    expect(candidates.every((item) => item.rightsStatus == 'unverified'), isTrue);
-    expect(candidates.every((item) => !item.publicationEligible && !item.mediaApproved), isTrue);
+    expect(candidates.every((item) => item.rightsStatus.startsWith('owner-confirmed')), isTrue);
+    expect(candidates.every((item) => item.publicationEligible && item.mediaApproved && item.textApproved), isTrue);
+    expect(candidates.every((item) => (item.publicVideoUrl ?? '').startsWith('https://')), isTrue);
+    expect(candidates.every((item) => (item.publicPosterUrl ?? '').startsWith('https://')), isTrue);
     expect(
       candidates.every(
         (item) => item.chapterCandidates.every((cue) {
@@ -49,7 +51,7 @@ void main() {
 
   test('member playback requires every publication gate and an authorized URL', () async {
     final candidates = await SkinVideoCandidate.loadAll();
-    expect(candidates.every((item) => !item.hasPublishedVideo), isTrue);
+    expect(candidates.every((item) => item.hasPublishedVideo), isTrue);
 
     SkinVideoCandidate build({bool eligible = true, bool media = true, String? url = 'https://media.example/V001.mp4'}) =>
         SkinVideoCandidate(

@@ -25,6 +25,7 @@ class SkinVideoCandidate {
     required this.publicationEligible,
     required this.chapterCandidates,
     this.publicVideoUrl,
+    this.publicPosterUrl,
   });
 
   final String id;
@@ -47,6 +48,9 @@ class SkinVideoCandidate {
 
   /// Authorized hosted media URL. Only set after rights and safety clearance.
   final String? publicVideoUrl;
+
+  /// Authorized hosted poster image for the published lesson.
+  final String? publicPosterUrl;
 
   /// A member may watch this lesson only when every publication gate is open
   /// and an authorized media URL exists.
@@ -79,6 +83,9 @@ class SkinVideoCandidate {
     publicVideoUrl: (json['publicVideoUrl'] as String?)?.trim().isEmpty == true
         ? null
         : json['publicVideoUrl'] as String?,
+    publicPosterUrl: (json['publicPosterUrl'] as String?)?.trim().isEmpty == true
+        ? null
+        : json['publicPosterUrl'] as String?,
     chapterCandidates: [
       for (final value in (json['chapterCandidates'] as List<dynamic>? ?? const []))
         SkinVideoChapterCandidate.fromJson(value as Map<String, dynamic>),
