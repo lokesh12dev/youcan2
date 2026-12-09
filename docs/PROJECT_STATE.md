@@ -32,7 +32,8 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 - **Web Clerk JS adapter (this session)**: `lib/auth/clerk_web_auth*.dart` loads clerk-js 6.50.1 as a pinned ES module, constructs `new Clerk(pk)` + `load()`, starts Google OAuth with `client.signIn.authenticateWithRedirect`, and processes returns with `handleRedirectCallback()`; the Dart SDK then `refreshClient()`s the cookie-authenticated client. Runtime-verified in the browser at `http://localhost:8650` (profile web build): welcome screen renders with zero console errors and "Continue with Google" navigates to `accounts.google.com/signin/oauth` for the Clerk instance's Google client. Final session completion awaits the owner's Google account selection.
 - Current verification (this checkpoint):
   - `flutter analyze --no-pub`: **No issues found** (after removing an unused driver variable).
-  - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — independently re-run at `3559d03` in `build/acceptance-flutter-v18-head.log`; earlier Google-only run in `build/acceptance-flutter-google-only.log`.
+  - Full Flutter suite: **1,415 passed, 3 skipped (optional fixtures absent), 0 failed** on the merged tree (web adapter + trainer/Connect, `build/acceptance-flutter-merge.log`); earlier 1,409 at `3559d03` in `build/acceptance-flutter-v18-head.log`.
+  - iOS Simulator debug build: **success** on the merged tree (`✓ Built build/ios/iphonesimulator/Runner.app`, `build/ios-build-merge.log`).
   - Focused auth suite: **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`) after the web-adapter changes.
   - Skin search → ingredient detail regression: **passing** (`skin_nutrition_test.dart`, SKIN-B07).
   - Web build: **success** (dart2js, `--no-web-resources-cdn` so CanvasKit is local); browser runtime check of the welcome screen and Google redirect as above.

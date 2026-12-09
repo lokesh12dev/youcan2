@@ -100,6 +100,7 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Bugs: AUTH-B04 downgraded to PARTIAL with handshake evidence; AUTH-B05 design documented (clerk-js cookies + credentialed FAPI refresh); AUTH-B06 web handshake verified.
 - Exact next action: with the owner present, finish the Google consent, then verify session, reload persistence, logout, account switching and Connect; mirror on iOS Simulator.
 - Blockers: owner's interactive Google account selection; Clerk production instance for pk_live deployment.
+- Merge verification (trainer/Connect + web adapter): full suite **1,415 passed / 3 skipped / 0 failed** (`build/acceptance-flutter-merge.log`); iOS Simulator debug build **success** (`build/ios-build-merge.log`); PR #1 body refreshed.
 
 ### 2026-12-09 — Trainer/Connect V18 continuation (isolated worktree)
 - Branch/worktree: `codex/trainer-connect-v18` at `/Users/m.lokesh/newyoucan1/youcan-trainer-v18`, based on `bbb0560`. The auth agent's checkout was not touched.
