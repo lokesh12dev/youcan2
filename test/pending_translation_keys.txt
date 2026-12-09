@@ -267,3 +267,5 @@ skinVideoChapterAnchors
 skinVideoSampledRanges
 skinExploreOriginalVideoLibrary
 skinExploreSourceLessons
+skinReplayStep
+skinPauseAtStep

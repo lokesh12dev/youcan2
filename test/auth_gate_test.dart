@@ -59,6 +59,32 @@ void main() {
     await tester.pump(const Duration(milliseconds: 350));
   }
 
+  for (final width in [320.0, 375.0, 430.0, 768.0, 1440.0]) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('welcome remains usable at ${width.toInt()}px with ${scale}x text', (tester) async {
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final auth = await authState(signedIn: false);
+        addTearDown(auth.terminate);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark,
+            home: MediaQuery(
+              data: MediaQueryData(size: Size(width, 800), textScaler: TextScaler.linear(scale)),
+              child: AuthGate(authOverride: auth, child: const Text('APP')),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(const ValueKey('auth-google')), findsOneWidget);
+      });
+    }
+  }
+
   testWidgets('A01 fresh signed-out launch shows the welcome experience, not the app', (tester) async {
     final auth = await authState(signedIn: false);
     addTearDown(auth.terminate);

@@ -24,6 +24,7 @@ class SkinVideoCandidate {
     required this.mediaApproved,
     required this.publicationEligible,
     required this.chapterCandidates,
+    this.publicVideoUrl,
   });
 
   final String id;
@@ -43,6 +44,13 @@ class SkinVideoCandidate {
   final bool mediaApproved;
   final bool publicationEligible;
   final List<SkinVideoChapterCandidate> chapterCandidates;
+
+  /// Authorized hosted media URL. Only set after rights and safety clearance.
+  final String? publicVideoUrl;
+
+  /// A member may watch this lesson only when every publication gate is open
+  /// and an authorized media URL exists.
+  bool get hasPublishedVideo => publicationEligible && mediaApproved && publicVideoUrl != null;
 
   String get durationLabel {
     final totalSeconds = durationMs ~/ 1000;
@@ -68,6 +76,9 @@ class SkinVideoCandidate {
     textApproved: json['textApproved'] == true,
     mediaApproved: json['mediaApproved'] == true,
     publicationEligible: json['publicationEligible'] == true,
+    publicVideoUrl: (json['publicVideoUrl'] as String?)?.trim().isEmpty == true
+        ? null
+        : json['publicVideoUrl'] as String?,
     chapterCandidates: [
       for (final value in (json['chapterCandidates'] as List<dynamic>? ?? const []))
         SkinVideoChapterCandidate.fromJson(value as Map<String, dynamic>),

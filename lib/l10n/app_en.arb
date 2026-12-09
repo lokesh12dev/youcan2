@@ -5800,5 +5800,7 @@
   "skinVideoChapterAnchors": "Candidate chapter anchors",
   "skinVideoSampledRanges": "Sampled time ranges only. These cues are not verified lesson steps.",
   "skinExploreOriginalVideoLibrary": "Original video library",
-  "skinExploreSourceLessons": "94 source lessons · member playback awaits review"
+  "skinExploreSourceLessons": "94 source lessons · member playback awaits review",
+  "skinReplayStep": "Replay this step",
+  "skinPauseAtStep": "Pause at each step"
 }

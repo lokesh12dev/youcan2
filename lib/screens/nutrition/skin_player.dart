@@ -134,6 +134,15 @@ class SkinPlayerState extends State<SkinPlayer> with WidgetsBindingObserver {
     if (cue != null) _seek(cue.startMs);
   }
 
+  /// Pauses playback without leaving the player (used when a guided step
+  /// boundary should hold the learner).
+  void pause() => _player?.pause();
+
+  /// Seeks back to the start of the chapter currently being followed.
+  void replayAction() {
+    if (_step case final step?) selectAction(step);
+  }
+
   Future<void> _seek(int target) async {
     final player = _player;
     if (player == null ||

@@ -23,7 +23,8 @@ for name in \
   CLERK_PUBLISHABLE_KEY \
   YOUCAN_CONNECT_URL \
   YOUCAN_CONNECT_TERMS_URL \
-  YOUCAN_CONNECT_PRIVACY_URL; do
+  YOUCAN_CONNECT_PRIVACY_URL \
+  YOUCAN_SKIN_VIDEO_BASE; do
   if [[ -n "${!name:-}" ]]; then
     defines+=("--dart-define=$name=${!name}")
   fi

@@ -268,11 +268,14 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
         Row(
           children: [
             Expanded(child: Divider(color: gc.border)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Text(
-                'or continue with',
-                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Text(
+                  'or continue with',
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
+                ),
               ),
             ),
             Expanded(child: Divider(color: gc.border)),
@@ -406,7 +409,13 @@ class _GoogleButton extends StatelessWidget {
           else
             const _GoogleMark(size: 20),
           const SizedBox(width: 12),
-          const Text('Continue with Google', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          const Flexible(
+            child: Text(
+              'Continue with Google',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ),
         ],
       ),
     );
@@ -443,7 +452,13 @@ class _AppleButton extends StatelessWidget {
           else
             Icon(PhosphorIconsRegular.appleLogo, size: 21, color: gc.text),
           const SizedBox(width: 12),
-          const Text('Continue with Apple', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          const Flexible(
+            child: Text(
+              'Continue with Apple',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ),
         ],
       ),
     );

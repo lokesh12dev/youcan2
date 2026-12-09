@@ -10,6 +10,12 @@ import '../../../l10n/l10n.dart';
 import '../../../models/skin_video_candidate.dart';
 
 const _localMediaBase = 'http://127.0.0.1:8651';
+
+/// Authorized hosted origin for published member lessons. Configured at build
+/// time; individual clips are only playable when their record carries a
+/// cleared [SkinVideoCandidate.publicVideoUrl].
+const _hostedMediaBase = String.fromEnvironment('YOUCAN_SKIN_VIDEO_BASE');
+bool get _hostedConfigured => _hostedMediaBase.isNotEmpty;
 const _savedKey = 'skin_video_candidates_saved_v1';
 const _resumeKey = 'skin_video_candidates_resume_v1';
 
@@ -50,7 +56,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
       final candidates = results[0] as List<SkinVideoCandidate>;
       final preferences = results[1] as SharedPreferences;
       var serverReady = false;
-      if (_isLoopbackWeb) {
+      if (_isLoopbackWeb && !_hostedConfigured) {
         try {
           final response = await http
               .get(Uri.parse('$_localMediaBase/health'))
@@ -109,9 +115,10 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
       MaterialPageRoute(
         builder: (_) => SkinVideoCandidateDetailScreen(
           candidate: item,
-          localPlaybackEnabled: _isLoopbackWeb && _localServer,
+          playbackEnabled: (_isLoopbackWeb && _localServer) || item.hasPublishedVideo,
+          mediaUrl: item.publicVideoUrl ?? '$_localMediaBase/clip/${item.id}',
           isSaved: _saved.contains(item.id),
-          onToggleSaved: _isLoopbackWeb ? () => _toggleSaved(item.id) : null,
+          onToggleSaved: () => _toggleSaved(item.id),
         ),
       ),
     );
@@ -245,7 +252,8 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
                       itemCount: visible.length,
                       itemBuilder: (context, index) => _CandidateTile(
                         candidate: visible[index],
-                        localPlayback: _localServer,
+                        localPlayback: _localServer && _isLoopbackWeb,
+                        playable: (_localServer && _isLoopbackWeb) || visible[index].hasPublishedVideo,
                         saved: _saved.contains(visible[index].id),
                         onTap: () => _open(visible[index]),
                       ),
@@ -261,12 +269,14 @@ class _CandidateTile extends StatelessWidget {
   const _CandidateTile({
     required this.candidate,
     required this.localPlayback,
+    required this.playable,
     required this.saved,
     required this.onTap,
   });
 
   final SkinVideoCandidate candidate;
   final bool localPlayback;
+  final bool playable;
   final bool saved;
   final VoidCallback onTap;
 
@@ -311,7 +321,9 @@ class _CandidateTile extends StatelessWidget {
   Widget _candidateIcon(ColorScheme colors, bool localPlayback) => CircleAvatar(
     backgroundColor: colors.primaryContainer,
     foregroundColor: colors.onPrimaryContainer,
-    child: Icon(localPlayback ? Icons.play_circle_outline_rounded : Icons.video_library_outlined),
+    child: Icon(
+      localPlayback ? Icons.play_circle_outline_rounded : playable ? Icons.play_arrow_rounded : Icons.video_library_outlined,
+    ),
   );
 }
 
@@ -319,13 +331,15 @@ class SkinVideoCandidateDetailScreen extends StatefulWidget {
   const SkinVideoCandidateDetailScreen({
     super.key,
     required this.candidate,
-    required this.localPlaybackEnabled,
+    required this.playbackEnabled,
+    required this.mediaUrl,
     required this.isSaved,
     this.onToggleSaved,
   });
 
   final SkinVideoCandidate candidate;
-  final bool localPlaybackEnabled;
+  final bool playbackEnabled;
+  final String mediaUrl;
   final bool isSaved;
   final VoidCallback? onToggleSaved;
 
@@ -387,8 +401,8 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
             ),
           ),
           const SizedBox(height: 12),
-          if (widget.localPlaybackEnabled)
-            _LocalSourcePlayer(key: _playerKey, candidate: item)
+          if (widget.playbackEnabled)
+            _LocalSourcePlayer(key: _playerKey, candidate: item, mediaUrl: widget.mediaUrl)
           else
             Container(
               padding: const EdgeInsets.all(18),
@@ -437,7 +451,7 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
               leading: const Icon(Icons.schedule_rounded),
               title: Text('${(cue.startMs / 1000).toStringAsFixed(1)} s · ${cue.cue}'),
               subtitle: Text(cue.status),
-              onTap: widget.localPlaybackEnabled ? () => _playerKey.currentState?.seekTo(cue.startMs) : null,
+              onTap: widget.playbackEnabled ? () => _playerKey.currentState?.seekTo(cue.startMs) : null,
             ),
           const SizedBox(height: 10),
           Text(
@@ -474,8 +488,9 @@ class _DetailSection extends StatelessWidget {
 }
 
 class _LocalSourcePlayer extends StatefulWidget {
-  const _LocalSourcePlayer({super.key, required this.candidate});
+  const _LocalSourcePlayer({super.key, required this.candidate, required this.mediaUrl});
   final SkinVideoCandidate candidate;
+  final String mediaUrl;
 
   @override
   State<_LocalSourcePlayer> createState() => _LocalSourcePlayerState();
@@ -499,7 +514,7 @@ class _LocalSourcePlayerState extends State<_LocalSourcePlayer> {
       _saving = true;
     });
     final controller = VideoPlayerController.networkUrl(
-      Uri.parse('$_localMediaBase/clip/${widget.candidate.id}'),
+      Uri.parse(widget.mediaUrl),
       videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
     );
     _controller = controller;
@@ -521,7 +536,9 @@ class _LocalSourcePlayerState extends State<_LocalSourcePlayer> {
       setState(() {
         _controller = null;
         _saving = false;
-        _error = 'Local video playback failed. Check that the localhost media server is running.';
+        _error = widget.mediaUrl.startsWith(_localMediaBase)
+            ? 'Local video playback failed. Check that the localhost media server is running.'
+            : 'This lesson video could not be loaded. Check your connection and try again.';
       });
     }
   }

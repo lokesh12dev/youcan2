@@ -18151,6 +18151,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'94 source lessons · member playback awaits review'**
   String get skinExploreSourceLessons;
+
+  /// No description provided for @skinReplayStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay this step'**
+  String get skinReplayStep;
+
+  /// No description provided for @skinPauseAtStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause at each step'**
+  String get skinPauseAtStep;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

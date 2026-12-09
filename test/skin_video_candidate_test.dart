@@ -46,4 +46,23 @@ void main() {
 
     expect(candidate.durationLabel, '1:00');
   });
+
+  test('member playback requires every publication gate and an authorized URL', () async {
+    final candidates = await SkinVideoCandidate.loadAll();
+    expect(candidates.every((item) => !item.hasPublishedVideo), isTrue);
+
+    SkinVideoCandidate build({bool eligible = true, bool media = true, String? url = 'https://media.example/V001.mp4'}) =>
+        SkinVideoCandidate(
+          id: 'V001', title: 'Example', category: 'Daily routines', durationMs: 1000,
+          description: '', observedSummary: '', reviewedDetail: '', materialsObserved: '',
+          quantityNote: '', creatorClaimToReview: '', editorialAction: '', disposition: '',
+          rightsStatus: 'cleared', textApproved: true, mediaApproved: media,
+          publicationEligible: eligible, chapterCandidates: const [], publicVideoUrl: url,
+        );
+
+    expect(build().hasPublishedVideo, isTrue);
+    expect(build(eligible: false).hasPublishedVideo, isFalse);
+    expect(build(media: false).hasPublishedVideo, isFalse);
+    expect(build(url: null).hasPublishedVideo, isFalse);
+  });
 }

@@ -10318,4 +10318,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
+
+  @override
+  String get skinReplayStep => 'Replay this step';
+
+  @override
+  String get skinPauseAtStep => 'Pause at each step';
 }
