@@ -93,7 +93,24 @@ class _ConnectScheduleState extends State<ConnectSchedule> {
     }
   }
 
-  Future<Json?> _selectTime({Json? current}) async {
+  Future<Json?> _selectTime({required String room, Json? current}) async {
+    try {
+      final availability = await widget.session.api.request(
+        'GET',
+        '/conversations/$room/availability',
+        query: {'days': '14'},
+      ) as Json;
+      final slots = jsonRows(availability['slots'] ?? []);
+      if (slots.isNotEmpty) return await _chooseSlot(slots);
+      if (availability['structured'] == true) {
+        if (mounted) connectNotice(context, 'This trainer has no open consultation times in the next 14 days.');
+        return null;
+      }
+    } catch (error) {
+      if (mounted) connectNotice(context, connectError(error));
+      return null;
+    }
+    if (!mounted) return null;
     final now = DateTime.now();
     final end = DateUtils.dateOnly(now.add(const Duration(days: 89)));
     final proposed = current == null
@@ -111,9 +128,9 @@ class _ConnectScheduleState extends State<ConnectSchedule> {
       firstDate: today,
       lastDate: end,
     );
-    if (date == null || !mounted) return null;
+    if (!mounted || date == null) return null;
     final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(previous));
-    if (time == null || !mounted) return null;
+    if (!mounted || time == null) return null;
     final local = DateTime(date.year, date.month, date.day, time.hour, time.minute);
     if (local.hour != time.hour || local.minute != time.minute) {
       connectNotice(context, 'That local time does not exist. Choose another time.');
@@ -140,6 +157,44 @@ class _ConnectScheduleState extends State<ConnectSchedule> {
     return {'start': local.toUtc().toIso8601String(), 'minutes': length};
   }
 
+  Future<Json?> _chooseSlot(List<Json> slots) {
+    final byDay = <DateTime, List<Json>>{};
+    for (final slot in slots) {
+      final start = DateTime.parse(slot['start'] as String).toLocal();
+      byDay.putIfAbsent(DateUtils.dateOnly(start), () => []).add(slot);
+    }
+    final days = byDay.keys.toList()..sort();
+    return showDialog<Json>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Available times'),
+        children: [
+          for (final day in days) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 6),
+              child: Text(DateFormat.MMMEd().format(day), style: Theme.of(context).textTheme.titleSmall),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final slot in byDay[day]!)
+                    ActionChip(
+                      label: Text(DateFormat.jm().format(DateTime.parse(slot['start'] as String).toLocal())),
+                      onPressed: () => Navigator.pop(context, {'start': slot['start'], 'minutes': slot['minutes']}),
+                    ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+
   Future<void> _new() async {
     final rooms = widget.session.conversations;
     if (rooms.isEmpty) {
@@ -162,13 +217,15 @@ class _ConnectScheduleState extends State<ConnectSchedule> {
           ),
         );
     if (room == null || !mounted) return;
-    final time = await _selectTime();
+    final time = await _selectTime(room: room);
     if (time == null || !mounted) return;
     await _submit('/appointments', {'conversation': room, ...time});
   }
 
   Future<void> _update(Json item, String action) async {
-    final extra = action == 'reschedule' ? await _selectTime(current: item) : <String, dynamic>{};
+    final extra = action == 'reschedule'
+        ? await _selectTime(room: item['conversation_id'] as String, current: item)
+        : <String, dynamic>{};
     if (extra == null || !mounted) return;
     if (action == 'cancel') {
       final confirmed = await showDialog<bool>(

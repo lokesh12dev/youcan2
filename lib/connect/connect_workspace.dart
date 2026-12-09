@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../theme/app_colors.dart';
 import 'connect_api.dart';
+import 'connect_availability.dart';
 import 'connect_calls.dart';
 import 'connect_contact.dart';
 import 'connect_entry.dart';
@@ -673,8 +674,8 @@ class _ProfileEditorState extends State<_ProfileEditor> {
           ('experience', 'Coaching experience', 500),
           ('specialties', 'Specializations', 500),
           ('languages', 'Languages', 250),
-          ('availability', 'Coaching availability', 500),
-          ('working_hours', 'Working hours and time zone', 500),
+          ('availability', 'Availability note (public)', 500),
+          ('working_hours', 'Working-hours note (public)', 500),
         ])
           ConnectField(
             key,
@@ -792,8 +793,15 @@ class _ProfileEditorState extends State<_ProfileEditor> {
           ),
         const SizedBox(height: 15),
         FilledButton.tonal(onPressed: _edit, child: Text(name.isEmpty ? 'Add my name' : 'Edit profile')),
-        if (widget.session.trainer)
+        if (widget.session.trainer) ...[
           OutlinedButton(onPressed: _trainer, child: const Text('Edit professional details')),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => ConnectAvailability(session: widget.session)),
+            ),
+            child: const Text('Weekly availability'),
+          ),
+        ],
         if (name.isNotEmpty && user['trainer_review'] == 'none')
           OutlinedButton(onPressed: _requestTrainerReview, child: const Text('Request trainer review')),
         if (user['trainer_review'] == 'pending')
