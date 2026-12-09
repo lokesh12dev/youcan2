@@ -43,6 +43,12 @@ Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTI
 | SKIN-B06 | Medium | External accessibility review absent; width/theme/text-scale/RTL coverage is widget-level. | **OPEN** | Run VoiceOver and large-text review on iOS. |
 | SKIN-B07 | Medium | Search-result ingredient tiles had a dead tap handler (`TODO`), so ingredient detail could not be opened from search. | **FIXED / AUTOMATED** | `skin_search.dart` now pushes `SkinIngredientScreen`; catalog injection added for tests. Regression: `skin_nutrition_test.dart` → "a search result ingredient opens its reviewed detail". iOS runtime check pending. |
 
+## Deployment / operations
+
+| ID | Severity | Defect | Status | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| OPS-B01 | High | The production Vercel alias serves a stale deployment; the latest verified V18 commits exist only as Preview deployments. | **OPEN** | `vercel inspect https://youcan2.vercel.app` → `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG`, target production, Ready, created 2026-12-08 23:03 IST. Latest preview `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` created 2026-12-09 15:25 IST. Promote only after owner authorization and a production-env check. |
+
 ## Product gaps (not defects, but required and unfinished)
 
 | ID | Item | Status |

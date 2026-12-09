@@ -100,8 +100,9 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 
 ## Deployment status
 
-- Vercel project `youcan2` is live and returns HTTP 200.
-- A previous acceptance record verified a Vercel build at source `b817f6b` (Flutter web). The current branch tip has **not** been proven deployed; check Vercel/GitHub before claiming it.
+- **Production alias** `https://youcan2.vercel.app` returns HTTP 200 and serves deployment `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG` (`youcan2-qb7j1ec76-lokesh-online.vercel.app`, target `production`, status Ready), created **2026-12-08 23:03 IST** — about 17 hours old at verification on 2026-12-09. It does **not** contain the V18 Google-only commits.
+- **Latest preview** `youcan2-kg1jg6ima-lokesh-online.vercel.app` (`dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n`, target `preview`, Ready), created 2026-12-09 15:25 IST. Recent branch work is Preview-only.
+- Verified with the authenticated Vercel CLI (`vercel ls youcan2`, `vercel inspect <url>`) in project `lokesh-online/youcan2`. **No production promotion was performed**; deploying is a separate owner-authorized action.
 - iOS distribution: **blocked** by signing certificates/profiles and App Store configuration.
 
 ## External blockers

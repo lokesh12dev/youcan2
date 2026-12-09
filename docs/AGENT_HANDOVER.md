@@ -89,5 +89,6 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Bugs fixed: SKIN-B07 (automated test); analyzer unused-variable warning.
 - Bugs remaining: AUTH-B04, B05, B06, B09, B10; CON-B01–B07; SKIN-B01–B06; GAP-01/02/03.
 - Commit: `e294cca` (code)  PR: #1
+- Vercel verification: `youcan2.vercel.app` (HTTP 200) serves production deployment `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG`, Ready but created 2026-12-08 23:03 IST; the latest Preview is `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` from 2026-12-09 15:25 IST. No production promotion was performed (owner authorization required).
 - Exact next action: repair web Google authentication (supported Clerk browser integration or approved production-instance configuration) and verify reload persistence at `http://localhost:8650`; fall back to the two-account trainer-availability UI run if Clerk access is unavailable.
 - Blockers: Clerk dashboard/browser integration; owner's interactive Google account selection; content rights and approved editorial assets.
