@@ -173,6 +173,7 @@ class AuthGateState extends State<AuthGate> {
   int _attempt = 0;
   Timer? _slowTimer;
   Uri? _pendingDeepLink;
+  Uri? _lastCallback;
 
   /// The OAuth redirect used by native apps. It is registered by iOS and
   /// Android and must also be allowed in the Clerk instance's redirect URLs.
@@ -193,6 +194,10 @@ class AuthGateState extends State<AuthGate> {
   /// Completes an OAuth sign-in after the external browser returns through
   /// the app's custom URL scheme.
   Future<void> handleDeepLink(Uri uri) async {
+    // The platform can deliver the same callback more than once (cold start
+    // plus a warm intent). Never replay a consumed OAuth exchange.
+    if (uri == _lastCallback) return;
+    _lastCallback = uri;
     final auth = _auth;
     if (auth == null) {
       _pendingDeepLink = uri;
@@ -205,10 +210,16 @@ class AuthGateState extends State<AuthGate> {
   /// without activating it. Returning from Google must never leave a valid
   /// session sitting inactive (which looks like a redirect back to sign-in).
   Future<void> _finishOAuth(ClerkAuthState auth, Uri uri) async {
+    bool handled;
     try {
-      await auth.parseDeepLink(uri);
+      handled = await auth.parseDeepLink(uri);
     } catch (error) {
       debugPrint('Sign-in link could not be completed: $error');
+      return;
+    }
+    if (!handled) {
+      debugPrint('Sign-in link was not recognized; leaving the current state intact.');
+      return;
     }
     await reconcileSession(auth);
   }
@@ -220,7 +231,10 @@ class AuthGateState extends State<AuthGate> {
       if (auth.signIn?.isTransferable == true || auth.signUp?.isTransferable == true) {
         await auth.transfer();
       }
-      final wanted = auth.signIn?.createdSessionId ?? auth.signUp?.createdSessionId ?? auth.client.lastActiveSessionId;
+      // Only the session created by this authentication attempt may be
+      // activated. Falling back to a historical session could silently sign a
+      // user back in after an explicit sign-out.
+      final wanted = auth.signIn?.createdSessionId ?? auth.signUp?.createdSessionId;
       if (wanted == null) return;
       final sessions = auth.client.sessions;
       final session = sessions.where((item) => item.id == wanted).firstOrNull;
@@ -257,6 +271,12 @@ class AuthGateState extends State<AuthGate> {
           persistor: SecureClerkPersistor(),
           fileCache: const _NoopFileCache(),
           httpService: _YouCanHttpService(),
+          // clerk-sdk-flutter#425: the 9.7 s periodic client refresh can race
+          // the rotating-token exchange and replace a signed-in client with a
+          // stale session-less one. Disabling the timer removes the race; the
+          // client still refreshes after every API response and session-token
+          // polling keeps the JWT current.
+          clientRefreshPeriod: Duration.zero,
           supportsHardwareSecurityKeys: false,
           redirectionGenerator: kIsWeb
               ? (context, strategy) => Uri.base

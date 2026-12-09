@@ -160,6 +160,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
     final apple = _connection(clerk.Strategy.oauthApple);
     final phone = !_auth.isNotAvailable && _auth.env.supportsPhoneCode;
     final email = !_auth.isNotAvailable && _auth.env.supportsEmailCode;
+    final card = _authCard(context, google: google, apple: apple, phone: phone, email: email);
     return Scaffold(
       key: const ValueKey('auth-welcome'),
       body: Stack(
@@ -167,23 +168,44 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
         children: [
           const _WelcomeBackdrop(),
           SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _brandPanel(context),
-                      const SizedBox(height: 14),
-                      _actions(context, google: google, apple: apple, phone: phone, email: email),
-                      const SizedBox(height: 20),
-                      _footer(context),
-                    ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final wide = constraints.maxWidth >= 900;
+                if (!wide) {
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 520),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _brandPanel(context, compact: true),
+                            const SizedBox(height: 16),
+                            card,
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                return Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(40),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1120),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(child: _brandPanel(context, compact: false)),
+                          const SizedBox(width: 56),
+                          SizedBox(width: 430, child: card),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ),
         ],
@@ -191,24 +213,58 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
     );
   }
 
-  Widget _brandPanel(BuildContext context) {
+  Widget _authCard(
+    BuildContext context, {
+    required clerk.SocialConnection? google,
+    required clerk.SocialConnection? apple,
+    required bool phone,
+    required bool email,
+  }) {
+    final gc = context.gc;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
+      decoration: BoxDecoration(
+        color: gc.bgRaised.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: gc.border.withValues(alpha: 0.7)),
+        boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 34, offset: Offset(0, 20))],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'WELCOME TO YOUCAN',
+            textAlign: TextAlign.center,
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 2.2),
+          ),
+          const SizedBox(height: 16),
+          _actions(context, google: google, apple: apple, phone: phone, email: email),
+          const SizedBox(height: 8),
+          _footer(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _brandPanel(BuildContext context, {required bool compact}) {
     final gc = context.gc;
     return Container(
       key: const ValueKey('auth-brand-panel'),
-      padding: const EdgeInsets.fromLTRB(26, 30, 26, 28),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.alphaBlend(gc.accent.withValues(alpha: 0.16), gc.bgRaised),
-            gc.bgRaised,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: gc.border.withValues(alpha: 0.7)),
-        boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 30, offset: Offset(0, 18))],
-      ),
+      padding: compact ? const EdgeInsets.fromLTRB(24, 26, 24, 24) : EdgeInsets.zero,
+      decoration: compact
+          ? BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.alphaBlend(gc.accent.withValues(alpha: 0.16), gc.bgRaised),
+                  gc.bgRaised,
+                ],
+              ),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: gc.border.withValues(alpha: 0.7)),
+            )
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -224,17 +280,22 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
               Icon(PhosphorIconsRegular.sparkle, size: 18, color: gc.accent),
             ],
           ),
-          const SizedBox(height: 42),
-          Text('YouCan.', style: authTitle(context, 46)),
-          const SizedBox(height: 12),
-          Text(
-            'Your better self\nstarts here.',
-            style: AppTheme.f(25, weight: FontWeight.w700, color: gc.text, height: 1.12, letterSpacing: -0.6),
-          ),
-          const SizedBox(height: 12),
+          SizedBox(height: compact ? 30 : 54),
+          Text('Become your\nbetter self.', style: authTitle(context, compact ? 38 : 58)),
+          const SizedBox(height: 14),
           Text(
             'Fitness, nutrition, personal care and professional coaching. All in one place.',
-            style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
+            style: AppTheme.f(compact ? 14.5 : 17, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
+          ),
+          SizedBox(height: compact ? 18 : 28),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: const [
+              _FeatureChip(icon: Icons.fitness_center_rounded, label: 'Train'),
+              _FeatureChip(icon: Icons.restaurant_rounded, label: 'Nourish'),
+              _FeatureChip(icon: Icons.people_alt_outlined, label: 'Coach'),
+            ],
           ),
         ],
       ),
@@ -380,6 +441,34 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
         const SizedBox(height: 2),
         const AuthLegalLinks(),
       ],
+    );
+  }
+}
+
+class _FeatureChip extends StatelessWidget {
+  const _FeatureChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: gc.bgRaised.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: gc.border.withValues(alpha: 0.8)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: gc.accent),
+          const SizedBox(width: 6),
+          Text(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+        ],
+      ),
     );
   }
 }
