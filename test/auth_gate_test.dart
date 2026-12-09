@@ -97,8 +97,12 @@ void main() {
     await pumpGate(tester, auth);
 
     expect(find.byKey(const ValueKey('auth-google')), findsOneWidget);
-    expect(find.byKey(const ValueKey('auth-phone')), findsOneWidget);
-    expect(find.byKey(const ValueKey('auth-email')), findsOneWidget);
+    expect(find.byKey(const ValueKey('auth-phone')), findsNothing);
+    expect(find.byKey(const ValueKey('auth-email')), findsNothing);
+    expect(find.byKey(const ValueKey('auth-create')), findsNothing);
+    expect(find.byType(ClerkAuthentication), findsNothing);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.byKey(const ValueKey('auth-trainer')), findsOneWidget);
     expect(find.text('SIGNED_IN_APP'), findsNothing);
   });
 
@@ -232,6 +236,8 @@ void main() {
     expect(service.exchanges, 1);
     expect(auth.isSignedIn, isFalse);
     expect(find.text('DASHBOARD'), findsNothing);
+    expect(find.byType(ClerkAuthentication), findsNothing);
+    expect(find.byType(TextField), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 

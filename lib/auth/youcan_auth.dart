@@ -571,7 +571,10 @@ class _SignedInGateState extends State<_SignedInGate> {
     switch (_decision) {
       case LocalOwnerDecision.ready:
         widget.onAccessChanged?.call(true);
-        return YouCanAuthScope(auth: widget.auth, child: widget.child);
+        return YouCanAuthScope(
+          auth: widget.auth,
+          child: KeyedSubtree(key: const ValueKey('auth-signed-in-app'), child: widget.child),
+        );
       case LocalOwnerDecision.adopt:
         widget.onAccessChanged?.call(false);
         return _AuthScaffold(

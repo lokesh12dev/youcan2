@@ -7,7 +7,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'auth_code_screen.dart';
 import 'auth_style.dart';
 import 'web_redirect.dart';
 import 'youcan_auth.dart';
@@ -31,9 +30,6 @@ class AuthWelcomeScreen extends StatefulWidget {
 class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
   clerk.Strategy? _busy;
   String? _error;
-  YouCanAuthIntent? _intent;
-  YouCanAuthChannel? _channel;
-  bool _trainer = false;
 
   ClerkAuthState get _auth => widget.auth;
 
@@ -67,7 +63,10 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
   bool get _applePlatform =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.macOS);
-  bool get _appleVisible => (_applePlatform || kIsWeb);
+  // Reserved for an owner-approved App Store release. Google remains the only
+  // public provider by default; this never enables a Clerk provider remotely.
+  bool get _appleVisible =>
+      const bool.fromEnvironment('YOUCAN_ENABLE_APPLE_SIGN_IN') && (_applePlatform || kIsWeb);
 
   Future<void> _social(clerk.Strategy strategy) async {
     if (_busy != null) return;
@@ -90,50 +89,30 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
           redirectTo(url);
           return;
         }
-        await _auth.ssoSignIn(context, strategy, launchMode: LaunchMode.externalApplication);
+        await _auth.ssoSignIn(
+          context,
+          strategy,
+          launchMode: LaunchMode.externalApplication,
+          onError: (_) {
+            if (mounted) setState(() => _error = 'Sign-in could not start. Please try again.');
+          },
+        );
       },
       onError: (error) {
-        if (mounted) setState(() => _error = error.message);
+        if (mounted) setState(() => _error = 'Sign-in could not start. Please try again.');
       },
     );
     if (mounted) setState(() => _busy = null);
   }
 
-  void _open(YouCanAuthIntent intent, {YouCanAuthChannel? channel, bool trainer = false}) {
-    beginYouCanSignIn(_auth);
-    setState(() {
-      _intent = intent;
-      _channel = channel;
-      _trainer = trainer;
-      _error = null;
-    });
-  }
-
-  void _back() => setState(() {
-    _intent = null;
-    _channel = null;
-    _trainer = false;
-  });
-
   @override
   Widget build(BuildContext context) {
-    final flow = _intent;
     final pending = !_auth.isSignedIn && (_auth.signIn != null || _auth.signUp != null);
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 280),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeInCubic,
-      child: flow == null
-          ? (pending ? _pending(context) : _welcome(context))
-          : YouCanAuthScreen(
-              key: ValueKey((flow, _channel, _trainer)),
-              auth: _auth,
-              intent: flow,
-              trainer: _trainer,
-              initialChannel: _channel,
-              onBack: _back,
-              legal: const Padding(padding: EdgeInsets.only(top: 26), child: AuthLegalLinks()),
-            ),
+      child: pending ? _pending(context) : _welcome(context),
     );
   }
 
@@ -158,13 +137,15 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
                   Text('Finish signing in', style: authTitle(context, 32)),
                   const SizedBox(height: 8),
                   Text(
-                    'Continue your sign-in or complete any remaining account details.',
+                    'Finish in the Google window, then return here. If that window was closed, start over.',
                     style: AppTheme.f(14.5, color: gc.textSecondary, height: 1.4),
                   ),
                   const SizedBox(height: 18),
                   _callbackNotice(),
-                  const ClerkAuthentication(),
+                  if (_error != null)
+                    Text(_error!, style: AppTheme.f(14, color: gc.danger)),
                   TextButton(onPressed: () => cancelYouCanSignIn(_auth), child: const Text('Start over')),
+                  const AuthLegalLinks(),
                 ],
               ),
             ),
@@ -177,9 +158,7 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
   Widget _welcome(BuildContext context) {
     final google = _connection(clerk.Strategy.oauthGoogle);
     final apple = _connection(clerk.Strategy.oauthApple);
-    final phone = !_auth.isNotAvailable && _auth.env.supportsPhoneCode;
-    final email = !_auth.isNotAvailable && _auth.env.supportsEmailCode;
-    final card = _authCard(context, google: google, apple: apple, phone: phone, email: email);
+    final card = _authCard(context, google: google, apple: apple);
     return Scaffold(
       key: const ValueKey('auth-welcome'),
       body: Stack(
@@ -232,8 +211,6 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
     BuildContext context, {
     required clerk.SocialConnection? google,
     required clerk.SocialConnection? apple,
-    required bool phone,
-    required bool email,
   }) {
     final gc = context.gc;
     return Container(
@@ -254,7 +231,19 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
           ),
           const SizedBox(height: 16),
           _callbackNotice(),
-          _actions(context, google: google, apple: apple, phone: phone, email: email),
+          Text(
+            'Your next chapter starts here.',
+            textAlign: TextAlign.center,
+            style: authTitle(context, 26),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'One Google account. All of YouCan.\nNew here? We’ll create your account as you continue.',
+            textAlign: TextAlign.center,
+            style: AppTheme.f(14, color: gc.textSecondary, height: 1.5),
+          ),
+          const SizedBox(height: 24),
+          _actions(context, google: google, apple: apple),
           const SizedBox(height: 8),
           _footer(context),
         ],
@@ -324,8 +313,6 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
     BuildContext context, {
     required clerk.SocialConnection? google,
     required clerk.SocialConnection? apple,
-    required bool phone,
-    required bool email,
   }) {
     final gc = context.gc;
     final busy = _busy;
@@ -385,58 +372,6 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
             label: const Text('Sign-in temporarily unavailable · Retry'),
           ),
         ],
-        const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(child: Divider(color: gc.border)),
-            Flexible(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                child: Text(
-                  'or continue with',
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
-                ),
-              ),
-            ),
-            Expanded(child: Divider(color: gc.border)),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: _ChannelButton(
-                key: const ValueKey('auth-phone'),
-                icon: Icons.phone_outlined,
-                label: 'Phone number',
-                onPressed: phone && busy == null
-                    ? () => _open(YouCanAuthIntent.signIn, channel: YouCanAuthChannel.phone)
-                    : null,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _ChannelButton(
-                key: const ValueKey('auth-email'),
-                icon: Icons.mail_outline_rounded,
-                label: 'Email address',
-                onPressed: email && busy == null
-                    ? () => _open(YouCanAuthIntent.signIn, channel: YouCanAuthChannel.email)
-                    : null,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        TextButton(
-          key: const ValueKey('auth-create'),
-          onPressed: busy == null ? () => _open(YouCanAuthIntent.register) : null,
-          child: Text(
-            'New here? Create an account',
-            style: TextStyle(color: gc.textSecondary, fontWeight: FontWeight.w600),
-          ),
-        ),
       ],
     );
   }
@@ -445,21 +380,13 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
     final gc = context.gc;
     return Column(
       children: [
-        TextButton(
-          key: const ValueKey('auth-trainer'),
-          onPressed: _busy == null ? () => _open(YouCanAuthIntent.register, trainer: true) : null,
-          child: Text.rich(
-            TextSpan(
-              text: 'Professional fitness enthusiast?  ',
-              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
-              children: [
-                TextSpan(
-                  text: 'Join as a trainer',
-                  style: AppTheme.f(13, weight: FontWeight.w700, color: gc.accent),
-                ),
-              ],
-            ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Text(
+            'Here to coach? Continue with Google, then apply in Connect → Profile.',
+            key: const ValueKey('auth-trainer'),
             textAlign: TextAlign.center,
+            style: AppTheme.f(13, color: gc.textSecondary, height: 1.5),
           ),
         ),
         const SizedBox(height: 2),
@@ -493,40 +420,6 @@ class _FeatureChip extends StatelessWidget {
           Text(
             label,
             style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ChannelButton extends StatelessWidget {
-  const _ChannelButton({super.key, required this.icon, required this.label, required this.onPressed});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    final enabled = onPressed != null;
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(62),
-        side: BorderSide(color: enabled ? gc.border : gc.border.withValues(alpha: 0.5)),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        foregroundColor: gc.text,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 19, color: enabled ? gc.text : gc.textTertiary),
-          const SizedBox(height: 7),
-          Text(
-            label,
-            style: AppTheme.f(13, weight: FontWeight.w600, color: enabled ? gc.text : gc.textTertiary),
           ),
         ],
       ),

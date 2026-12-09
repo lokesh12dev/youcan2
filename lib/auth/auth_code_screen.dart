@@ -24,10 +24,9 @@ enum _Channel {
   final clerk.UserAttribute attribute;
 }
 
-/// The shared phone/email code, registration and recovery experience.
-///
-/// It is used by the application-wide authentication gate and must stay
-/// independent of any coaching workspace.
+/// Legacy recovery implementation retained during the Google account-linking
+/// migration. Not reachable from the public root gate or application routes.
+/// V18 supersedes this phone/email/registration experience with Google-only.
 class YouCanAuthScreen extends StatefulWidget {
   const YouCanAuthScreen({
     super.key,

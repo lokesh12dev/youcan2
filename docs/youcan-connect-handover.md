@@ -2,6 +2,8 @@
 
 See the [current acceptance report](youcan-acceptance.md) for launch instructions, current tests, UI evidence and external blockers.
 
+**V18 override, 2026-12-09:** Public authentication is now Google-only. Earlier OTP instructions/evidence below are historical. Trainers use the same Google identity and apply in Connect → Profile. Existing IDs, approvals and relationships must survive account linking before Clerk legacy methods are disabled. See [Google migration](GOOGLE_AUTH_MIGRATION.md).
+
 YouCan Connect is implemented in the Flutter app and the new PostgreSQL-backed service. The local coaching path passed with a Clerk-authenticated client, an approved trainer, and an outside account. Production readiness remains **PARTIAL**.
 
 | Area | Status | Evidence and limits |
@@ -25,7 +27,7 @@ YouCan Connect is implemented in the Flutter app and the new PostgreSQL-backed s
 `YouCanApp` builds the whole product inside `AuthGate` (`lib/auth/`). The gate creates the one `ClerkAuthState`, restores it from `SecureClerkPersistor`, and renders a branded welcome screen while signed out. Connect, the trainer workspace, the member app and Skin & Nutrition are therefore never reachable before an account is resolved (except the documented offline continuation for local fitness data).
 
 - **OAuth:** Google and Apple buttons call `ClerkAuthState.ssoSignIn` for the providers actually enabled in the Clerk environment. Native apps use the external browser with the `youcan://auth-callback` redirect (iOS URL type and Android intent filter registered) and complete through `parseDeepLink`. Web uses the current page as the redirect. The Clerk dashboard must allow that redirect and enable the providers.
-- **Other factors:** the shared phone/email code screen supports sign-in, registration, verification, resend, recovery and paste; it is the former Connect flow, moved to `lib/auth` so there is no second auth system.
+- **Other factors:** public phone/email/OTP/manual registration are superseded by Google-only. Legacy recovery implementation is not routed publicly and remote methods remain pending the account-linking inventory.
 - **Local record ownership:** an existing installation with unowned workouts, nutrition history or settings is asked once whether to associate them with the signed-in account. A different account sees a lock screen instead of those records. Nothing is uploaded silently and nothing is erased without confirmation.
 - **Offline:** only after a failed restore with a previously stored session and local records; server-backed surfaces remain locked and no trainer privilege is granted.
 - **Sign-out:** available from the Connect profile and from Settings → account row; both detach the device's push registration first and return to the global welcome screen.
@@ -65,6 +67,6 @@ The iOS build uses CocoaPods with LiveKit Flutter 2.12.0 and `app_settings` 7.0.
 
 ## Owner release setup
 
-- **Clerk:** Configure and verify the production domain, email and phone factors on the production Clerk instance. Build with its public `CLERK_PUBLISHABLE_KEY` and the live HTTPS `YOUCAN_CONNECT_URL`; configure the matching `CLERK_ISSUER` and server-side `CLERK_SECRET_KEY` or JWKS public PEM. Provision a separate production Connect database, apply migrations and approve trainers through the operator workflow. Verify real email/SMS delivery and recovery using that release build.
+- **Clerk:** Configure Google on the existing authorized Clerk application and verify account linking before disabling legacy factors. Build with the environment's public `CLERK_PUBLISHABLE_KEY` and live HTTPS `YOUCAN_CONNECT_URL`; configure matching server-side issuer/JWKS credentials. Preserve existing IDs, relationships and approvals. Verify the Google-only acceptance matrix using the release build.
 - **iOS and push:** In Apple Developer and Xcode, configure the distribution team, `com.youcan.app` App ID, capabilities and distribution profile. For push, provision APNs for the Firebase iOS app and use `RunnerPush.entitlements` with a matching profile. [Service and build variables](../connect-server/README.md#optional-providers) cover the remaining Firebase and LiveKit configuration. Test push and camera/microphone on physical iPhones.
 - **WhatsApp:** Pair a consented WhatsApp handset and configure the separate webhook using the [OpenWA owner steps](../connect-server/README.md#openwa-owner-setup).

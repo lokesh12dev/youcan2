@@ -22,7 +22,7 @@ Future<void> main() async {
     await Future<void>.delayed(const Duration(seconds: 20));
     var welcomeShown = false;
     try {
-      await driver.waitFor(find.byValueKey('auth-email'), timeout: const Duration(seconds: 3));
+      await driver.waitFor(find.byValueKey('auth-google'), timeout: const Duration(seconds: 3));
       welcomeShown = true;
     } catch (_) {
       // Expected: the restored session skips the welcome screen.
