@@ -38,6 +38,7 @@ These instructions apply to every coding agent and model working on YouCan, rega
 ## Preservation, security and privacy
 
 - Inspect `git status` before editing. Never discard, overwrite or revert uncommitted owner/agent work. If the tree is dirty, understand the changes first and preserve them.
+- Multiple agents/models may share this checkout concurrently. Stage only files you changed (`git add <paths>`), never `git add -A` while another session is active, and never commit or revert someone else's uncommitted work.
 - Do not commit secrets, tokens, keys, private user data, `.env.local`, or unredacted logs. Keep production credentials in the deployment environment.
 - Server resources are authorized by the Connect API, never by a hidden route or client-side check.
 - Skin/Nutrition private data stays local or in the account's own server data; respect the web session-only rules and the scoped wipe/export paths.

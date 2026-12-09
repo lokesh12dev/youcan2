@@ -47,6 +47,10 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 
 **Complete the two-account iOS Simulator acceptance of structured trainer availability and consultation booking**, fix defects found, and record evidence in `BUG_REGISTER.md` and `PROJECT_STATE.md`. If Clerk provider configuration becomes available first, switch to interactive Google OAuth verification.
 
+## Concurrent work observed (not authored here)
+
+On 2026-12-09 around 15:04–15:06 IST this checkout contained uncommitted V18 "Google-only authentication" changes (`lib/auth/auth_welcome.dart`, `auth_code_screen.dart`, `youcan_auth.dart`, auth/integration tests, `docs/youcan-connect-handover.md` and new `docs/GOOGLE_AUTH_MIGRATION.md`). They were made by another concurrently running agent/model, not by this session, and were deliberately left uncommitted and untouched. Preserve them, inspect them, and do not report them as verified until their author or a later session tests them.
+
 ## Rules for the next agent
 
 - Do not restart the project or repeat completed investigations.
