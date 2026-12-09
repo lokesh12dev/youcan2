@@ -5,7 +5,53 @@ import 'package:youcan/models/skin_video_candidate.dart';
 import 'package:youcan/screens/nutrition/skin_video_library.dart';
 import 'package:youcan/theme/app_theme.dart';
 
-SkinVideoCandidate _candidate() => const SkinVideoCandidate(
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() => setAppLanguage('en'));
+
+  testWidgets('the member lesson does not expose publication-internal warnings', (tester) async {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const SkinVideoLessonScreen(
+          candidate: _candidateStub,
+          playbackEnabled: false,
+          mediaUrl: '',
+          isSaved: false,
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.textContaining('Redistribution rights'), findsNothing);
+    expect(find.textContaining('CREATOR CLAIM'), findsNothing);
+    expect(find.textContaining('EDITORIAL'), findsNothing);
+    expect(find.textContaining('This video is not published yet.'), findsOneWidget);
+  });
+
+  testWidgets('the source review surface keeps provenance visible', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.dark, home: SkinSourceReviewScreen(candidates: const [_candidateStub])),
+    );
+    await tester.pump();
+
+    expect(find.textContaining('rights unverified'), findsOneWidget);
+
+    await tester.tap(find.byType(ListTile).first);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('CREATOR CLAIM TO REVIEW'), findsOneWidget);
+    expect(find.textContaining('EDITORIAL ACTION'), findsOneWidget);
+    expect(find.textContaining('DISPOSITION'), findsOneWidget);
+  });
+}
+
+const _candidateStub = SkinVideoCandidate(
   id: 'V001',
   title: 'Warm water facial steam',
   category: 'Daily routines',
@@ -24,46 +70,3 @@ SkinVideoCandidate _candidate() => const SkinVideoCandidate(
   publicationEligible: false,
   chapterCandidates: [],
 );
-
-Future<void> _pump(WidgetTester tester, {required bool reviewMode}) async {
-  tester.view.physicalSize = const Size(800, 2000);
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.resetPhysicalSize);
-  addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(
-    MaterialApp(
-      theme: AppTheme.dark,
-      home: SkinVideoCandidateDetailScreen(
-        candidate: _candidate(),
-        playbackEnabled: false,
-        mediaUrl: '',
-        isSaved: false,
-        reviewMode: reviewMode,
-      ),
-    ),
-  );
-  await tester.pump();
-}
-
-void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
-  setUp(() => setAppLanguage('en'));
-
-  testWidgets('the member lesson does not expose publication-internal warnings', (tester) async {
-    await _pump(tester, reviewMode: false);
-
-    expect(find.textContaining('Redistribution rights'), findsNothing);
-    expect(find.textContaining('Creator claim'), findsNothing);
-    expect(find.textContaining('Editorial and safety review'), findsNothing);
-    expect(find.textContaining('video demonstration'), findsOneWidget);
-  });
-
-  testWidgets('the editorial review surface keeps provenance visible', (tester) async {
-    await _pump(tester, reviewMode: true);
-
-    expect(find.textContaining('Redistribution rights'), findsOneWidget);
-    expect(find.textContaining('Creator claim'), findsOneWidget);
-    expect(find.textContaining('Editorial and safety review'), findsOneWidget);
-  });
-}

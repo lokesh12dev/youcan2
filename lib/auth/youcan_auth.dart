@@ -20,11 +20,18 @@ import '../theme/app_theme.dart';
 import 'auth_style.dart';
 import 'auth_welcome.dart';
 import 'clerk_web_auth.dart';
+import 'dev_auth.dart';
 import 'http_client.dart';
 import 'oauth_callbacks.dart';
 import 'session_validity.dart';
 
 final _callbackOwners = Expando<OAuthCallbacks>();
+
+/// Local development bypass for the Clerk gate.
+///
+/// Enabled only by `--dart-define=YOUCAN_DEV_BYPASS_AUTH=true`. Never pass
+/// this define in a build that is distributed to users.
+const bool youcanDevBypassAuth = bool.fromEnvironment('YOUCAN_DEV_BYPASS_AUTH');
 
 void beginYouCanSignIn(ClerkAuthState auth) => _callbackOwners[auth]?.beginAttempt();
 
@@ -166,6 +173,7 @@ class AuthGate extends StatefulWidget {
     this.authOverride,
     this.initialDeepLink,
     this.authFactory,
+    this.devAuth,
   });
 
   final Widget child;
@@ -189,6 +197,11 @@ class AuthGate extends StatefulWidget {
   @visibleForTesting
   final Future<ClerkAuthState> Function()? authFactory;
 
+  /// Testing seam for the compile-time development sign-in switch.
+  /// The application leaves this null and uses [youcanDevAuthEnabled].
+  @visibleForTesting
+  final bool? devAuth;
+
   @override
   State<AuthGate> createState() => AuthGateState();
 }
@@ -204,6 +217,9 @@ class AuthGateState extends State<AuthGate> {
   final _callbacks = OAuthCallbacks();
   bool _wasSignedIn = false;
   SessionValidity? _validity;
+  bool _devSignedIn = false;
+
+  bool get _devAuth => widget.devAuth ?? youcanDevAuthEnabled;
 
   @visibleForTesting
   OAuthCallbackState? callbackState(Uri uri) => _callbacks.stateOf(uri);
@@ -215,8 +231,16 @@ class AuthGateState extends State<AuthGate> {
   @override
   void initState() {
     super.initState();
+    // Development builds can replace Clerk with a local credential screen.
+    // Nothing Clerk-related is created in that mode.
+    if (_devAuth) {
+      _loading = false;
+      _devSignedIn = restoreDevAuthSession();
+      return;
+    }
     _callbacks.addListener(_callbackChanged);
     if (widget.initialDeepLink case final uri?) unawaited(handleDeepLink(uri));
+    if (youcanDevBypassAuth) return;
     if (widget.authOverride case final auth?) {
       unawaited(_attachAuth(auth));
       _loading = false;
@@ -441,6 +465,25 @@ class AuthGateState extends State<AuthGate> {
 
   @override
   Widget build(BuildContext context) {
+    // Dev bypass: no Clerk session, no login screen. Local features work;
+    // anything that needs a Clerk identity (Connect, coaching) stays locked.
+    if (youcanDevBypassAuth) {
+      widget.onAccessChanged?.call(true);
+      return widget.child;
+    }
+    // Dev credentials: a local sign-in screen replaces Clerk entirely.
+    if (_devAuth) {
+      if (_devSignedIn) {
+        widget.onAccessChanged?.call(true);
+        return KeyedSubtree(key: const ValueKey('dev-auth-app'), child: widget.child);
+      }
+      widget.onAccessChanged?.call(false);
+      return DevAuthScreen(
+        onSignedIn: () {
+          if (mounted) setState(() => _devSignedIn = true);
+        },
+      );
+    }
     final auth = _auth;
     if (auth != null) {
       return ClerkAuth(

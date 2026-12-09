@@ -1,8 +1,10 @@
 import 'package:clerk_flutter/clerk_flutter.dart';
 import 'package:flutter/material.dart';
 
+import '../auth/dev_auth.dart';
 import '../auth/youcan_auth.dart';
 import '../theme/app_colors.dart';
+import 'connect_demo.dart';
 import 'connect_workspace.dart';
 
 Future<void>? _connectRoute;
@@ -36,6 +38,11 @@ class ConnectEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = YouCanAuthScope.maybeOf(context);
     if (auth == null || !auth.isSignedIn || auth.user == null) {
+      // Development builds run an isolated, synthetic demo instead of Clerk.
+      // Production builds never compile this branch.
+      if (youcanDevAuthEnabled || youcanDevBypassAuth) {
+        return ConnectDemoEntry(onExit: onExit);
+      }
       return _ConnectSessionRequired(onExit: onExit);
     }
     return ClerkAuthBuilder(

@@ -12,6 +12,7 @@ import 'connect_api.dart';
 import 'connect_availability.dart';
 import 'connect_calls.dart';
 import 'connect_contact.dart';
+import 'connect_demo_data.dart';
 import 'connect_entry.dart';
 import 'connect_image.dart';
 import 'connect_push.dart';
@@ -22,12 +23,17 @@ import 'connect_thread.dart';
 class ConnectWorkspace extends StatefulWidget {
   const ConnectWorkspace({
     super.key,
-    required this.auth,
+    this.auth,
+    this.demoRole,
     required this.preference,
     required this.onAccountChange,
     this.onExit,
-  });
-  final ClerkAuthState auth;
+  }) : assert(auth != null || demoRole != null, 'Connect needs either a Clerk identity or a demo role');
+  final ClerkAuthState? auth;
+
+  /// When set, the workspace runs against the isolated in-memory demo service
+  /// instead of the production Connect API.
+  final DemoRole? demoRole;
   final String preference;
   final ValueChanged<bool> onAccountChange;
   final VoidCallback? onExit;
@@ -46,11 +52,15 @@ class ConnectWorkspace extends StatefulWidget {
 }
 
 class _ConnectWorkspaceState extends State<ConnectWorkspace> {
+  DemoIdentity? get _demo => widget.demoRole == null ? null : DemoIdentity(widget.demoRole!);
+
   late final _session = ConnectSession(
-    ConnectApi(
-      () async => (await widget.auth.sessionToken()).jwt,
-      ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${widget.auth.user!.id}'),
-    ),
+    _demo == null
+        ? ConnectApi(
+            () async => (await widget.auth!.sessionToken()).jwt,
+            ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${widget.auth!.user!.id}'),
+          )
+        : DemoConnectApi(_demo!),
   );
   late final _push = ConnectPush(_session.api);
   int _tab = 0;
@@ -74,6 +84,11 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
 
   Future<void> _logout({bool? switchAccount}) async {
     if (_signingOut) return;
+    if (_demo != null) {
+      await _session.clearPrivateData();
+      if (mounted) Navigator.of(context).maybePop();
+      return;
+    }
     if (_accountError == null && _session.outgoing.isNotEmpty) {
       final confirmed = await showDialog<bool>(
         context: context,
@@ -97,7 +112,7 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
       await _push.disable();
       await _session.clearPrivateData();
       widget.onAccountChange(_switching);
-      await signOutYouCan(widget.auth);
+      await signOutYouCan(widget.auth!);
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -277,8 +292,14 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
       return Scaffold(
         appBar: AppBar(
           leading: widget.onExit == null ? null : BackButton(onPressed: widget.onExit),
-          title: Text(trainer ? 'Trainer workspace' : 'YouCan Connect'),
+          title: Text('${trainer ? 'Trainer workspace' : 'YouCan Connect'}${_demo != null ? ' · demo' : ''}'),
           actions: [
+            if (_demo != null)
+              IconButton(
+                tooltip: 'Switch demo role',
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.swap_horiz),
+              ),
             if (!trainer)
               IconButton(
                 tooltip: 'Join with invitation',
