@@ -104,3 +104,13 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Commit: `c2aed7b` (code)
 - Exact next action: after the auth work is integrated, run `connect_screenshot_driver.dart` on the "YouCan Trainer" simulator with a restored session and execute the trainer/Connect journeys (clients, invitations, coaching work, availability/booking, messaging).
 - Blockers: authentication integration; owner Google sign-in; database env for server integration tests.
+
+### 2026-12-09 — Trainer/Connect continuation 2: T01–T30 archived, server acceptance executed
+- Supplied configuration: the owner's Clerk development application/issuer and `YOUCAN_CONNECT_URL`; values are not stored in the repository. The existing Connect backend was used as-is.
+- Changes: `docs/specifications/TRAINER_ACCEPTANCE_T01_T30.md` (+ index); T01–T30 status matrix in `docs/ACCEPTANCE_TESTS.md`; `integration_test/connect_screenshot_driver.dart` now resolves root authentication (restored session vs Google welcome) before opening Connect and detects the actual role from the UI.
+- Verification: `flutter analyze --no-pub` clean; full Flutter suite **1,415 passed / 3 skipped / 0 failed**; Connect server suites against the development PostgreSQL: `availability.test.ts` **2 passed**, `connect.test.ts` **1 passed** (three identities: realtime, history, idempotency, receipts, media, coaching, revocation), `account_deletion.test.ts` + `retention.test.ts` **2 passed**; `/health/ready` ok.
+- Not executed: T01–T30 UI journeys. No restored session exists in this worktree; Google sign-in needs owner account selection on a simulator not owned by the auth agent.
+- Bugs fixed: CON-B08 (automated); CON-B09 (driver corrected, run blocked).
+- Commit: see `git log` on `codex/trainer-connect-v18`.
+- Exact next action: with an owner-authenticated simulator session, run `connect_screenshot_driver.dart` for client and trainer roles and execute T01–T30; then integrate this branch into PR #1 after the auth branch lands.
+- Blockers: interactive Clerk session; physical microphone/camera; content approval.

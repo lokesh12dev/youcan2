@@ -24,49 +24,71 @@ Future<void> main() async {
   try {
     await driver.waitForCondition(const FirstFrameRasterized(), timeout: timeout);
     await driver.setSemantics(true, timeout: timeout);
-    await driver.requestData('home', timeout: timeout);
     final connect = find.bySemanticsLabel('Connect');
-    await driver.waitFor(connect, timeout: timeout);
-    await capture('iphone17-home');
-    final role = Platform.environment['YOUCAN_TEST_ROLE'] ?? 'client';
-    final checkInTitle = Platform.environment['YOUCAN_TEST_CHECK_IN'];
-    const checkInQuestion = 'How did your workouts feel this week?';
-    const checkInAnswer = 'The test workout felt manageable.';
-    final trainer = role == 'trainer';
-    final workspace = find.text(trainer ? 'Trainer workspace' : 'Personal trainer');
     final google = find.byValueKey('auth-google');
-    await driver.tap(connect, timeout: timeout);
 
-    Future<bool> isSignedIn() async {
-      final deadline = DateTime.now().add(timeout);
-      while (DateTime.now().isBefore(deadline)) {
-        try {
-          await driver.waitFor(workspace, timeout: const Duration(seconds: 1));
-          return true;
-        } on DriverError {
-          try {
-            await driver.waitFor(google, timeout: const Duration(seconds: 1));
-            return false;
-          } on DriverError {
-            // Clerk is still restoring the session.
-          }
-        }
+    Future<bool> appears(SerializableFinder finder, {Duration wait = const Duration(seconds: 2)}) async {
+      try {
+        await driver.waitFor(finder, timeout: wait);
+        return true;
+      } on DriverError {
+        return false;
       }
-      throw StateError('Neither the expected $role workspace nor the Google sign-in screen opened.');
     }
 
-    if (!await isSignedIn()) {
-      await capture('iphone17-$role-welcome');
+    // Resolve the root gate before touching Connect: either the shell is
+    // signed in or the Google-only welcome is shown. Keep waiting only while
+    // Clerk is still restoring.
+    Future<bool> rootSignedIn() async {
+      final deadline = DateTime.now().add(timeout);
+      while (DateTime.now().isBefore(deadline)) {
+        if (await appears(connect)) return true;
+        if (await appears(google)) return false;
+      }
+      throw StateError('Root authentication neither restored nor showed the Google welcome.');
+    }
+
+    if (!await rootSignedIn()) {
+      await capture('iphone17-root-welcome');
       if (Platform.environment['YOUCAN_TEST_GOOGLE'] != '1') {
         stdout.writeln('SIGN_IN_REQUIRED: Google-only welcome shown. Set YOUCAN_TEST_GOOGLE=1 to start OAuth.');
         return;
       }
       await driver.tap(google, timeout: timeout);
       stdout.writeln('OWNER_ACTION: complete Google account selection in the simulator browser.');
-      await driver.waitFor(workspace, timeout: const Duration(minutes: 10));
+      await driver.waitFor(connect, timeout: const Duration(minutes: 10));
     }
+
+    await driver.requestData('home', timeout: timeout);
+    await driver.waitFor(connect, timeout: timeout);
+    await capture('iphone17-home');
+    await driver.tap(connect, timeout: timeout);
+
+    // Resolve the role from the workspace that actually opened.
+    final trainerWorkspace = find.text('Trainer workspace');
+    final clientWorkspace = find.text('Personal trainer');
+    final roleDeadline = DateTime.now().add(timeout);
+    bool? isTrainer;
+    while (DateTime.now().isBefore(roleDeadline) && isTrainer == null) {
+      if (await appears(trainerWorkspace, wait: const Duration(seconds: 1))) {
+        isTrainer = true;
+      } else if (await appears(clientWorkspace, wait: const Duration(seconds: 1))) {
+        isTrainer = false;
+      }
+    }
+    if (isTrainer == null) {
+      await capture('iphone17-connect-unresolved');
+      throw StateError('Connect opened without a recognizable member or trainer workspace.');
+    }
+    final trainer = isTrainer;
+    final configuredRole = Platform.environment['YOUCAN_TEST_ROLE'] ?? 'client';
+    final role = trainer ? 'trainer' : configuredRole;
+    final workspace = trainer ? trainerWorkspace : clientWorkspace;
+    final checkInTitle = Platform.environment['YOUCAN_TEST_CHECK_IN'];
+    const checkInQuestion = 'How did your workouts feel this week?';
+    const checkInAnswer = 'The test workout felt manageable.';
     final message = Platform.environment['YOUCAN_TEST_MESSAGE'];
-      await driver.runUnsynchronized(() async {
+    await driver.runUnsynchronized(() async {
         await driver.waitFor(workspace, timeout: timeout);
         stdout.writeln('iOS: $role workspace opened.');
         await driver.tap(find.byTooltip('Back'), timeout: timeout);

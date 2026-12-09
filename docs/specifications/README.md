@@ -22,6 +22,7 @@ This directory preserves the owner's original requirement documents **verbatim a
 | V16 | — | **NOT SUPPLIED** |
 | V17 | — | **NOT SUPPLIED** |
 | V18 | [V18.md](V18.md) | **PARTIAL** — only the owner corrections received on 2026-12-09 are recorded |
+| Trainer acceptance | [TRAINER_ACCEPTANCE_T01_T30.md](TRAINER_ACCEPTANCE_T01_T30.md) | **SUPPLIED** by the owner on 2026-12-09 |
 
 A machine-wide search of the owner's Desktop, Downloads, Documents and recovery folders on 2026-12-09 found no archived V12–V18 prompt text. Do not repeat that search; ask the owner for the documents.
 

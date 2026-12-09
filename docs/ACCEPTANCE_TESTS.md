@@ -4,6 +4,7 @@ Last updated: 2026-12-09. This is the repeatable verification procedure. Detaile
 
 ## Principles
 
+- Trainer/Connect journey IDs **T01–T30** are defined in `docs/specifications/TRAINER_ACCEPTANCE_T01_T30.md`.
 - **Runtime verification is mandatory** for user journeys. Compilation, analyzer output and unit tests are necessary but not sufficient.
 - **Double verification for important bug fixes**: (1) an automated regression test that fails before the fix and passes after, and (2) an independent runtime/log/database check.
 - Interactive native testing uses **Xcode + iOS Simulator only**. **Never use an Android emulator.**
@@ -101,6 +102,47 @@ Open `http://localhost:8646/` for Clerk flows. Full sign-in is currently blocked
 | Privacy | Web session-only private data; scoped wipe; export; backup exclusion | **PARTIAL** (real web migration pending) |
 | Design | Narrow width, 2.0× text, RTL, light/AMOLED | **WIDGET-VERIFIED**; VoiceOver pending |
 | Builds | Web release, iOS simulator, Android compile | **VERIFIED** at prior checkpoint; re-run if affected |
+
+## T01–T30 trainer/Connect status (2026-12-09)
+
+Legend: **API PASS** = exercised against the real Connect service + development PostgreSQL by the server suites this checkpoint; still needs UI acceptance. **PRIOR UI** = earlier simulator evidence exists in `docs/youcan-acceptance.md`, not re-run now. **BLOCKED** = cannot run in this environment. **NOT RUN** = no evidence this checkpoint.
+
+Server evidence: `connect.test.ts` (three signed identities: native realtime, durable history, idempotency, receipts, media, coaching, revocation), `availability.test.ts` (structured availability → bookable slots → server-side booking limits), `account_deletion.test.ts`, `retention.test.ts` — all passing against `youcan_connect` on the local development database.
+
+| ID | Journey | Status this checkpoint |
+| --- | --- | --- |
+| T01 | Trainer dashboard actual counts | **API PASS** (`/trainer`, `/trainer/work`); UI not run |
+| T02 | Dashboard actions open correct destinations | **NOT RUN** (UI); landing-tab logic covered by `connect_navigation_test.dart` |
+| T03 | Trainer creates client invitation | **API PASS**; UI not run |
+| T04 | Independent client accepts invitation | **API PASS**; UI not run |
+| T05 | Both accounts see correct relationship | **API PASS**; UI not run |
+| T06 | Trainer creates/assigns workout | **API PASS**; **PRIOR UI** |
+| T07 | Client accepts workout into tracker | **API PASS**; **PRIOR UI** |
+| T08 | Trainer creates Nutrition plan | **API PASS**; **PRIOR UI** |
+| T09 | Client accepts plan into Nutrition | **API PASS**; **PRIOR UI** |
+| T10 | Client submits exercise video | **API PASS** (attachment/media); **PRIOR UI** |
+| T11 | Trainer adds timestamped correction | **API PASS** (coaching); **PRIOR UI** |
+| T12 | Client opens correction at exact timestamp | **PRIOR UI** (simulator seek); not re-run |
+| T13 | Trainer creates check-in | **API PASS**; **PRIOR UI** |
+| T14 | Client responds to check-in | **API PASS**; **PRIOR UI** |
+| T15 | Trainer receives/reviews response | **API PASS**; **PRIOR UI** |
+| T16 | Authorized progress sharing | **API PASS** (sharing/authorization); UI not run |
+| T17 | Trainer creates structured availability | **API PASS** (real DB); UI not run |
+| T18 | Client requests actual available slot | **API PASS** (real DB); UI not run |
+| T19 | Trainer confirms appointment | **API PASS**; UI not run |
+| T20 | Rescheduling and cancellation | **NOT RUN** (UI); API conflict rules covered |
+| T21 | Concurrent booking cannot double-book | **API PASS** for server-side booking limits; concurrency-specific assertion not separately confirmed |
+| T22 | Authorized audio/video consultation | **PRIOR UI** (two simulators joined); physical devices unverified |
+| T23 | Live voice recording and delivery | **BLOCKED** (physical microphone; simulator recorder aborts) |
+| T24 | Photo, video, document sharing | **API PASS** (media authorization/range); **PRIOR UI** for video/PDF; live capture pending |
+| T25 | Trainer shares eligible wellness lesson | **API PASS** (sharing authorization); UI not run |
+| T26 | Client opens exact shared lesson revision | **PRIOR UI/API**; not re-run |
+| T27 | Two-way real-time messaging | **API PASS** (WebSocket notice + history); **PRIOR UI** on two simulators |
+| T28 | Offline queue survives restart without duplication | **API PASS** (idempotency) + Flutter outbox tests; **PRIOR UI** restart recovery |
+| T29 | Relationship termination removes access | **API PASS** (revocation + deletion suites) |
+| T30 | Professional trainer profile saves/persists | **API PASS** (trainer application); profile UI not run |
+
+**Why the UI rows are not executed here:** this isolated worktree has no restored Clerk session and the only simulator with the installed app is potentially in use by the authentication agent. The owner-supplied Clerk key allows a build, but Google sign-in needs interactive owner account selection. Per the assignment, API-level and regression work continued instead of abandoning the task.
 
 ## Double-verification record format
 
