@@ -10,6 +10,7 @@
     "migrate": "node src/migrate.ts",
     "trainer": "node src/trainer.ts",
     "gateway": "node src/gateway.ts",
+    "purge": "node src/purge.ts",
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts"
   },
