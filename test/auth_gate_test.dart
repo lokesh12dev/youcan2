@@ -33,46 +33,7 @@ void main() {
   });
 
   Future<ClerkAuthState> authState({required bool signedIn}) async {
-    final clientJson = signedIn
-        ? {
-            'object': 'client',
-            'id': 'client_test',
-            'sessions': [
-              {
-                'object': 'session',
-                'id': 'sess_test',
-                'status': 'active',
-                'last_active_at': DateTime.now().millisecondsSinceEpoch,
-                'expire_at': DateTime.now().add(const Duration(days: 1)).millisecondsSinceEpoch,
-                'abandon_at': DateTime.now().add(const Duration(days: 7)).millisecondsSinceEpoch,
-                'last_active_organization_id': null,
-                'user': _userJson(),
-                'public_user_data': {
-                  'first_name': 'Test',
-                  'last_name': 'Member',
-                  'profile_image_url': null,
-                  'image_url': null,
-                  'has_image': false,
-                  'identifier': 'member@example.com',
-                },
-              },
-            ],
-            'last_active_session_id': 'sess_test',
-            'sign_in': null,
-            'sign_up': null,
-            'created_at': DateTime.now().millisecondsSinceEpoch,
-            'updated_at': DateTime.now().millisecondsSinceEpoch,
-          }
-        : {
-            'object': 'client',
-            'id': 'client_test',
-            'sessions': <Object>[],
-            'last_active_session_id': null,
-            'sign_in': null,
-            'sign_up': null,
-            'created_at': DateTime.now().millisecondsSinceEpoch,
-            'updated_at': DateTime.now().millisecondsSinceEpoch,
-          };
+    final clientJson = _clientJson(signedIn: signedIn);
     return ClerkAuthState.create(
       config: ClerkAuthConfig(
         publishableKey: _publishableKey,
@@ -126,6 +87,29 @@ void main() {
     expect(find.byType(SkinHub), findsNothing);
   });
 
+  testWidgets('A02b a destination requested before sign-in resumes after sign-in', (tester) async {
+    final auth = await authState(signedIn: false);
+    addTearDown(auth.terminate);
+    await tester.pumpWidget(YouCanApp(authOverride: auth));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+    navigator.pushNamed(SkinHub.routeName);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.text('Sign in to continue'), findsOneWidget);
+
+    auth.client = _clientFrom(_clientJson(signedIn: true));
+    auth.update();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(SkinHub), findsOneWidget);
+  });
+
   testWidgets('A10 a restored valid session opens the app without another sign-in', (tester) async {
     final auth = await authState(signedIn: true);
     addTearDown(auth.terminate);
@@ -133,6 +117,30 @@ void main() {
 
     expect(find.text('SIGNED_IN_APP'), findsOneWidget);
     expect(find.byKey(const ValueKey('auth-google')), findsNothing);
+  });
+
+  testWidgets('A11 losing the session removes an open protected route', (tester) async {
+    final auth = await authState(signedIn: true);
+    addTearDown(auth.terminate);
+    await tester.pumpWidget(YouCanApp(authOverride: auth));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('PROTECTED_SCREEN'))));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.text('PROTECTED_SCREEN'), findsOneWidget);
+
+    auth.client = _clientFrom(_clientJson(signedIn: false));
+    auth.update();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byKey(const ValueKey('auth-google'), skipOffstage: false), findsOneWidget);
+    expect(find.text('PROTECTED_SCREEN'), findsNothing);
+    expect(find.byKey(const ValueKey('auth-google')), findsOneWidget);
   });
 
   testWidgets('A13 another account is blocked from this device’s local records', (tester) async {
@@ -164,6 +172,50 @@ void main() {
     expect(Store.instance.hasSavedState, isTrue, reason: 'adoption must not erase local records');
   });
 }
+
+clerk.Client _clientFrom(Map<String, dynamic> json) =>
+    clerk.Client.fromJson(jsonDecode(jsonEncode(json)) as Map<String, dynamic>);
+
+Map<String, dynamic> _clientJson({required bool signedIn}) => signedIn
+    ? {
+        'object': 'client',
+        'id': 'client_test',
+        'sessions': [
+          {
+            'object': 'session',
+            'id': 'sess_test',
+            'status': 'active',
+            'last_active_at': DateTime.now().millisecondsSinceEpoch,
+            'expire_at': DateTime.now().add(const Duration(days: 1)).millisecondsSinceEpoch,
+            'abandon_at': DateTime.now().add(const Duration(days: 7)).millisecondsSinceEpoch,
+            'last_active_organization_id': null,
+            'user': _userJson(),
+            'public_user_data': {
+              'first_name': 'Test',
+              'last_name': 'Member',
+              'profile_image_url': null,
+              'image_url': null,
+              'has_image': false,
+              'identifier': 'member@example.com',
+            },
+          },
+        ],
+        'last_active_session_id': 'sess_test',
+        'sign_in': null,
+        'sign_up': null,
+        'created_at': DateTime.now().millisecondsSinceEpoch,
+        'updated_at': DateTime.now().millisecondsSinceEpoch,
+      }
+    : {
+        'object': 'client',
+        'id': 'client_test',
+        'sessions': <Object>[],
+        'last_active_session_id': null,
+        'sign_in': null,
+        'sign_up': null,
+        'created_at': DateTime.now().millisecondsSinceEpoch,
+        'updated_at': DateTime.now().millisecondsSinceEpoch,
+      };
 
 Map<String, dynamic> _userJson() => {
   'object': 'user',

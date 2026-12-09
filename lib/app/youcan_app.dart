@@ -65,14 +65,26 @@ class _YouCanAppState extends State<YouCanApp> {
   }
 
   void _setAccess(bool value) {
+    final wasVerified = _verified;
     _verified = value;
-    if (!value) return;
+    if (!value) {
+      if (!wasVerified) return;
+      // Losing the session must also remove every route pushed on top of the
+      // gate (Connect, Skin & Nutrition, dialogs, sheets), not just replace
+      // the home screen underneath them.
+      _pendingRoute = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _navigator.currentState?.popUntil((route) => route.isFirst);
+      });
+      return;
+    }
     final route = _pendingRoute;
     if (route == null) return;
     _pendingRoute = null;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final navigator = _navigator.currentState;
       if (navigator == null) return;
+      navigator.popUntil((route) => route.isFirst);
       try {
         unawaited(navigator.pushNamed<Object?>(route).then((_) {}, onError: (_) {}));
       } catch (_) {

@@ -10271,4 +10271,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goToSignIn => 'Go to sign in';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get skinVideoLessons => 'Video lessons';
+
+  @override
+  String get skinVideoLocalReviewHint =>
+      'Start scripts/serve_skin_review_media.py on port 8651 to review the originals locally.';
+
+  @override
+  String get skinVideoSearchHint => 'Search titles, ingredients and notes';
+
+  @override
+  String get skinVideoPlaybackDisabled => 'Member playback is not enabled for this source.';
+
+  @override
+  String get skinVideoRightsNotApproved =>
+      'Redistribution rights, editorial text and safety have not been approved. This record has no public video URL.';
+
+  @override
+  String get skinVideoSourceShows => 'What the source shows';
+
+  @override
+  String get skinVideoMaterials => 'Materials visible or named';
+
+  @override
+  String get skinVideoQuantity => 'Quantity and timing evidence';
+
+  @override
+  String get skinVideoCreatorClaim => 'Creator claim · unverified';
+
+  @override
+  String get skinVideoEditorialReview => 'Editorial and safety review';
+
+  @override
+  String get skinVideoChapterAnchors => 'Candidate chapter anchors';
+
+  @override
+  String get skinVideoSampledRanges => 'Sampled time ranges only. These cues are not verified lesson steps.';
+
+  @override
+  String get skinExploreOriginalVideoLibrary => 'Original video library';
+
+  @override
+  String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
 }

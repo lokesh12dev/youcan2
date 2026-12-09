@@ -275,12 +275,12 @@ class _VideoLibraryEntry extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Original video library',
+                        t.skinExploreOriginalVideoLibrary,
                         style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '94 source lessons · member playback awaits review',
+                        t.skinExploreSourceLessons,
                         style: AppTheme.f(12.5, color: gc.textSecondary),
                       ),
                     ],

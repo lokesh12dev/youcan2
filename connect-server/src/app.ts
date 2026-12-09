@@ -4,6 +4,7 @@ import type { Pool } from 'pg';
 import { ZodError } from 'zod';
 import type { Authenticate } from './auth.ts';
 import { userFor } from './auth.ts';
+import { accountRoutes } from './account.ts';
 import { appointments } from './appointments.ts';
 import { attachmentRoutes } from './attachment-routes.ts';
 import { coachingCalls } from './calls.ts';
@@ -83,7 +84,7 @@ export function createConnectServer(options: {
   const push = pushNotifications(pool, options.firebaseProject);
   app.use('/v1', express.json({ limit: '48kb' }), coachingRoutes(pool),
     messageRoutes(pool, { push: push.enabled, calls: !!options.livekit }),
-    appointments(pool), calls.routes, push.routes);
+    appointments(pool), calls.routes, push.routes, accountRoutes(pool, attachments));
   app.use((_req, _res) => { throw new RequestError(404, 'This feature is unavailable.'); });
   const handleError: ErrorRequestHandler = (error, _req, res, next) => {
     if (res.headersSent) { next(error); return; }

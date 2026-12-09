@@ -9,9 +9,9 @@ import 'package:clerk_flutter/clerk_flutter.dart' show ClerkAuthState;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../auth/account_actions.dart';
 import '../auth/youcan_auth.dart';
 import '../connect/connect_entry.dart';
-import '../connect/connect_push.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:image_picker/image_picker.dart';
@@ -3315,20 +3315,13 @@ class _SettingsHomeState extends State<_SettingsHome> {
   }
 }
 
-class _AccountTile extends StatefulWidget {
+class _AccountTile extends StatelessWidget {
   const _AccountTile({required this.auth});
 
   final ClerkAuthState auth;
 
-  @override
-  State<_AccountTile> createState() => _AccountTileState();
-}
-
-class _AccountTileState extends State<_AccountTile> {
-  bool _busy = false;
-
   String get _label {
-    final user = widget.auth.user;
+    final user = auth.user;
     if (user == null) return t.accountLabel;
     final email = user.emailAddresses?.where((item) => item.id == user.primaryEmailAddressId).firstOrNull;
     if (email != null) return email.emailAddress;
@@ -3337,65 +3330,49 @@ class _AccountTileState extends State<_AccountTile> {
     return user.username ?? t.accountLabel;
   }
 
-  Future<void> _signOut() async {
-    if (_busy) return;
-    final confirmed = await askConfirm(
-      context,
-      title: t.webSignOut,
-      body: t.accountSignOutBody,
-      cancelLabel: t.cancel,
-      confirmLabel: t.webSignOut,
-    );
-    if (confirmed != true || !mounted) return;
-    setState(() => _busy = true);
-    await detachPushForAccount(widget.auth);
-    try {
-      await widget.auth.signOut();
-    } catch (_) {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final initial = _label.characters.firstOrNull?.toUpperCase() ?? 'Y';
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: const ValueKey('settings-account'),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: gc.border),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 19,
-            backgroundColor: gc.accentSoft,
-            child: Text(initial, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.accent)),
+        onTap: () => showAccountActions(context, auth),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(_label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
-                Text(t.accountLabel,
-                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-              ],
-            ),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 19,
+                backgroundColor: gc.accentSoft,
+                child: Text(initial, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.accent)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
+                    Text(t.accountLabel,
+                        style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: gc.textTertiary),
+              const SizedBox(width: 4),
+            ],
           ),
-          TextButton(
-            key: const ValueKey('settings-sign-out'),
-            onPressed: _busy ? null : _signOut,
-            child: _busy
-                ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(t.webSignOut, style: TextStyle(color: gc.danger, fontWeight: FontWeight.w600)),
-          ),
-        ],
+        ),
       ),
     );
   }

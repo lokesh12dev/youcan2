@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../l10n/l10n.dart';
 import '../../../models/skin_video_candidate.dart';
 
 const _localMediaBase = 'http://127.0.0.1:8651';
@@ -133,7 +134,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Video lessons'),
+        title: Text(t.skinVideoLessons),
         actions: [
           if (_isLoopbackWeb)
             IconButton(
@@ -169,7 +170,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
                         if (!_localServer && _isLoopbackWeb) ...[
                           const SizedBox(height: 8),
                           Text(
-                            'Start scripts/serve_skin_review_media.py on port 8651 to review the originals locally.',
+                            t.skinVideoLocalReviewHint,
                             style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
                           ),
                         ],
@@ -179,7 +180,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
                           onChanged: (_) => setState(() {}),
                           textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
-                            hintText: 'Search titles, ingredients and notes',
+                            hintText: t.skinVideoSearchHint,
                             prefixIcon: const Icon(Icons.search),
                             suffixIcon: _search.text.isEmpty
                                 ? null
@@ -401,32 +402,32 @@ class _SkinVideoCandidateDetailScreenState extends State<SkinVideoCandidateDetai
                 children: [
                   const Icon(Icons.lock_outline_rounded),
                   const SizedBox(height: 10),
-                  Text('Member playback is not enabled for this source.', style: theme.textTheme.titleMedium),
+                  Text(t.skinVideoPlaybackDisabled, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 5),
-                  const Text(
-                    'Redistribution rights, editorial text and safety have not been approved. This record has no public video URL.',
+                  Text(
+                    t.skinVideoRightsNotApproved,
                   ),
                 ],
               ),
             ),
           const SizedBox(height: 20),
-          _DetailSection(title: 'What the source shows', body: item.description),
+          _DetailSection(title: t.skinVideoSourceShows, body: item.description),
           if (item.materialsObserved.isNotEmpty)
-            _DetailSection(title: 'Materials visible or named', body: item.materialsObserved),
+            _DetailSection(title: t.skinVideoMaterials, body: item.materialsObserved),
           if (item.quantityNote.isNotEmpty)
-            _DetailSection(title: 'Quantity and timing evidence', body: item.quantityNote),
+            _DetailSection(title: t.skinVideoQuantity, body: item.quantityNote),
           if (item.creatorClaimToReview.isNotEmpty)
-            _DetailSection(title: 'Creator claim · unverified', body: item.creatorClaimToReview),
+            _DetailSection(title: t.skinVideoCreatorClaim, body: item.creatorClaimToReview),
           if (item.editorialAction.isNotEmpty)
-            _DetailSection(title: 'Editorial and safety review', body: item.editorialAction),
+            _DetailSection(title: t.skinVideoEditorialReview, body: item.editorialAction),
           const SizedBox(height: 6),
           Text(
-            'Candidate chapter anchors',
+            t.skinVideoChapterAnchors,
             style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 5),
           Text(
-            'Sampled time ranges only. These cues are not verified lesson steps.',
+            t.skinVideoSampledRanges,
             style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
@@ -603,7 +604,7 @@ class _LocalSourcePlayerState extends State<_LocalSourcePlayer> {
           TextButton.icon(
             onPressed: _initialize,
             icon: const Icon(Icons.refresh),
-            label: const Text('Retry'),
+            label: Text(t.retry),
           ),
         ],
       );

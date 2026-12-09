@@ -18061,6 +18061,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to sign in'**
   String get goToSignIn;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @skinVideoLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Video lessons'**
+  String get skinVideoLessons;
+
+  /// No description provided for @skinVideoLocalReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scripts/serve_skin_review_media.py on port 8651 to review the originals locally.'**
+  String get skinVideoLocalReviewHint;
+
+  /// No description provided for @skinVideoSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search titles, ingredients and notes'**
+  String get skinVideoSearchHint;
+
+  /// No description provided for @skinVideoPlaybackDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Member playback is not enabled for this source.'**
+  String get skinVideoPlaybackDisabled;
+
+  /// No description provided for @skinVideoRightsNotApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Redistribution rights, editorial text and safety have not been approved. This record has no public video URL.'**
+  String get skinVideoRightsNotApproved;
+
+  /// No description provided for @skinVideoSourceShows.
+  ///
+  /// In en, this message translates to:
+  /// **'What the source shows'**
+  String get skinVideoSourceShows;
+
+  /// No description provided for @skinVideoMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials visible or named'**
+  String get skinVideoMaterials;
+
+  /// No description provided for @skinVideoQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity and timing evidence'**
+  String get skinVideoQuantity;
+
+  /// No description provided for @skinVideoCreatorClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator claim · unverified'**
+  String get skinVideoCreatorClaim;
+
+  /// No description provided for @skinVideoEditorialReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial and safety review'**
+  String get skinVideoEditorialReview;
+
+  /// No description provided for @skinVideoChapterAnchors.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate chapter anchors'**
+  String get skinVideoChapterAnchors;
+
+  /// No description provided for @skinVideoSampledRanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampled time ranges only. These cues are not verified lesson steps.'**
+  String get skinVideoSampledRanges;
+
+  /// No description provided for @skinExploreOriginalVideoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Original video library'**
+  String get skinExploreOriginalVideoLibrary;
+
+  /// No description provided for @skinExploreSourceLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'94 source lessons · member playback awaits review'**
+  String get skinExploreSourceLessons;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
