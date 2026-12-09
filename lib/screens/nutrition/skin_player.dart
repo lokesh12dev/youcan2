@@ -104,10 +104,7 @@ class SkinPlayerState extends State<SkinPlayer> with WidgetsBindingObserver {
       return;
     }
     final ms = value.position.inMilliseconds;
-    final cue = widget.lesson.chapters.lastWhere(
-      (c) => c.startMs <= ms,
-      orElse: () => widget.lesson.chapters.first,
-    );
+    final cue = widget.lesson.chapterAt(ms) ?? widget.lesson.chapters.first;
     if (_step != cue.index) {
       _step = cue.index;
       widget.onAction(cue.index);
