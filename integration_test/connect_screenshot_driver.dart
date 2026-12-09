@@ -28,16 +28,13 @@ Future<void> main() async {
     final connect = find.bySemanticsLabel('Connect');
     await driver.waitFor(connect, timeout: timeout);
     await capture('iphone17-home');
-    final email = Platform.environment['YOUCAN_TEST_CLERK_EMAIL'];
     final role = Platform.environment['YOUCAN_TEST_ROLE'] ?? 'client';
     final checkInTitle = Platform.environment['YOUCAN_TEST_CHECK_IN'];
     const checkInQuestion = 'How did your workouts feel this week?';
     const checkInAnswer = 'The test workout felt manageable.';
     final trainer = role == 'trainer';
-    final roleSwitch = find.text('As a trainer');
     final workspace = find.text(trainer ? 'Trainer workspace' : 'Personal trainer');
-    final clientSignIn = find.text('Client sign-in');
-    final trainerSignIn = find.text('Trainer sign-in');
+    final google = find.byValueKey('auth-google');
     await driver.tap(connect, timeout: timeout);
 
     Future<bool> isSignedIn() async {
@@ -48,42 +45,27 @@ Future<void> main() async {
           return true;
         } on DriverError {
           try {
-            await driver.waitFor(roleSwitch, timeout: const Duration(seconds: 1));
+            await driver.waitFor(google, timeout: const Duration(seconds: 1));
             return false;
           } on DriverError {
             // Clerk is still restoring the session.
           }
         }
       }
-      throw StateError('Neither the expected $role workspace nor the welcome screen opened.');
+      throw StateError('Neither the expected $role workspace nor the Google sign-in screen opened.');
     }
 
-    if (email != null) {
-      await driver.runUnsynchronized(() async {
-        if (!await isSignedIn()) {
-          if (trainer) await driver.tap(roleSwitch, timeout: timeout);
-          await capture('iphone17-$role-welcome');
-          final signIn = trainer ? trainerSignIn : clientSignIn;
-          await driver.scrollIntoView(signIn, timeout: timeout);
-          await driver.tap(signIn, timeout: timeout);
-          final identifier = find.byValueKey('connect-auth-email');
-          await driver.waitFor(identifier, timeout: timeout);
-          await capture('iphone17-$role-sign-in');
-          await driver.tap(identifier, timeout: timeout);
-          await driver.enterText(email, timeout: timeout);
-          final sendCode = find.text('Send verification code');
-          await driver.scrollIntoView(sendCode, timeout: timeout);
-          await driver.tap(sendCode, timeout: timeout);
-          final code = find.byValueKey('connect-auth-otp');
-          await driver.waitFor(code, timeout: timeout);
-          await driver.tap(code, timeout: timeout);
-          await driver.enterText('424242', timeout: timeout);
-          final verify = find.text('Verify and continue');
-          await driver.scrollIntoView(verify, timeout: timeout);
-          await driver.tap(verify, timeout: timeout);
-        }
-      });
-      final message = Platform.environment['YOUCAN_TEST_MESSAGE'];
+    if (!await isSignedIn()) {
+      await capture('iphone17-$role-welcome');
+      if (Platform.environment['YOUCAN_TEST_GOOGLE'] != '1') {
+        stdout.writeln('SIGN_IN_REQUIRED: Google-only welcome shown. Set YOUCAN_TEST_GOOGLE=1 to start OAuth.');
+        return;
+      }
+      await driver.tap(google, timeout: timeout);
+      stdout.writeln('OWNER_ACTION: complete Google account selection in the simulator browser.');
+      await driver.waitFor(workspace, timeout: const Duration(minutes: 10));
+    }
+    final message = Platform.environment['YOUCAN_TEST_MESSAGE'];
       await driver.runUnsynchronized(() async {
         await driver.waitFor(workspace, timeout: timeout);
         stdout.writeln('iOS: $role workspace opened.');
@@ -155,15 +137,14 @@ Future<void> main() async {
         final signOut = find.text('Sign out');
         await driver.scrollIntoView(signOut, timeout: timeout);
         await driver.tap(signOut, timeout: timeout);
-        await driver.waitFor(roleSwitch, timeout: timeout);
-        await driver.tap(find.byTooltip('Back'), timeout: timeout);
-        await driver.waitFor(connect, timeout: timeout);
+        await driver.waitFor(google, timeout: timeout);
+        await capture('iphone17-$role-signed-out');
       });
       if (role == 'outsider') {
         stdout.writeln('iOS: unapproved Clerk account opened an empty client workspace and signed out.');
         return;
       }
-      stdout.writeln('iOS: $role workspace, Clerk session restore, native message timeline and return to Home passed.');
+      stdout.writeln('iOS: $role workspace, session restore, native message timeline and sign-out passed.');
       if (message != null) {
         stdout.writeln(
           trainer
@@ -172,20 +153,6 @@ Future<void> main() async {
         );
       }
       return;
-    }
-    await driver.waitFor(roleSwitch, timeout: timeout);
-    await capture('iphone17-connect-welcome');
-    await driver.tap(roleSwitch, timeout: timeout);
-    await driver.waitFor(
-      find.text('The trainer workspace opens after your professional access is approved.'),
-      timeout: timeout,
-    );
-    await capture('iphone17-trainer-preference');
-    final backToTraining = find.text('Back to my training');
-    await driver.scrollIntoView(backToTraining, timeout: timeout);
-    await driver.tap(backToTraining, timeout: timeout);
-    await driver.waitFor(connect, timeout: timeout);
-    stdout.writeln('iOS: Primary navigation → Connect welcome → trainer preference → return to training passed.');
   } on DriverError {
     await capture('iphone17-driver-failure');
     rethrow;

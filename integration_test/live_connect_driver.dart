@@ -39,7 +39,7 @@ Future<void> main() async {
     await capture('connect-shared-session');
 
     final shown = <String>[];
-    for (final label in ['Client sign-in', 'Trainer sign-in', 'Verify your session to open Connect']) {
+    for (final label in ['Continue with Google', 'Verify your session to open Connect']) {
       if (await appears(label)) shown.add(label);
     }
     if (shown.isNotEmpty) throw StateError('SECOND_LOGIN_SHOWN: ${shown.join(', ')}');
