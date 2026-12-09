@@ -92,3 +92,11 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Vercel verification: `youcan2.vercel.app` (HTTP 200) serves production deployment `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG`, Ready but created 2026-12-08 23:03 IST; the latest Preview is `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` from 2026-12-09 15:25 IST. No production promotion was performed (owner authorization required).
 - Exact next action: repair web Google authentication (supported Clerk browser integration or approved production-instance configuration) and verify reload persistence at `http://localhost:8650`; fall back to the two-account trainer-availability UI run if Clerk access is unavailable.
 - Blockers: Clerk dashboard/browser integration; owner's interactive Google account selection; content rights and approved editorial assets.
+
+### 2026-12-09 — Web Clerk JS adapter: real Google handshake verified at localhost:8650
+- Changes: `lib/auth/clerk_web_auth.dart`, `clerk_web_auth_stub.dart`, `clerk_web_auth_web.dart` (new); `lib/auth/auth_welcome.dart`, `web_redirect_web.dart`, `youcan_auth.dart`.
+- Discovery: the `@latest` clerk-js UMD bundle no longer exposes `window.Clerk`; the ES module build does (`new Clerk(pk)` + `await load()`). The current `SignIn` resource has no `sso()`; the supported call is `client.signIn.authenticateWithRedirect({ strategy, redirectUrl, redirectUrlComplete })`. `handleRedirectCallback()` exists on the instance.
+- Verification: `flutter analyze --no-pub` clean; focused auth 30 passed. Browser at `http://localhost:8650` (profile web build, `--no-web-resources-cdn` so CanvasKit is local): welcome screen renders with zero console errors; "Continue with Google" navigates to `accounts.google.com/signin/oauth` for the Clerk instance's Google client. Callback completion needs the owner's Google account selection.
+- Bugs: AUTH-B04 downgraded to PARTIAL with handshake evidence; AUTH-B05 design documented (clerk-js cookies + credentialed FAPI refresh); AUTH-B06 web handshake verified.
+- Exact next action: with the owner present, finish the Google consent, then verify session, reload persistence, logout, account switching and Connect; mirror on iOS Simulator.
+- Blockers: owner's interactive Google account selection; Clerk production instance for pk_live deployment.

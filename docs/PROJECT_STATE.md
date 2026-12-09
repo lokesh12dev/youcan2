@@ -14,8 +14,8 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 | Code checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
 | Previous checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
 | Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Branch tip | `3559d03` — docs/checkpoint update after the Google-only commit |
-| Working tree | Clean at `3559d03`; this session's V18 continuation edits (spec archive, editorial-imagery requirement, search-detail fix) are uncommitted until the next commit. |
+| Branch tip | `bbb0560` before the web-adapter commit; confirm with `git log -1` |
+| Working tree | Web Clerk JS adapter work (this session) is uncommitted until the next commit; confirm with `git status`. |
 | Live web | https://youcan2.vercel.app/ returns HTTP 200 (verified 2026-12-09). Latest deployed revision not re-confirmed. |
 
 ## What works (verified)
@@ -29,17 +29,18 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 - Skin & Nutrition member shell: Explore categories, search, filters, written/guided lessons, routine checklist, recipe portion → diary → Undo, saved/history, privacy scoping. Member catalog is intentionally approval-gated.
 - Design system: bundled Inter 4.1, graphite/warm-peach palette, responsive layouts.
 - **V18 Google-only public authentication**: Single "Continue with Google" button for new/returning users and trainers; phone/SMS/email/OTP/password/country selector/registration removed from public experience; Apple reserved behind `YOUCAN_ENABLE_APPLE_SIGN_IN`.
+- **Web Clerk JS adapter (this session)**: `lib/auth/clerk_web_auth*.dart` loads clerk-js 6.50.1 as a pinned ES module, constructs `new Clerk(pk)` + `load()`, starts Google OAuth with `client.signIn.authenticateWithRedirect`, and processes returns with `handleRedirectCallback()`; the Dart SDK then `refreshClient()`s the cookie-authenticated client. Runtime-verified in the browser at `http://localhost:8650` (profile web build): welcome screen renders with zero console errors and "Continue with Google" navigates to `accounts.google.com/signin/oauth` for the Clerk instance's Google client. Final session completion awaits the owner's Google account selection.
 - Current verification (this checkpoint):
   - `flutter analyze --no-pub`: **No issues found** (after removing an unused driver variable).
   - Full Flutter suite: **1,409 passed, 3 skipped (optional fixtures absent), 0 failed** — independently re-run at `3559d03` in `build/acceptance-flutter-v18-head.log`; earlier Google-only run in `build/acceptance-flutter-google-only.log`.
-  - Focused auth suite: **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`).
+  - Focused auth suite: **30 passed** (`auth_gate_test.dart`, `oauth_callbacks_test.dart`) after the web-adapter changes.
   - Skin search → ingredient detail regression: **passing** (`skin_nutrition_test.dart`, SKIN-B07).
-  - Web release build: **success at `792766f`** — `build/web-release-google-only.log` (not re-run this session).
+  - Web build: **success** (dart2js, `--no-web-resources-cdn` so CanvasKit is local); browser runtime check of the welcome screen and Google redirect as above.
 
 ## Unverified functionality (implemented but not proven end-to-end)
 
-- Google OAuth interactive account selection on iOS and web.
-- Web sign-in in a real browser (blocked by Clerk's development browser check).
+- Google OAuth interactive account selection on iOS and web (web handshake now verified to Google consent; final return needs the owner).
+- Web sign-in completion and reload persistence in a real browser (clerk-js callback → Dart `refreshClient` path implemented; needs a completed Google sign-in to prove).
 - Structured trainer availability editor and the client slot picker (API-tested, UI run pending).
 - Full invitation/share/revocation UI.
 - Live microphone voice capture, waveform from a real recording, per-format save to device.
@@ -118,6 +119,6 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 
 ## Exact next implementation task
 
-**Repair web Google authentication**: implement a supported Clerk browser integration (or an approved production-instance configuration) that removes `dev_browser_unauthenticated`, persists the session across reload and completes the OAuth redirect exactly once; verify at `http://localhost:8650` serving the compiled web build. Native iOS Google return still requires the owner's interactive account selection.
+**Complete and verify the web Google sign-in return**: the handshake from `http://localhost:8650` to Google is runtime-verified; the owner must select the Google account so the callback (`__clerk_handshake` / `rotating_token_nonce`) lands on the app. Then verify: session appears without a second sign-in, reload keeps the session (Clerk cookie + Dart `refreshClient`), logout clears it, account switching works, and Connect opens without re-authentication. Mirror the same acceptance on iOS Simulator.
 
-If Clerk/browser access blocks that work, fall back to the next unblocked task: **two-account iOS Simulator acceptance of structured trainer availability and consultation booking** (trainer weekly windows/blocked dates → client sees real slots → booking → conflict/out-of-window rejection), then the full invitation/share UI run.
+If the owner is unavailable, continue with: **two-account iOS Simulator acceptance of structured trainer availability and consultation booking** (trainer weekly windows/blocked dates → client sees real slots → booking → conflict/out-of-window rejection), then the full invitation/share UI run.

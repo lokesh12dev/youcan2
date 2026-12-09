@@ -5,10 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../connect/connect_api.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'auth_style.dart';
-import 'web_redirect.dart';
+import 'clerk_web_auth.dart';
 import 'youcan_auth.dart';
 import 'oauth_callbacks.dart';
 
@@ -79,14 +80,10 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
       context,
       () async {
         if (kIsWeb) {
-          await _auth.oauthSignIn(strategy: strategy, redirect: Uri.base);
-          final url = _auth.signIn?.firstFactorVerification?.externalVerificationRedirectUrl;
-          if (url == null) {
-            throw clerk.ClerkError.clientAppError(
-              message: 'The sign-in provider did not return a destination. Try again.',
-            );
-          }
-          redirectTo(url);
+          // Use the Clerk JS SDK redirect flow on web: it performs the
+          // dev-browser handshake and returns through this origin.
+          final clerkWebAuth = await getClerkWebAuth(clerkPublishableKey);
+          await clerkWebAuth.startGoogleSignIn();
           return;
         }
         await _auth.ssoSignIn(

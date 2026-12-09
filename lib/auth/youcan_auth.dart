@@ -19,6 +19,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'auth_style.dart';
 import 'auth_welcome.dart';
+import 'clerk_web_auth.dart';
 import 'http_client.dart';
 import 'oauth_callbacks.dart';
 import 'session_validity.dart';
@@ -350,6 +351,11 @@ class AuthGateState extends State<AuthGate> {
       if (mounted && _loading) setState(() => _slow = true);
     });
     try {
+      // Initialize Clerk JS SDK on web for proper OAuth and session persistence
+      if (kIsWeb) {
+        await getClerkWebAuth(clerkPublishableKey);
+      }
+
       final auth =
           await (widget.authFactory?.call() ??
               ClerkAuthState.create(
@@ -403,6 +409,7 @@ class AuthGateState extends State<AuthGate> {
   }
 
   /// Web OAuth returns to this page with a Clerk handshake/token parameter.
+  /// Uses Clerk JS SDK's handleRedirectCallback() for proper callback processing.
   Future<void> _completeWebRedirect(ClerkAuthState auth) async {
     final uri = Uri.base;
     final callback =
@@ -410,7 +417,19 @@ class AuthGateState extends State<AuthGate> {
         uri.queryParameters.containsKey('__clerk_handshake') ||
         uri.queryParameters.containsKey('__clerk_status');
     if (!callback) return;
-    await handleDeepLink(uri);
+
+    // Use Clerk JS SDK to process the OAuth callback. It establishes the
+    // session and the client cookie that the Dart SDK's credentialed web
+    // requests authenticate with.
+    final clerkWebAuth = await getClerkWebAuth(clerkPublishableKey);
+    final handled = await clerkWebAuth.handleRedirectCallback();
+
+    // Pull the now-authenticated client into the Dart SDK so the gate can
+    // observe the signed-in user without a second browser handshake.
+    if (handled && !auth.isSignedIn) {
+      await auth.refreshClient();
+      await auth.transfer();
+    }
   }
 
   Future<void> _resetCredentials() async {
