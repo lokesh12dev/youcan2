@@ -12,7 +12,8 @@ Snapshot: **2026-12-09** (branch checkpoint). This is the fast-recovery view; de
 | Code checkpoint | `6df086d` — `fix(auth): serialize OAuth callbacks and invalidate expired sessions` |
 | Previous checkpoint | `41055fb` — `fix(auth): remove the OAuth callback race and rebuild the welcome experience` |
 | Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Working tree | Clean after the documentation commit; no uncommitted owner work is being discarded. |
+| Branch tip (docs) | `d8ca53f` — continuity documents + concurrent-agent safety rule |
+| Working tree | This session's files are committed and pushed. At handover, uncommitted V18 "Google-only authentication" work from another concurrent agent was present; it is preserved, not discarded. See `docs/AGENT_HANDOVER.md` §"Concurrent work observed". |
 | Live web | https://youcan2.vercel.app/ returns HTTP 200 (verified 2026-12-09). Latest deployed revision not re-confirmed. |
 
 ## What works (verified)
