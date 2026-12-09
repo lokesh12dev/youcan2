@@ -31,12 +31,22 @@ class SkinExploreScreen extends StatefulWidget {
 }
 
 class _SkinExploreScreenState extends State<SkinExploreScreen> {
+  static const _editorialImageAssets = [
+    'assets/skin/editorial/daily-routines.jpg',
+    'assets/skin/editorial/food-recipes.jpg',
+    'assets/skin/editorial/glow-drinks.jpg',
+    'assets/skin/editorial/diet-plans.jpg',
+    'assets/skin/editorial/homemade-masks.jpg',
+    'assets/skin/editorial/ingredients.jpg',
+  ];
+
   final SkinCatalog _catalog = SkinCatalog.instance;
   final SkinState _skinState = SkinState.instance;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   SearchResultSet? _searchResults;
   bool _filtersOpen = false;
+  bool _editorialImagesPrefetched = false;
   final _exclusions = <String>{};
   ContentRoute? _route;
 
@@ -44,6 +54,16 @@ class _SkinExploreScreenState extends State<SkinExploreScreen> {
   void initState() {
     super.initState();
     _skinState.addListener(_onSkinChanged);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_editorialImagesPrefetched) return;
+    _editorialImagesPrefetched = true;
+    for (final asset in _editorialImageAssets) {
+      precacheImage(AssetImage(asset), context, onError: (_, _) {});
+    }
   }
 
   @override
