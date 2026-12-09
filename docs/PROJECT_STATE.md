@@ -81,6 +81,8 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 
 **VERIFIED for the core native path** on two simulators: direct messages, replies, edits, reactions, pins, read receipts, sync while open, and outbox across app termination/service outage. Remaining: live push, WhatsApp delivery/inbox merge, native E2E encryption, live voice attachments on a real microphone.
 
+**V18 trainer/Connect worktree audit (2026-12-09):** reviewed outbox persistence, optimistic-message de-duplication (`client_id`), retry/failure handling and realtime reconciliation in `connect_session.dart`/`connect_thread.dart`; no new provable defect was found, and the existing outbox tests pass in the 1,415-test suite. Real-time send/receive, replies, edits, reactions, receipts, offline recovery, voice notes, photos, video/documents and audio/video consultations still require the interactive simulator run, which is blocked by the authentication integration.
+
 ## Original video availability
 
 **BLOCKED for publication.** The owner-only inventory has 94 original MP4s (537,474,203 bytes) across 8 categories, all hash-matched locally. Rights are unverified for all 94 and 34 have additional technique/claim holds. **Approved for members: 0.** No Vercel Blob/media store is configured. The public GitHub repo and static web output are not media storage. The private editorial review page is owner-only and outside the app tree.
