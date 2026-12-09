@@ -32,6 +32,15 @@ class ConnectWorkspace extends StatefulWidget {
   final ValueChanged<bool> onAccountChange;
   final VoidCallback? onExit;
 
+  /// Landing tab after a first-time profile save.
+  ///
+  /// Trainer views are Today, Clients, Connect, Schedule, Profile; client views
+  /// are My trainer, Connect, Schedule, Profile. A pending trainer applicant is
+  /// still a client, so they land on Profile to see their review status.
+  @visibleForTesting
+  static int tabAfterProfile({required bool trainer, required String preference}) =>
+      trainer ? 4 : (preference == 'trainer' ? 3 : 0);
+
   @override
   State<ConnectWorkspace> createState() => _ConnectWorkspaceState();
 }
@@ -202,7 +211,12 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
             preference: widget.preference,
             onLogout: _logout,
             onSwitch: () => _logout(switchAccount: true),
-            onCreated: () => setState(() => _tab = widget.preference == 'trainer' ? 3 : 0),
+            onCreated: () => setState(
+              () => _tab = ConnectWorkspace.tabAfterProfile(
+                trainer: _session.trainer,
+                preference: widget.preference,
+              ),
+            ),
             push: _push,
           ),
         );

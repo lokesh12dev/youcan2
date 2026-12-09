@@ -76,9 +76,13 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 
 **PARTIAL.** Verified in development UI: trainer approval gate, Clients workspace, workout delivery, check-in, meal plan, consultation confirmation and Schedule. Structured availability is implemented and PostgreSQL-tested; the trainer editor and client slot picker still need a two-account interactive run. Invitation/share UI is API-only. Push and live WhatsApp are blocked.
 
+**V18 trainer/Connect continuation (worktree `codex/trainer-connect-v18`, 2026-12-09):** The T01–T30 matrix is archived at `docs/specifications/TRAINER_ACCEPTANCE_T01_T30.md`. Static audit confirmed the Connect server enforces authentication on all `/v1` routes and `requireTrainer` on trainer-only endpoints (`/trainer`, `/invitations` management, work dashboard). Real server suites were executed against the development PostgreSQL database: **connect.test.ts** (three identities: realtime, durable history, idempotency, receipts, media, coaching, revocation), **availability.test.ts** (structured availability → bookable slots → server-side booking limits), **account_deletion.test.ts** and **retention.test.ts** — all passing. The Connect service is healthy at `127.0.0.1:4175`. Fixed the stale post-profile trainer tab (CON-B08, 5 regression tests) and corrected the Connect drivers to resolve root authentication before opening Connect and to detect the actual role (CON-B09, analyzed). Interactive T01–T30 UI journeys remain **BLOCKED**: no restored session is available in this worktree, and Google sign-in needs owner account selection on a simulator not owned by the auth agent. Per-journey status is in `docs/ACCEPTANCE_TESTS.md`.
+
 ## Messaging acceptance
 
 **VERIFIED for the core native path** on two simulators: direct messages, replies, edits, reactions, pins, read receipts, sync while open, and outbox across app termination/service outage. Remaining: live push, WhatsApp delivery/inbox merge, native E2E encryption, live voice attachments on a real microphone.
+
+**V18 trainer/Connect worktree audit (2026-12-09):** reviewed outbox persistence, optimistic-message de-duplication (`client_id`), retry/failure handling and realtime reconciliation in `connect_session.dart`/`connect_thread.dart`; no new provable defect was found, and the existing outbox tests pass in the 1,415-test suite. Real-time send/receive, replies, edits, reactions, receipts, offline recovery, voice notes, photos, video/documents and audio/video consultations still require the interactive simulator run, which is blocked by the authentication integration.
 
 ## Original video availability
 

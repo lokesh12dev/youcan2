@@ -30,6 +30,8 @@ Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTI
 | CON-B05 | Medium | WhatsApp delivery and in-app WhatsApp inbox merge. | **BLOCKED / NOT IMPLEMENTED** | OpenWA adapter verified locally; live handset/webhook missing; inbox merge is not implemented. |
 | CON-B06 | Medium | Connect messages are server-readable; native E2E encryption is absent. | **NOT IMPLEMENTED** | Product/security decision required before implementation. |
 | CON-B07 | Medium | LiveKit physical-device camera/microphone and network transitions unverified. | **OPEN / HARDWARE-BLOCKED** | Simulator call setup/history verified; test on physical devices. |
+| CON-B08 | Medium | After first-time profile setup an approved trainer was sent to tab index 3, which is now Schedule instead of Profile (stale index after Schedule was inserted). | **FIXED / AUTOMATED** | `ConnectWorkspace.tabAfterProfile` resolves by actual role: trainer → Profile (4), pending applicant → Profile (3), client → My trainer (0). `test/connect_navigation_test.dart` covers all cases. iOS runtime check pending. |
+| CON-B09 | Medium | Connect acceptance drivers still referenced the removed OTP/role-switch UI (`connect-auth-email`, `connect-auth-otp`, `As a trainer`, `Client/Trainer sign-in`), so they could not run under Google-only authentication. | **FIXED / ANALYZED; RUN BLOCKED** | `connect_screenshot_driver.dart` now detects the Google-only welcome, optionally starts OAuth (`YOUCAN_TEST_GOOGLE=1`) and waits for owner completion; `live_connect_driver.dart` checks the current second-login labels. `flutter analyze` clean. Execution needs a Clerk publishable key and owner Google sign-in. |
 
 ## Skin & Nutrition
 
