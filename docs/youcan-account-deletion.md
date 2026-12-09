@@ -38,8 +38,10 @@ No message content, photo, attachment, name or device token is retained.
 1. Approve or change the 24-month audit/appointment retention.
 2. Approve whether coaching records should be retained longer for professional or
    legal reasons in any jurisdiction YouCan operates in.
-3. Add an automated purge job if a fixed retention period is required; the current
-   code does not purge retained metadata automatically.
+3. Approve and schedule the retention purge. `npm run purge` is a dry run that reports
+   expired audit, push-delivery, external-event, appointment and call rows;
+   `YOUCAN_RETENTION_DAYS=730 npm run purge -- --apply` deletes them. Nothing purges
+   automatically until this is scheduled with the approved period.
 4. Confirm the production Clerk instance allows self-deletion ("Delete self").
 5. Test with isolated production-like accounts before enabling in production.
 
@@ -49,4 +51,6 @@ No message content, photo, attachment, name or device token is retained.
 - It verifies rejected confirmation, personal-content erasure, attachment file removal,
   relationship termination, preservation of the counterpart's message, and loss of access
   for the deleted token.
+- Retention purge test: `connect-server/test/retention.test.ts` verifies dry-run behavior,
+  deletion of expired audit rows and preservation of current rows.
 - The Clerk identity deletion itself cannot be exercised here without a live Clerk instance.
