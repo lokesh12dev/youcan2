@@ -31,3 +31,4 @@ A machine-wide search of the owner's Desktop, Downloads, Documents and recovery 
 1. Read the specification for the version being implemented.
 2. Cross-check `docs/PRODUCT_REQUIREMENTS.md` for the current status of each requirement.
 3. If the spec is missing or partial, do not guess the missing scope. Record the gap in `docs/PROJECT_STATE.md` and ask the owner.
+- [WELLNESS_PRODUCT_SPEC.md](WELLNESS_PRODUCT_SPEC.md) - V19 owner specification (2026-12-09): real local video playback, individual lessons, Recipe Studio, Personal Skin Coach, category interfaces, isolated Trainer demo. Authoritative for the wellness surfaces.

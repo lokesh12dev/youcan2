@@ -514,11 +514,15 @@ class AuthGateState extends State<AuthGate> {
       );
     }
     if (!youcanAuthConfigured) {
-      if (kReleaseMode) return const _AuthConfigurationScreen();
-      // Development and widget tests have no Clerk instance; the rest of the
-      // app remains usable for local, offline features.
-      widget.onAccessChanged?.call(true);
-      return widget.child;
+      // Owner decision (V19): a build with NO Clerk key at all is a
+      // local-only app and runs its local surfaces even in release. A key
+      // that is present but invalid (malformed, or a test key in release)
+      // still refuses, so a typo can never silently drop authentication.
+      if (clerkPublishableKey.isEmpty) {
+        widget.onAccessChanged?.call(true);
+        return widget.child;
+      }
+      return const _AuthConfigurationScreen();
     }
     if (_offline) {
       widget.onAccessChanged?.call(true);

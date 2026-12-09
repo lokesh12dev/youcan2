@@ -130,3 +130,11 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Verification: `flutter analyze --no-pub` clean; motion suite **15 passed**; i18n **29 passed**; settings **15 passed**; full suite **1,432 passed / 3 skipped / 0 failed** (`build/acceptance-flutter-motion.log`); web runtime at `http://localhost:8650`: Settings shows Motion → lab renders every section with **zero console errors**; iPhone 18 Pro simulator run available.
 - Not verified: per-effect visual polish judgement on a physical device; iOS run of the motion build re-launched but not re-checked interactively.
 - Exact next action: owner reviews Settings → Motion → Motion lab and names any effect to tune; then continue the remaining V18 audit items.
+
+### 2026-12-09 - V19 spec received: local video playback and Trainer demo verified
+- Specification archived verbatim at `docs/specifications/WELLNESS_PRODUCT_SPEC.md` and referenced from `AGENTS.md`.
+- Local media server: `python3 scripts/serve_skin_review_media.py --audit ~/YouCan-recovery/skin-editorial-review.html --media-root "~/Desktop/ skincare and recipe " --port 8651` (audit holds the authoritative V-ID mapping and file sizes). Verified: `/health` 94 records, Range request 206, poster JPEG.
+- App (web build at localhost:8650): video library detects the server and plays; `V003` readyState 4, duration 45.7 s, position advancing. Trainer Demo opened via `YOUCAN_DEV_BYPASS_AUTH=true`: five destinations and interactive clients/messages.
+- `youcan_auth.dart`: no-key release builds now run the local app (owner V19 decision); invalid or test keys in release still show the configuration screen.
+- Verification: `flutter analyze --no-pub` clean; focused auth/motion suite 45 passed.
+- Next: category-wise browsing polish, individual lesson completion, Recipe Studio, Personal Skin Coach, trainer messaging depth - per the spec's implementation order.
