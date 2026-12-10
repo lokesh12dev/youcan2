@@ -4,7 +4,7 @@ Status reflects the evidence obtained, including requirements that are gated by 
 
 | Requirement | Implementation | Runtime evidence | Test evidence | Status |
 |---|---|---|---|---|
-| Recovery, private checkpoint, scanner retained | `~/YouCan-recovery/checkpoint.py`; `food_scanner.dart`, `scanner.dart` | Source restored in a fresh clone | SHA comparison and checksum manifest | VERIFIED |
+| Recovery, private checkpoint, scanner retained | `~/YouCan-recovery/checkpoint.py`; `food_scanner.dart`, `scanner.dart` | Source restored in a fresh copy | SHA comparison and checksum manifest | VERIFIED |
 | Source reconciliation and separation of alternate edits | `scripts/validate_skin_sources.py` | Offline command on actual source files | Hash and catalog report for all 110 assets | VERIFIED |
 | Home Tools / Nutrition phone and desktop | `tools_screen.dart`, `nutrition_screen.dart`, `skin_hub.dart` | Simulator Tools route with Nutrition disabled | Hub widget route coverage; source entry paths | PARTIAL |
 | Preserve date, scroll, query/filter and workout | Pushed routes, in-place diary entry sheet and `IndexedStack` | Device coverage incomplete | Widget routes and diary handoff; no combined active-workout test | PARTIAL |
