@@ -11,13 +11,14 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 | Authorized repository | `lokesh12dev/youcan2` |
 | Local checkout | `/Users/m.lokesh/newyoucan1/YouCan` |
 | Branch | `codex/skin-video-library-local-review` |
-| Code checkpoint | `b1c53d1` — `chore(deploy): never upload env files to Vercel source` |
+| Code checkpoint | `323f7a5` — `feat(skin): V20 video-first Skin & Nutrition relaunch` |
+| Previous checkpoint | `f0a1014` — `docs: record public video library launch and live evidence` |
 | Previous checkpoint | `7c3ec0c` — `feat(skin): publish all 94 video lessons with hosted media` |
 | V18 auth checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
 | Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Branch tip | `b1c53d1`; remote confirmed equal to local after push |
-| Working tree | Clean at the `b1c53d1` checkpoint; confirm with `git status`. |
-| Live web | https://youcan2.vercel.app/ serves production `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (Ready 2026-12-10 00:12 IST) with the 94 published lessons (verified in browser). |
+| Branch tip | `323f7a5`; remote confirmed equal to local after push |
+| Working tree | Docs update after `323f7a5`; confirm with `git status`. |
+| Live web | https://youcan2.vercel.app/ serves production `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (Ready 2026-12-10 11:02 IST) with the V20 video-first Skin & Nutrition landing (verified in browser). |
 
 ## What works (verified)
 
@@ -116,9 +117,10 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 
 ## Deployment status
 
-- **Production** `https://youcan2.vercel.app` serves deployment `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (`youcan2-924l3ybos-lokesh-online.vercel.app`, target `production`, **Ready**), built from branch tip `b1c53d1` on 2026-12-10; build duration 6m 7s. Alias verified with `curl -sI` (HTTP 200) and in the browser.
-- **Runtime proof for the public video launch:** Explore shows `94 video lessons · free to watch`; the library rendered 35 real Blob posters on the first screen; `V003` loaded `clips/V003.mp4` (readyState 4, duration 45.7 s) and played past 0:03 with no login. Evidence: `build/evidence/public-video-V003.jpeg` and `build/vercel-public-videos.log`.
-- **History:** production previously served `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG` (2026-12-08, without V18 or video publication). The 2026-12-09 preview `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` is superseded.
+- **Production** `https://youcan2.vercel.app` serves deployment `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (`youcan2-6cqckp5yr-lokesh-online.vercel.app`, target `production`, **Ready** 2026-12-10 11:02 IST), built from branch tip `323f7a5` (V20). The live V20 landing was opened in the browser: editorial hero, `THE COLLECTIONS`, eight photographic category banners and `94 demonstrations`; opening a lesson shows the integrated player and detail sections.
+- **Previous production:** `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (`youcan2-924l3ybos-lokesh-online.vercel.app`) served the public 94-clip library from `b1c53d1`; it is superseded by the V20 deployment. The 2026-12-09 preview `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` and the 2026-12-08 production `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG` are also superseded.
+- **Runtime proof for the public video launch:** the pre-V20 library showed `94 video lessons · free to watch`; 35 real Blob posters rendered on the first screen; `V003` loaded `clips/V003.mp4` (readyState 4, duration 45.7 s) and played past 0:03 with no login. Evidence: `build/evidence/public-video-V003.jpeg` and `build/vercel-public-videos.log`.
+- **V20 runtime proof:** home and lesson checked in the live production browser; the deployed DOM contains no `127.0.0.1`/`localhost:8651`; local evidence for responsive widths and `currentTime` playback is under `build/evidence/v20/`.
 - **Not deployed by this project:** the Connect API/PostgreSQL backend; Connect production configuration remains owner-side.
 - iOS distribution: **blocked** by signing certificates/profiles and App Store configuration.
 

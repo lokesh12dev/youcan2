@@ -1,6 +1,6 @@
 # YouCan agent handover
 
-Last updated: 2026-12-10, public 94-clip Skin & Nutrition video library deployed.
+Last updated: 2026-12-10, V20 video-first Skin & Nutrition relaunch deployed.
 
 **Read order:** `AGENTS.md` → `docs/PROJECT_STATE.md` → this file → `docs/PRODUCT_REQUIREMENTS.md` → the relevant detailed report.
 
@@ -8,11 +8,12 @@ Last updated: 2026-12-10, public 94-clip Skin & Nutrition video library deployed
 
 - Repository: `lokesh12dev/youcan2`, local `/Users/m.lokesh/newyoucan1/YouCan`.
 - Branch: `codex/skin-video-library-local-review`; PR #1 open against `main`.
-- Code checkpoint: **`b1c53d1`** (`chore(deploy): never upload env files to Vercel source`).
+- Code checkpoint: **`323f7a5`** (`feat(skin): V20 video-first Skin & Nutrition relaunch`).
+- Previous checkpoint: `f0a1014` (`docs: record public video library launch and live evidence`).
 - Video publication: `7c3ec0c` (`feat(skin): publish all 94 video lessons with hosted media`).
 - V18 auth checkpoint: `792766f` (`feat(auth): V18 Google-only public authentication`).
-- Working tree: docs-only update after `b1c53d1`; confirm with `git status` before editing.
-- Production: `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH`, Ready, aliased to `https://youcan2.vercel.app`.
+- Working tree: docs-only update after `323f7a5`; confirm with `git status` before editing.
+- Production: `dpl_6XULr5v2YYZHZNqbectWohrYU6t4`, Ready, aliased to `https://youcan2.vercel.app`.
 
 ## What changed in this checkpoint (V18 Google-only)
 
@@ -53,7 +54,7 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 
 ## Exact next action
 
-**Implement the supported Clerk JS web adapter** (`SignIn.sso` + `handleRedirectCallback` or legacy API for the pinned SDK) for `dev_browser_unauthenticated` and reload persistence, then verify web sign-in at `http://localhost:8650` serving compiled `build/web`. In parallel, wait for owner to complete Google account selection on iOS Simulator, then verify dashboard entry, reload/restart, logout + delayed callback, account switching, and Connect access without second sign-in.
+**V20 follow-ups:** run the V20 home → collection → lesson journey on the iOS Simulator (never Android emulator), then localize the video surfaces and remove the SKIN-B10 exemption. Keep the owner-gated Clerk work in `docs/PROJECT_STATE.md` separate: finish Google web sign-in return/persistence only with the owner present.
 
 ## Rules for the next agent
 
@@ -170,5 +171,6 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Bugs fixed: SKIN-B11. Landing defects covered: V20-02…V20-06, V20-08, V20-09, V20-25.
 - Bugs remaining: SKIN-B10 (English-only video surfaces; exemption now lists the three V20 files), SKIN-B01…B06, GAP-01…03.
 - Not verified: V20 UI on the iOS Simulator; per-video rights provenance or chapter-cue accuracy (the owner-confirmed permission basis is unchanged); individual lesson content beyond the sampled cues.
-- Commit: the V20 relaunch commit on `codex/skin-video-library-local-review` (see the current checkpoint). PR: #1.
+- Commit: `323f7a5` on `codex/skin-video-library-local-review`. PR: #1.
+- Deployment: `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (`youcan2-6cqckp5yr-lokesh-online.vercel.app`), production, Ready, aliased to `https://youcan2.vercel.app`; the live V20 landing and lesson were opened in the browser.
 
