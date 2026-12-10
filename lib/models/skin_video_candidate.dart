@@ -93,7 +93,12 @@ class SkinVideoCandidate {
   );
 
   static Future<List<SkinVideoCandidate>> loadAll() async {
-    final raw = await rootBundle.loadString('assets/skin/video_candidates.json');
+    // Decode the bundle bytes directly instead of rootBundle.loadString: the
+    // 200 KB record exceeds loadString's 50 KB threshold, which would offload
+    // UTF-8 decoding to an isolate. Keeping it inline makes the load complete
+    // deterministically in tests and during web startup.
+    final data = await rootBundle.load('assets/skin/video_candidates.json');
+    final raw = utf8.decode(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
     final values = jsonDecode(raw) as List<dynamic>;
     return [for (final value in values) SkinVideoCandidate.fromJson(value as Map<String, dynamic>)];
   }

@@ -309,7 +309,13 @@ void main() {
     // SKIN-B10: the public video library and its 94 source records ship in
     // English only for this launch. Localizing the catalog is a separate
     // content task; no other screen is exempt.
-    const englishOnlyForLaunch = {'skin_video_library.dart'};
+    // V20: the video-first landing and its editorial configuration are also
+    // English-only content surfaces for this relaunch.
+    const englishOnlyForLaunch = {
+      'skin_video_library.dart',
+      'skin_video_home.dart',
+      'skin_video_editorial.dart',
+    };
 
     final offenders = <String>[];
 

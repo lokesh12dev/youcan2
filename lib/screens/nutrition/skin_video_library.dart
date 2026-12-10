@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,20 +7,8 @@ import 'package:video_player/video_player.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../models/skin_video_candidate.dart';
+import '../../../services/skin_video_media.dart';
 import '../../../theme/app_colors.dart';
-
-const _localMediaBase = 'http://127.0.0.1:8651';
-
-/// Authorized hosted origin for published member lessons. Configured at build
-/// time; individual clips are only playable when their record carries a
-/// cleared [SkinVideoCandidate.publicVideoUrl].
-const _hostedMediaBase = String.fromEnvironment('YOUCAN_SKIN_VIDEO_BASE');
-bool get _hostedConfigured => _hostedMediaBase.isNotEmpty;
-const _savedKey = 'skin_video_candidates_saved_v1';
-const _resumeKey = 'skin_video_candidates_resume_v1';
-const _recentKey = 'skin_video_candidates_recent_v1';
-
-bool get _isLoopbackWeb => kIsWeb && const {'127.0.0.1', 'localhost'}.contains(Uri.base.host);
 
 /// Display order of the source collections. Only collections that actually
 /// have clips are shown; no category counts are invented.
@@ -99,12 +86,16 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
       final candidates = results[0] as List<SkinVideoCandidate>;
       final preferences = results[1] as SharedPreferences;
       var serverReady = false;
-      if (_isLoopbackWeb && !_hostedConfigured) {
+      if (skinIsLoopbackWeb && !skinHostedConfigured) {
         try {
-          final response = await http.get(Uri.parse('$_localMediaBase/health')).timeout(const Duration(seconds: 2));
+          final response = await http
+              .get(Uri.parse('$skinLocalMediaBase/health'))
+              .timeout(const Duration(seconds: 2));
           final body = jsonDecode(response.body);
           serverReady =
-              response.statusCode == 200 && body is Map<String, dynamic> && body['records'] == candidates.length;
+              response.statusCode == 200 &&
+              body is Map<String, dynamic> &&
+              body['records'] == candidates.length;
         } catch (_) {
           serverReady = false;
         }
@@ -112,7 +103,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
       if (!mounted) return;
       Map<String, int> resume = {};
       try {
-        final decoded = jsonDecode(preferences.getString(_resumeKey) ?? '{}');
+        final decoded = jsonDecode(preferences.getString(skinResumeKey) ?? '{}');
         if (decoded is Map) {
           resume = {
             for (final entry in decoded.entries)
@@ -124,8 +115,8 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
       }
       setState(() {
         _all = candidates;
-        _saved = preferences.getStringList(_savedKey)?.toSet() ?? {};
-        _recent = preferences.getStringList(_recentKey) ?? const [];
+        _saved = preferences.getStringList(skinSavedKey)?.toSet() ?? {};
+        _recent = preferences.getStringList(skinRecentKey) ?? const [];
         _resume = resume;
         _localServer = serverReady;
         _loading = false;
@@ -157,23 +148,27 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
           if (_category != 'All videos' && item.category != _category) return false;
           if (_savedOnly && !_saved.contains(item.id)) return false;
           if (query.isEmpty) return true;
-          return [item.id, item.title, item.category, item.description, item.materialsObserved]
-              .join(' ')
-              .toLowerCase()
-              .contains(query);
+          return [
+            item.id,
+            item.title,
+            item.category,
+            item.description,
+            item.materialsObserved,
+          ].join(' ').toLowerCase().contains(query);
         })
         .toList(growable: false);
   }
 
-  bool get _playbackAvailable => _isLoopbackWeb && _localServer;
+  bool get _playbackAvailable => skinIsLoopbackWeb && _localServer;
 
-  String _mediaUrl(SkinVideoCandidate item) => item.publicVideoUrl ??
-      (_isLoopbackWeb ? '$_localMediaBase/clip/${item.id}' : '$_hostedMediaBase/clip/${item.id}');
+  String _mediaUrl(SkinVideoCandidate item) =>
+      item.publicVideoUrl ??
+      (skinIsLoopbackWeb ? '$skinLocalMediaBase/clip/${item.id}' : '$skinHostedMediaBase/clip/${item.id}');
 
   Future<void> _open(SkinVideoCandidate item) async {
     final recent = [item.id, ..._recent.where((id) => id != item.id)].take(12).toList();
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setStringList(_recentKey, recent);
+    await preferences.setStringList(skinRecentKey, recent);
     if (mounted) setState(() => _recent = recent);
     if (!mounted) return;
     await Navigator.of(context).push<void>(
@@ -184,6 +179,7 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
           mediaUrl: _mediaUrl(item),
           isSaved: _saved.contains(item.id),
           onToggleSaved: () => _toggleSaved(item.id),
+          localServer: _localServer,
         ),
       ),
     );
@@ -194,13 +190,13 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
     final updated = {..._saved};
     if (!updated.add(id)) updated.remove(id);
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setStringList(_savedKey, updated.toList()..sort());
+    await preferences.setStringList(skinSavedKey, updated.toList()..sort());
     if (mounted) setState(() => _saved = updated);
   }
 
-  void _openReview() => Navigator.of(context).push<void>(
-    MaterialPageRoute(builder: (_) => SkinSourceReviewScreen(candidates: _all)),
-  );
+  void _openReview() => Navigator.of(
+    context,
+  ).push<void>(MaterialPageRoute(builder: (_) => SkinSourceReviewScreen(candidates: _all)));
 
   @override
   Widget build(BuildContext context) {
@@ -213,46 +209,49 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(child: _header(gc)),
-                      if (visible.isEmpty)
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(_savedOnly ? 'No saved lessons yet.' : 'No matching lessons.'),
-                          ),
-                        )
-                      else ...[
-                        if (_category == 'All videos' && _search.text.trim().isEmpty && !_savedOnly)
-                          SliverToBoxAdapter(child: _featured(gc, visible.first)),
-                        if (_recent.isNotEmpty && _category == 'All videos' && _search.text.trim().isEmpty && !_savedOnly)
-                          SliverToBoxAdapter(child: _continueWatching(gc)),
-                        if (_category == 'All videos' && _search.text.trim().isEmpty && !_savedOnly)
-                          for (final collection in _collections)
-                            SliverToBoxAdapter(child: _collectionRow(gc, collection))
-                        else
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-                            sliver: SliverList.builder(
-                              itemCount: visible.length,
-                              itemBuilder: (context, index) => Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: _LessonListTile(
-                                  candidate: visible[index],
-                                  posterAvailable: _playbackAvailable,
-                                  saved: _saved.contains(visible[index].id),
-                                  progress: _progress(visible[index]),
-                                  onTap: () => _open(visible[index]),
-                                ),
-                              ),
+            ? Center(child: Text(_error!))
+            : CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(child: _header(gc)),
+                  if (visible.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Text(_savedOnly ? 'No saved lessons yet.' : 'No matching lessons.'),
+                      ),
+                    )
+                  else ...[
+                    if (_category == 'All videos' && _search.text.trim().isEmpty && !_savedOnly)
+                      SliverToBoxAdapter(child: _featured(gc, visible.first)),
+                    if (_recent.isNotEmpty &&
+                        _category == 'All videos' &&
+                        _search.text.trim().isEmpty &&
+                        !_savedOnly)
+                      SliverToBoxAdapter(child: _continueWatching(gc)),
+                    if (_category == 'All videos' && _search.text.trim().isEmpty && !_savedOnly)
+                      for (final collection in _collections)
+                        SliverToBoxAdapter(child: _collectionRow(gc, collection))
+                    else
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+                        sliver: SliverList.builder(
+                          itemCount: visible.length,
+                          itemBuilder: (context, index) => Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _LessonListTile(
+                              candidate: visible[index],
+                              posterAvailable: _playbackAvailable,
+                              saved: _saved.contains(visible[index].id),
+                              progress: _progress(visible[index]),
+                              onTap: () => _open(visible[index]),
                             ),
                           ),
-                        const SliverToBoxAdapter(child: SizedBox(height: 32)),
-                      ],
-                    ],
-                  ),
+                        ),
+                      ),
+                    const SliverToBoxAdapter(child: SizedBox(height: 32)),
+                  ],
+                ],
+              ),
       ),
     );
   }
@@ -271,7 +270,10 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
         Row(
           children: [
             Expanded(
-              child: Text('Skin & Nutrition', style: TextStyle(fontSize: 13, letterSpacing: 2, color: gc.accent)),
+              child: Text(
+                'Skin & Nutrition',
+                style: TextStyle(fontSize: 13, letterSpacing: 2, color: gc.accent),
+              ),
             ),
             IconButton(
               tooltip: _savedOnly ? 'Show all lessons' : 'Saved lessons',
@@ -279,28 +281,40 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
               onPressed: () => setState(() => _savedOnly = !_savedOnly),
               icon: Icon(_savedOnly ? Icons.bookmark : Icons.bookmark_border, color: gc.text),
             ),
-            if (_isLoopbackWeb)
+            if (skinIsLoopbackWeb)
               IconButton(
                 tooltip: 'Source review (development)',
                 onPressed: _openReview,
                 icon: Icon(Icons.developer_mode, color: gc.textSecondary),
               ),
-            if (_isLoopbackWeb)
+            if (skinIsLoopbackWeb)
               IconButton(
                 tooltip: _localServer ? 'Local source playback is ready' : 'Local source server is offline',
                 onPressed: _load,
-                icon: Icon(_localServer ? Icons.lan_rounded : Icons.lan_outlined, color: _localServer ? gc.sage : gc.textSecondary),
+                icon: Icon(
+                  _localServer ? Icons.lan_rounded : Icons.lan_outlined,
+                  color: _localServer ? gc.sage : gc.textSecondary,
+                ),
               ),
           ],
         ),
-        Text('Video lessons', style: TextStyle(fontFamily: 'Inter', fontSize: 38, fontWeight: FontWeight.w700, letterSpacing: -1, color: gc.text)),
+        Text(
+          'Video lessons',
+          style: TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 38,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -1,
+            color: gc.text,
+          ),
+        ),
         const SizedBox(height: 4),
         Text(
           _playbackAvailable
               ? '${_all.length} demonstrations from the local source library.'
-              : _isLoopbackWeb
-                  ? 'The local source library is offline. Start the media server to watch.'
-                  : 'Guided wellness demonstrations.',
+              : skinIsLoopbackWeb
+              ? 'The local source library is offline. Start the media server to watch.'
+              : 'Guided wellness demonstrations.',
           style: TextStyle(fontSize: 14.5, height: 1.4, color: gc.textSecondary),
         ),
         const SizedBox(height: 14),
@@ -338,7 +352,11 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ChoiceChip(
-                    label: Text(category == 'All videos' ? 'All (${_all.length})' : '${categoryLabel(category)} (${_all.where((item) => item.category == category).length})'),
+                    label: Text(
+                      category == 'All videos'
+                          ? 'All (${_all.length})'
+                          : '${categoryLabel(category)} (${_all.where((item) => item.category == category).length})',
+                    ),
                     selected: _category == category && !_savedOnly,
                     onSelected: (_) => setState(() {
                       _category = category;
@@ -356,18 +374,11 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
 
   Widget _featured(GymColors gc, SkinVideoCandidate item) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
-    child: _FeatureCard(
-      candidate: item,
-      posterAvailable: _playbackAvailable,
-      onTap: () => _open(item),
-    ),
+    child: _FeatureCard(candidate: item, posterAvailable: _playbackAvailable, onTap: () => _open(item)),
   );
 
   Widget _continueWatching(GymColors gc) {
-    final items = [
-      for (final id in _recent)
-        ..._all.where((item) => item.id == id),
-    ].take(6).toList();
+    final items = [for (final id in _recent) ..._all.where((item) => item.id == id)].take(6).toList();
     if (items.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -411,7 +422,10 @@ class _SkinVideoLibraryScreenState extends State<SkinVideoLibraryScreen> {
               Icon(collectionIcon(collection), size: 19, color: gc.accent),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(categoryLabel(collection), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                child: Text(
+                  categoryLabel(collection),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                ),
               ),
               Text('${items.length}', style: TextStyle(fontSize: 13, color: gc.textTertiary)),
               const SizedBox(width: 4),
@@ -492,11 +506,19 @@ class _FeatureCard extends StatelessWidget {
                         decoration: BoxDecoration(color: gc.accent, borderRadius: BorderRadius.circular(6)),
                         child: Text(
                           categoryLabel(candidate.category).toUpperCase(),
-                          style: TextStyle(fontSize: 10, letterSpacing: 1, fontWeight: FontWeight.w700, color: gc.onEmber),
+                          style: TextStyle(
+                            fontSize: 10,
+                            letterSpacing: 1,
+                            fontWeight: FontWeight.w700,
+                            color: gc.onEmber,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(candidate.durationLabel, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                      Text(
+                        candidate.durationLabel,
+                        style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -504,7 +526,12 @@ class _FeatureCard extends StatelessWidget {
                     candidate.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700, height: 1.15),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      height: 1.15,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -520,7 +547,10 @@ class _FeatureCard extends StatelessWidget {
                         onPressed: onTap,
                         icon: const Icon(Icons.play_arrow_rounded, size: 20),
                         label: const Text('Watch'),
-                        style: FilledButton.styleFrom(backgroundColor: gc.accent, foregroundColor: gc.onEmber),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: gc.accent,
+                          foregroundColor: gc.onEmber,
+                        ),
                       ),
                     ],
                   ),
@@ -535,7 +565,12 @@ class _FeatureCard extends StatelessWidget {
 }
 
 class _ContinueCard extends StatelessWidget {
-  const _ContinueCard({required this.candidate, required this.posterAvailable, required this.progress, required this.onTap});
+  const _ContinueCard({
+    required this.candidate,
+    required this.posterAvailable,
+    required this.progress,
+    required this.onTap,
+  });
 
   final SkinVideoCandidate candidate;
   final bool posterAvailable;
@@ -605,7 +640,12 @@ class _ContinueCard extends StatelessWidget {
 }
 
 class _PosterCard extends StatelessWidget {
-  const _PosterCard({required this.candidate, required this.posterAvailable, required this.saved, required this.onTap});
+  const _PosterCard({
+    required this.candidate,
+    required this.posterAvailable,
+    required this.saved,
+    required this.onTap,
+  });
 
   final SkinVideoCandidate candidate;
   final bool posterAvailable;
@@ -636,8 +676,14 @@ class _PosterCard extends StatelessWidget {
                       top: 6,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(6)),
-                        child: Text(candidate.durationLabel, style: const TextStyle(color: Colors.white, fontSize: 10)),
+                        decoration: BoxDecoration(
+                          color: Colors.black54,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          candidate.durationLabel,
+                          style: const TextStyle(color: Colors.white, fontSize: 10),
+                        ),
                       ),
                     ),
                     if (saved)
@@ -716,8 +762,14 @@ class _LessonListTile extends StatelessWidget {
                     bottom: 6,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                      decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(5)),
-                      child: Text(candidate.durationLabel, style: const TextStyle(color: Colors.white, fontSize: 10)),
+                      decoration: BoxDecoration(
+                        color: Colors.black54,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Text(
+                        candidate.durationLabel,
+                        style: const TextStyle(color: Colors.white, fontSize: 10),
+                      ),
                     ),
                   ),
                   if (progress != null)
@@ -725,7 +777,11 @@ class _LessonListTile extends StatelessWidget {
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      child: LinearProgressIndicator(value: progress, minHeight: 3, backgroundColor: Colors.white24),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 3,
+                        backgroundColor: Colors.white24,
+                      ),
                     ),
                 ],
               ),
@@ -738,7 +794,12 @@ class _LessonListTile extends StatelessWidget {
                   children: [
                     Text(
                       categoryLabel(candidate.category),
-                      style: TextStyle(fontSize: 10, letterSpacing: 1, color: gc.accent, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        fontSize: 10,
+                        letterSpacing: 1,
+                        color: gc.accent,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -760,7 +821,11 @@ class _LessonListTile extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 8, top: 8),
-              child: Icon(saved ? Icons.bookmark : Icons.chevron_right, size: 18, color: saved ? gc.accent : gc.textTertiary),
+              child: Icon(
+                saved ? Icons.bookmark : Icons.chevron_right,
+                size: 18,
+                color: saved ? gc.accent : gc.textTertiary,
+              ),
             ),
           ],
         ),
@@ -789,20 +854,11 @@ class _Poster extends StatelessWidget {
       ),
       child: Center(child: Icon(collectionIcon(candidate.category), size: 30, color: gc.accentSoft)),
     );
-    final hostedPoster = candidate.publicPosterUrl ??
-        (_hostedConfigured ? '$_hostedMediaBase/poster/${candidate.id}' : null);
-    final posterUrl = hostedPoster ?? (posterAvailable ? '$_localMediaBase/poster/${candidate.id}' : null);
+    final posterUrl = skinPosterUrl(candidate, localServer: posterAvailable);
     if (posterUrl == null) return fallback;
-    return Image.network(
-      posterUrl,
-      fit: fit,
-      gaplessPlayback: true,
-      errorBuilder: (_, _, _) => fallback,
-    );
+    return Image.network(posterUrl, fit: fit, gaplessPlayback: true, errorBuilder: (_, _, _) => fallback);
   }
 }
-
-enum LessonMode { watch, follow, read }
 
 class SkinVideoLessonScreen extends StatefulWidget {
   const SkinVideoLessonScreen({
@@ -812,6 +868,7 @@ class SkinVideoLessonScreen extends StatefulWidget {
     required this.mediaUrl,
     required this.isSaved,
     this.onToggleSaved,
+    this.localServer = false,
   });
 
   final SkinVideoCandidate candidate;
@@ -819,6 +876,7 @@ class SkinVideoLessonScreen extends StatefulWidget {
   final String mediaUrl;
   final bool isSaved;
   final VoidCallback? onToggleSaved;
+  final bool localServer;
 
   @override
   State<SkinVideoLessonScreen> createState() => _SkinVideoLessonScreenState();
@@ -828,9 +886,8 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
   final _playerKey = GlobalKey<_LessonPlayerState>();
   final _position = ValueNotifier<Duration>(Duration.zero);
   late bool _saved = widget.isSaved;
-  LessonMode _mode = LessonMode.watch;
   int _chapter = -1;
-  bool _pauseAtChapter = false;
+  final bool _pauseAtChapter = false;
   final _done = <int>{};
 
   SkinVideoCandidate get _item => widget.candidate;
@@ -904,73 +961,73 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 6, 20, 40),
-        children: [
-          if (widget.playbackEnabled)
-            _LessonPlayer(
-              key: _playerKey,
-              candidate: _item,
-              mediaUrl: widget.mediaUrl,
-              position: _position,
-              onFullscreen: _openFullscreen,
-            )
-          else
-            _lockedPlayer(gc),
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 980),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 6, 20, 40),
             children: [
-              _chip(gc, categoryLabel(_item.category), icon: collectionIcon(_item.category)),
-              _chip(gc, _item.durationLabel, icon: Icons.schedule),
-              _chip(gc, _item.id, muted: true),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(_item.title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
-          const SizedBox(height: 6),
-          Text(_item.description, style: TextStyle(fontSize: 14.5, height: 1.45, color: gc.textSecondary)),
-          if (_held) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: gc.warn.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: gc.warn.withValues(alpha: 0.35)),
-              ),
-              child: Row(
+              if (widget.playbackEnabled)
+                _LessonPlayer(
+                  key: _playerKey,
+                  candidate: _item,
+                  mediaUrl: widget.mediaUrl,
+                  localServer: widget.localServer,
+                  position: _position,
+                  onFullscreen: _openFullscreen,
+                )
+              else
+                _lockedPlayer(gc),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Icon(Icons.info_outline, size: 18, color: gc.warn),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'This demonstration shows a technique that needs care. Read the guidance below before trying it.',
-                      style: TextStyle(fontSize: 12.5, height: 1.35, color: gc.textSecondary),
-                    ),
-                  ),
+                  _chip(gc, categoryLabel(_item.category), icon: collectionIcon(_item.category)),
+                  _chip(gc, _item.durationLabel, icon: Icons.schedule),
+                  if (_chapters.isNotEmpty)
+                    _chip(gc, '${_chapters.length} moments', icon: Icons.format_list_numbered_rounded),
                 ],
               ),
-            ),
-          ],
-          const SizedBox(height: 16),
-          SegmentedButton<LessonMode>(
-            segments: const [
-              ButtonSegment(value: LessonMode.watch, label: Text('Watch'), icon: Icon(Icons.play_circle_outline, size: 17)),
-              ButtonSegment(value: LessonMode.follow, label: Text('Follow'), icon: Icon(Icons.checklist_rounded, size: 17)),
-              ButtonSegment(value: LessonMode.read, label: Text('Read'), icon: Icon(Icons.menu_book_outlined, size: 17)),
+              const SizedBox(height: 12),
+              Text(
+                _item.title,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                _item.description,
+                style: TextStyle(fontSize: 14.5, height: 1.45, color: gc.textSecondary),
+              ),
+              if (_held) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: gc.warn.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: gc.warn.withValues(alpha: 0.35)),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.info_outline, size: 18, color: gc.warn),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'This demonstration shows a technique that needs care. Read the guidance below before trying it.',
+                          style: TextStyle(fontSize: 12.5, height: 1.35, color: gc.textSecondary),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              ..._integrated(gc),
             ],
-            selected: {_mode},
-            showSelectedIcon: false,
-            onSelectionChanged: (selection) => setState(() => _mode = selection.first),
           ),
-          const SizedBox(height: 16),
-          if (_mode == LessonMode.watch) ..._watch(gc),
-          if (_mode == LessonMode.follow) ..._follow(gc),
-          if (_mode == LessonMode.read) ..._read(gc),
-        ],
+        ),
       ),
     );
   }
@@ -989,7 +1046,14 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
           Icon(icon, size: 13, color: muted ? gc.textTertiary : gc.accent),
           const SizedBox(width: 5),
         ],
-        Text(label, style: TextStyle(fontSize: 11.5, color: muted ? gc.textTertiary : gc.textSecondary)),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 11.5, color: muted ? gc.textTertiary : gc.textSecondary),
+          ),
+        ),
       ],
     ),
   );
@@ -1007,163 +1071,354 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
         Icon(Icons.lock_outline_rounded, color: gc.textSecondary),
         const SizedBox(height: 8),
         Text(
-          _isLoopbackWeb ? 'Local playback is unavailable until the media server is running.' : 'This video is not published yet.',
+          skinIsLoopbackWeb
+              ? 'Local playback is unavailable until the media server is running.'
+              : 'This video is not published yet.',
           style: TextStyle(color: gc.textSecondary),
         ),
       ],
     ),
   );
 
-  List<Widget> _watch(GymColors gc) => [
+  List<Widget> _integrated(GymColors gc) => [
     _currentChapterCard(gc),
-    const SizedBox(height: 16),
+    const SizedBox(height: 10),
     Row(
       children: [
-        const Text('Estimated chapters', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-        const Spacer(),
-        Tooltip(
-          message: 'Pause when a chapter ends',
-          child: FilterChip(
-            label: const Text('Pause at chapter end', style: TextStyle(fontSize: 11)),
-            selected: _pauseAtChapter,
-            onSelected: (value) => setState(() => _pauseAtChapter = value),
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => _step(-1),
+            icon: const Icon(Icons.skip_previous_rounded),
+            label: const Text('Previous'),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: FilledButton.icon(
+            onPressed: _replayStep,
+            icon: const Icon(Icons.replay_rounded),
+            label: const Text('Replay step'),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => _step(1),
+            icon: const Icon(Icons.skip_next_rounded),
+            label: const Text('Next'),
           ),
         ),
       ],
     ),
-    const SizedBox(height: 4),
+    const SizedBox(height: 14),
+    _ExpandableSection(
+      icon: Icons.format_list_numbered_rounded,
+      title: 'Step by step',
+      subtitle: _chapters.isEmpty ? 'No step cues for this demonstration' : 'Tap a moment to jump to it',
+      initiallyExpanded: true,
+      children: [
+        for (var index = 0; index < _chapters.length; index++) _stepRow(gc, index),
+        if (_chapters.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              'Watch the demonstration from the beginning and follow the actions on screen.',
+              style: TextStyle(fontSize: 13, height: 1.45, color: gc.textSecondary),
+            ),
+          ),
+      ],
+    ),
+    if (_item.materialsObserved.isNotEmpty || _item.quantityNote.isNotEmpty)
+      _ExpandableSection(
+        icon: Icons.shopping_basket_outlined,
+        title: 'What you will need',
+        subtitle: 'Ingredients and amounts seen in the source',
+        children: [
+          if (_item.materialsObserved.isNotEmpty) _materials(gc),
+          if (_item.quantityNote.isNotEmpty) _quantities(gc),
+        ],
+      ),
+    _ExpandableSection(
+      icon: Icons.health_and_safety_outlined,
+      title: _held ? 'Good to know · read before trying' : 'Good to know',
+      subtitle: 'Safety, context and source notes',
+      initiallyExpanded: _held,
+      children: [
+        if (_item.observedSummary.isNotEmpty && _item.observedSummary != _item.description) _observed(gc),
+        _safety(gc),
+      ],
+    ),
+    _ExpandableSection(
+      icon: Icons.subtitles_outlined,
+      badge: _chapters.isEmpty ? null : '${_chapters.length}',
+      title: 'Descriptive transcript',
+      subtitle: 'A cue-by-cue description of sampled source moments',
+      children: [_transcript(gc)],
+    ),
+    const SizedBox(height: 18),
     Text(
-      'Chapter times are estimated from source sampling, not verified frame by frame.',
-      style: TextStyle(fontSize: 12, color: gc.textTertiary),
+      'More in ${categoryLabel(_item.category)}',
+      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text),
     ),
     const SizedBox(height: 8),
-    _chapterList(gc),
-    const SizedBox(height: 16),
-    _transcript(gc),
+    _RelatedLessons(candidate: _item, localServer: widget.localServer),
   ];
 
-  List<Widget> _follow(GymColors gc) => [
-    Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [gc.accentSoft, gc.bgRaised]),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
+  Widget _stepRow(GymColors gc, int index) {
+    final cue = _chapters[index];
+    final active = index == _chapter;
+    final done = _done.contains(index);
+    return InkWell(
+      onTap: () => _seek(cue.startMs),
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 4),
+        padding: const EdgeInsets.fromLTRB(6, 6, 4, 6),
+        decoration: BoxDecoration(
+          color: active ? gc.accentSoft : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: [
+            IconButton(
+              tooltip: done ? 'Mark as not done' : 'Mark as done',
+              visualDensity: VisualDensity.compact,
+              onPressed: () => setState(() => done ? _done.remove(index) : _done.add(index)),
+              icon: Icon(
+                done ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
+                size: 20,
+                color: done ? gc.accent : gc.textTertiary,
+              ),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    cue.cue,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      height: 1.3,
+                      fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                      color: gc.text,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${_time(cue.startMs)} – ${_time(cue.endMs)}',
+                    style: TextStyle(fontSize: 11, color: gc.textTertiary),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: 'Jump to this step',
+              visualDensity: VisualDensity.compact,
+              onPressed: () => _seek(cue.startMs),
+              icon: Icon(Icons.play_arrow_rounded, size: 20, color: active ? gc.accent : gc.textSecondary),
+            ),
+          ],
+        ),
       ),
+    );
+  }
+
+  Widget _subheading(GymColors gc, String label, {IconData? icon}) => Row(
+    children: [
+      if (icon != null) ...[Icon(icon, size: 16, color: gc.accent), const SizedBox(width: 7)],
+      Expanded(
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: gc.text),
+        ),
+      ),
+    ],
+  );
+
+  static final _materialTag = RegExp(r'^(.*?)\s*\[([^\]]+)\]$');
+
+  String _provenance(String tag) => switch (tag.toLowerCase()) {
+    'visual' => 'seen on screen',
+    'overlay' => 'on-screen text',
+    'spoken' || 'audio' => 'mentioned',
+    'inferred' => 'inferred',
+    _ => tag,
+  };
+
+  String _displayName(String name) => name.isEmpty ? name : '${name[0].toUpperCase()}${name.substring(1)}';
+
+  /// Ingredients are shown as readable chips. Source markers such as
+  /// `[visual]` become plain words instead of internal bracket tags.
+  Widget _materials(GymColors gc) {
+    final entries = _item.materialsObserved
+        .split(',')
+        .map((entry) => entry.trim())
+        .where((entry) => entry.isNotEmpty)
+        .map((entry) {
+          final match = _materialTag.firstMatch(entry);
+          final name = (match?.group(1) ?? entry).trim();
+          final tag = match?.group(2);
+          return (name: name, provenance: tag == null ? null : _provenance(tag));
+        })
+        .toList(growable: false);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('CURRENT ACTION', style: TextStyle(fontSize: 10, letterSpacing: 1.5, color: gc.accent)),
-          const SizedBox(height: 6),
-          Text(
-            _chapter >= 0 && _chapter < _chapters.length ? _chapters[_chapter].cue : 'Press play to follow along',
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2),
-          ),
-          if (_chapter >= 0 && _chapter < _chapters.length) ...[
-            const SizedBox(height: 4),
-            Text(
-              '${_time(_chapters[_chapter].startMs)} – ${_time(_chapters[_chapter].endMs)}',
-              style: TextStyle(fontSize: 12, color: gc.textSecondary),
-            ),
-          ],
-        ],
-      ),
-    ),
-    const SizedBox(height: 12),
-    Row(
-      children: [
-        Expanded(child: OutlinedButton.icon(onPressed: () => _step(-1), icon: const Icon(Icons.skip_previous_rounded), label: const Text('Previous'))),
-        const SizedBox(width: 8),
-        Expanded(child: FilledButton.icon(onPressed: _replayStep, icon: const Icon(Icons.replay_rounded), label: const Text('Replay step'))),
-        const SizedBox(width: 8),
-        Expanded(child: OutlinedButton.icon(onPressed: () => _step(1), icon: const Icon(Icons.skip_next_rounded), label: const Text('Next'))),
-      ],
-    ),
-    const SizedBox(height: 18),
-    if (_item.materialsObserved.isNotEmpty) ...[
-      Text('Ingredients & materials', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text)),
-      const SizedBox(height: 6),
-      Text(_item.materialsObserved, style: TextStyle(fontSize: 14, height: 1.5, color: gc.textSecondary)),
-      if (_item.quantityNote.isNotEmpty) ...[
-        const SizedBox(height: 6),
-        Text(_item.quantityNote, style: TextStyle(fontSize: 12.5, height: 1.4, color: gc.textTertiary)),
-      ],
-      const SizedBox(height: 18),
-    ],
-    Text('Steps', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text)),
-    const SizedBox(height: 8),
-    for (var index = 0; index < _chapters.length; index++)
-      CheckboxListTile(
-        value: _done.contains(index),
-        onChanged: (value) => setState(() => value == true ? _done.add(index) : _done.remove(index)),
-        contentPadding: EdgeInsets.zero,
-        controlAffinity: ListTileControlAffinity.leading,
-        secondary: IconButton(
-          tooltip: 'Jump to this step',
-          onPressed: () => _seek(_chapters[index].startMs),
-          icon: const Icon(Icons.play_arrow_rounded),
-        ),
-        title: Text(_chapters[index].cue),
-        subtitle: Text(_time(_chapters[index].startMs)),
-      ),
-  ];
-
-  List<Widget> _read(GymColors gc) => [
-    _section(gc, 'What this demonstrates', _item.description),
-    if (_item.observedSummary.isNotEmpty && _item.observedSummary != _item.description)
-      _section(gc, 'Observed in the source', _item.observedSummary),
-    if (_item.materialsObserved.isNotEmpty) _section(gc, 'Ingredients & materials', _item.materialsObserved),
-    if (_item.quantityNote.isNotEmpty) _section(gc, 'Quantities', _item.quantityNote),
-    _section(gc, 'Preparation steps', '', children: [
-      for (var index = 0; index < _chapters.length; index++)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          _subheading(gc, 'Ingredients & materials', icon: Icons.eco_outlined),
+          const SizedBox(height: 9),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              Text('${index + 1}. ', style: const TextStyle(fontWeight: FontWeight.w700)),
-              Expanded(child: Text(_chapters[index].cue)),
-              TextButton(onPressed: () => _seek(_chapters[index].startMs), child: Text(_time(_chapters[index].startMs))),
+              for (final entry in entries)
+                Container(
+                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised2,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: gc.border.withValues(alpha: 0.7)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.circle, size: 6, color: gc.accent),
+                      const SizedBox(width: 7),
+                      Flexible(
+                        child: Text(
+                          _displayName(entry.name),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: gc.text),
+                        ),
+                      ),
+                      if (entry.provenance case final provenance?) ...[
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            provenance,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 10.5, color: gc.textTertiary),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
             ],
           ),
-        ),
-    ]),
-    _section(
-      gc,
-      'Before you try this',
-      'Demonstrations are shown for learning; they are not medical advice. Patch-test topical preparations, '
-          'avoid hot liquids and steam, and stop if the skin reacts. Seek professional help for persistent concerns.',
-      icon: Icons.health_and_safety_outlined,
-    ),
-    const SizedBox(height: 6),
-    Text('More in ${categoryLabel(_item.category)}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text)),
-    const SizedBox(height: 8),
-    _RelatedLessons(candidate: _item),
-  ];
+        ],
+      ),
+    );
+  }
 
-  Widget _section(GymColors gc, String title, String body, {IconData? icon, List<Widget> children = const []}) => Padding(
-    padding: const EdgeInsets.only(bottom: 18),
+  /// Quantities are never invented. When the source does not measure them, the
+  /// card says so plainly instead of turning the absence into a recipe.
+  Widget _quantities(GymColors gc) {
+    final note = _item.quantityNote;
+    final unknown = note.toLowerCase().contains('unknown');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: gc.bgRaised2,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: gc.border.withValues(alpha: 0.7)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(unknown ? Icons.straighten_rounded : Icons.scale_outlined, size: 18, color: gc.accent),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    unknown ? 'No measured amounts' : 'Quantities',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: gc.text),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(note, style: TextStyle(fontSize: 12.5, height: 1.4, color: gc.textSecondary)),
+                  if (unknown) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      'The source shows the technique; exact proportions are not given.',
+                      style: TextStyle(fontSize: 12, height: 1.4, color: gc.textTertiary),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _observed(GymColors gc) => Padding(
+    padding: const EdgeInsets.only(top: 14, bottom: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _subheading(gc, 'What the clip shows', icon: Icons.visibility_outlined),
+        const SizedBox(height: 6),
+        Text(_item.observedSummary, style: TextStyle(fontSize: 13.5, height: 1.5, color: gc.textSecondary)),
+      ],
+    ),
+  );
+
+  Widget _safety(GymColors gc) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+    decoration: BoxDecoration(
+      color: gc.warn.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: gc.warn.withValues(alpha: 0.3)),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            if (icon != null) ...[
-              Icon(icon, size: 17, color: gc.accent),
-              const SizedBox(width: 6),
-            ],
-            Text(title, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: gc.text)),
+            Icon(Icons.health_and_safety_outlined, size: 18, color: gc.warn),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Before you try this',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: gc.text),
+              ),
+            ),
           ],
         ),
-        if (body.isNotEmpty) ...[
-          const SizedBox(height: 5),
-          Text(body, style: TextStyle(fontSize: 14, height: 1.5, color: gc.textSecondary)),
-        ],
-        if (children.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          ...children,
-        ],
+        const SizedBox(height: 8),
+        for (final line in const [
+          'Patch-test any topical preparation before using it.',
+          'Keep hot liquids and steam away from the face.',
+          'Stop if the skin reacts; seek professional help for persistent concerns.',
+          'These demonstrations are for learning, not medical advice.',
+        ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Icon(Icons.circle, size: 5, color: gc.warn),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(line, style: TextStyle(fontSize: 13, height: 1.45, color: gc.textSecondary)),
+                ),
+              ],
+            ),
+          ),
       ],
     ),
   );
@@ -1172,22 +1427,47 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
     final cue = _chapter >= 0 && _chapter < _chapters.length ? _chapters[_chapter] : null;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14), border: Border.all(color: gc.border)),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [gc.accentSoft, gc.bgRaised]),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
+      ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.graphic_eq_rounded, color: gc.accent, size: 18),
-          const SizedBox(width: 10),
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle),
+            child: Icon(Icons.graphic_eq_rounded, color: gc.onEmber, size: 18),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('NOW SHOWING', style: TextStyle(fontSize: 9.5, letterSpacing: 1.3, color: gc.textTertiary)),
-                const SizedBox(height: 2),
                 Text(
-                  cue?.cue ?? 'Play the video to see the matching explanation.',
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, height: 1.25),
+                  'NOW SHOWING',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    letterSpacing: 1.5,
+                    color: gc.accent,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
+                const SizedBox(height: 4),
+                Text(
+                  cue?.cue ?? 'Press play to follow the demonstration.',
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17, height: 1.28),
+                ),
+                if (cue != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '${_time(cue.startMs)} – ${_time(cue.endMs)} · step ${_chapter + 1} of ${_chapters.length} · sampled cue',
+                    style: TextStyle(fontSize: 11.5, color: gc.textSecondary),
+                  ),
+                ],
               ],
             ),
           ),
@@ -1196,58 +1476,79 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
     );
   }
 
-  Widget _chapterList(GymColors gc) => Column(
-    children: [
-      for (var index = 0; index < _chapters.length; index++)
-        ListTile(
-          dense: true,
-          contentPadding: EdgeInsets.zero,
-          leading: CircleAvatar(
-            radius: 13,
-            backgroundColor: index == _chapter ? gc.accent : gc.bgRaised,
-            child: Text(
-              '${index + 1}',
-              style: TextStyle(fontSize: 11, color: index == _chapter ? gc.onEmber : gc.textSecondary),
-            ),
-          ),
-          title: Text(_chapters[index].cue, style: TextStyle(fontWeight: index == _chapter ? FontWeight.w700 : FontWeight.w400)),
-          trailing: Text(_time(_chapters[index].startMs), style: TextStyle(fontSize: 12, color: gc.textTertiary)),
-          onTap: () => _seek(_chapters[index].startMs),
-        ),
-    ],
-  );
-
   Widget _transcript(GymColors gc) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('Descriptive transcript', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text)),
-      const SizedBox(height: 4),
-      Text(
-        'A cue-by-cue description of the sampled source moments. Not a verbatim caption track.',
-        style: TextStyle(fontSize: 12, color: gc.textTertiary),
-      ),
-      const SizedBox(height: 8),
-      for (var index = 0; index < _chapters.length; index++)
-        GestureDetector(
-          onTap: () => _seek(_chapters[index].startMs),
-          child: Container(
-            margin: const EdgeInsets.only(bottom: 6),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: index == _chapter ? gc.accentSoft : Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(width: 52, child: Text(_time(_chapters[index].startMs), style: TextStyle(fontSize: 11.5, color: gc.accent))),
-                Expanded(child: Text(_chapters[index].cue, style: TextStyle(fontSize: 13.5, height: 1.35, color: gc.textSecondary))),
-              ],
-            ),
-          ),
+      Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 10),
+        child: Text(
+          'Sampled cues, not a verbatim caption track. Tap a moment to jump to it.',
+          style: TextStyle(fontSize: 12, height: 1.4, color: gc.textTertiary),
         ),
+      ),
+      if (_chapters.isEmpty)
+        Text(
+          'No cues were sampled for this demonstration.',
+          style: TextStyle(fontSize: 13.5, color: gc.textSecondary),
+        )
+      else
+        for (var index = 0; index < _chapters.length; index++) _transcriptRow(gc, index),
     ],
   );
+
+  Widget _transcriptRow(GymColors gc, int index) {
+    final cue = _chapters[index];
+    final active = index == _chapter;
+    return InkWell(
+      onTap: () => _seek(cue.startMs),
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 46,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  _time(cue.startMs),
+                  style: TextStyle(fontSize: 11.5, color: active ? gc.accent : gc.textTertiary),
+                ),
+              ),
+            ),
+            Column(
+              children: [
+                Container(
+                  width: 9,
+                  height: 9,
+                  margin: const EdgeInsets.only(top: 4),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: active ? gc.accent : gc.border),
+                ),
+                if (index < _chapters.length - 1)
+                  Container(width: 1, height: 26, color: gc.border.withValues(alpha: 0.6)),
+              ],
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  cue.cue,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    height: 1.4,
+                    color: active ? gc.text : gc.textSecondary,
+                    fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   String _time(int ms) {
     final seconds = ms ~/ 1000;
@@ -1261,9 +1562,82 @@ class _SkinVideoLessonScreenState extends State<SkinVideoLessonScreen> {
   }
 }
 
+class _ExpandableSection extends StatelessWidget {
+  const _ExpandableSection({
+    required this.title,
+    required this.subtitle,
+    required this.children,
+    this.icon,
+    this.badge,
+    this.initiallyExpanded = false,
+  });
+
+  final String title;
+  final String subtitle;
+  final List<Widget> children;
+  final IconData? icon;
+  final String? badge;
+  final bool initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: gc.border.withValues(alpha: 0.7)),
+      ),
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent, splashColor: Colors.transparent),
+        child: ExpansionTile(
+          initiallyExpanded: initiallyExpanded,
+          shape: const Border(),
+          collapsedShape: const Border(),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+          childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 12),
+          iconColor: gc.accent,
+          collapsedIconColor: gc.textTertiary,
+          leading: icon == null ? null : Icon(icon, size: 20, color: gc.accent),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(title, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700)),
+              ),
+              if (badge != null) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised2,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: gc.border.withValues(alpha: 0.7)),
+                  ),
+                  child: Text(
+                    badge!,
+                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: gc.textSecondary),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(subtitle, style: TextStyle(fontSize: 11.5, color: gc.textTertiary)),
+          ),
+          children: children,
+        ),
+      ),
+    );
+  }
+}
+
 class _RelatedLessons extends StatefulWidget {
-  const _RelatedLessons({required this.candidate});
+  const _RelatedLessons({required this.candidate, required this.localServer});
   final SkinVideoCandidate candidate;
+  final bool localServer;
 
   @override
   State<_RelatedLessons> createState() => _RelatedLessonsState();
@@ -1295,7 +1669,10 @@ class _RelatedLessonsState extends State<_RelatedLessons> {
         for (final item in _related)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: CircleAvatar(backgroundColor: gc.bgRaised, child: Icon(collectionIcon(item.category), size: 18, color: gc.accent)),
+            leading: CircleAvatar(
+              backgroundColor: gc.bgRaised,
+              child: Icon(collectionIcon(item.category), size: 18, color: gc.accent),
+            ),
             title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: Text(item.durationLabel),
             trailing: const Icon(Icons.chevron_right),
@@ -1303,10 +1680,10 @@ class _RelatedLessonsState extends State<_RelatedLessons> {
               MaterialPageRoute(
                 builder: (_) => SkinVideoLessonScreen(
                   candidate: item,
-                  playbackEnabled: item.hasPublishedVideo || _isLoopbackWeb,
-                  mediaUrl: item.publicVideoUrl ??
-                      (_hostedConfigured ? '$_hostedMediaBase/clip/${item.id}' : '$_localMediaBase/clip/${item.id}'),
+                  playbackEnabled: skinPlaybackEnabled(item, localServer: widget.localServer),
+                  mediaUrl: skinVideoMediaUrl(item, localServer: widget.localServer),
                   isSaved: false,
+                  localServer: widget.localServer,
                 ),
               ),
             ),
@@ -1321,12 +1698,14 @@ class _LessonPlayer extends StatefulWidget {
     super.key,
     required this.candidate,
     required this.mediaUrl,
+    required this.localServer,
     required this.position,
     required this.onFullscreen,
   });
 
   final SkinVideoCandidate candidate;
   final String mediaUrl;
+  final bool localServer;
   final ValueNotifier<Duration> position;
   final VoidCallback onFullscreen;
 
@@ -1360,9 +1739,11 @@ class _LessonPlayerState extends State<_LessonPlayer> {
     try {
       await controller.initialize();
       final preferences = await SharedPreferences.getInstance();
-      final resume = jsonDecode(preferences.getString(_resumeKey) ?? '{}');
+      final resume = jsonDecode(preferences.getString(skinResumeKey) ?? '{}');
       final milliseconds = resume is Map ? (resume[widget.candidate.id] as num?)?.toInt() : null;
-      if (milliseconds != null && milliseconds > 0 && milliseconds < controller.value.duration.inMilliseconds) {
+      if (milliseconds != null &&
+          milliseconds > 0 &&
+          milliseconds < controller.value.duration.inMilliseconds) {
         await controller.seekTo(Duration(milliseconds: milliseconds));
       }
       controller.addListener(_onTick);
@@ -1373,7 +1754,7 @@ class _LessonPlayerState extends State<_LessonPlayer> {
       setState(() {
         _controller = null;
         _loading = false;
-        _error = widget.mediaUrl.startsWith(_localMediaBase)
+        _error = widget.localServer
             ? 'Local video playback failed. Check that the localhost media server is running.'
             : 'This lesson video could not be loaded. Check your connection and try again.';
       });
@@ -1402,12 +1783,12 @@ class _LessonPlayerState extends State<_LessonPlayer> {
     final preferences = await SharedPreferences.getInstance();
     Map<String, dynamic> current;
     try {
-      current = jsonDecode(preferences.getString(_resumeKey) ?? '{}') as Map<String, dynamic>;
+      current = jsonDecode(preferences.getString(skinResumeKey) ?? '{}') as Map<String, dynamic>;
     } catch (_) {
       current = {};
     }
     current[widget.candidate.id] = milliseconds;
-    await preferences.setString(_resumeKey, jsonEncode(current));
+    await preferences.setString(skinResumeKey, jsonEncode(current));
   }
 
   Future<void> seekTo(int milliseconds) async {
@@ -1474,7 +1855,10 @@ class _LessonPlayerState extends State<_LessonPlayer> {
       );
     }
     if (_loading || controller == null || !controller.value.isInitialized) {
-      return const AspectRatio(aspectRatio: 16 / 9, child: Center(child: CircularProgressIndicator()));
+      return const AspectRatio(
+        aspectRatio: 16 / 9,
+        child: Center(child: CircularProgressIndicator()),
+      );
     }
     return Container(
       decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(18)),
@@ -1489,7 +1873,9 @@ class _LessonPlayerState extends State<_LessonPlayer> {
               return SizedBox(
                 width: width,
                 height: height,
-                child: Center(child: AspectRatio(aspectRatio: ratio, child: VideoPlayer(controller))),
+                child: Center(
+                  child: AspectRatio(aspectRatio: ratio, child: VideoPlayer(controller)),
+                ),
               );
             },
           ),
@@ -1528,9 +1914,13 @@ class _LessonPlayerState extends State<_LessonPlayer> {
                         tooltip: 'Playback speed',
                         onSelected: controller.setPlaybackSpeed,
                         itemBuilder: (_) => [
-                          for (final rate in [0.75, 1.0, 1.25, 1.5, 2.0]) PopupMenuItem(value: rate, child: Text('$rate×')),
+                          for (final rate in [0.75, 1.0, 1.25, 1.5, 2.0])
+                            PopupMenuItem(value: rate, child: Text('$rate×')),
                         ],
-                        child: const Padding(padding: EdgeInsets.all(12), child: Icon(Icons.speed, color: Colors.white)),
+                        child: const Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Icon(Icons.speed, color: Colors.white),
+                        ),
                       ),
                       IconButton(
                         tooltip: 'Fullscreen',
@@ -1582,7 +1972,11 @@ class _SkinSourceReviewScreenState extends State<SkinSourceReviewScreen> {
     final gc = context.gc;
     final query = _search.text.trim().toLowerCase();
     final visible = widget.candidates
-        .where((item) => query.isEmpty || '${item.id} ${item.title} ${item.category} ${item.disposition}'.toLowerCase().contains(query))
+        .where(
+          (item) =>
+              query.isEmpty ||
+              '${item.id} ${item.title} ${item.category} ${item.disposition}'.toLowerCase().contains(query),
+        )
         .toList();
     final cleared = widget.candidates.where((item) => item.hasPublishedVideo).length;
     final chapters = widget.candidates.fold<int>(0, (sum, item) => sum + item.chapterCandidates.length);
@@ -1633,9 +2027,9 @@ class _SkinSourceReviewScreenState extends State<SkinSourceReviewScreen> {
                     size: 18,
                     color: item.hasPublishedVideo ? gc.sage : gc.textTertiary,
                   ),
-                  onTap: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute(builder: (_) => _ReviewDetailScreen(candidate: item)),
-                  ),
+                  onTap: () => Navigator.of(
+                    context,
+                  ).push<void>(MaterialPageRoute(builder: (_) => _ReviewDetailScreen(candidate: item))),
                 );
               },
             ),
@@ -1683,7 +2077,10 @@ class _ReviewDetailScreen extends StatelessWidget {
                 'eligible: ${item.publicationEligible} · hosted URL: ${item.publicVideoUrl ?? 'none'}',
           ),
           const SizedBox(height: 10),
-          Text('Candidate chapter anchors', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text)),
+          Text(
+            'Candidate chapter anchors',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gc.text),
+          ),
           const SizedBox(height: 6),
           for (final cue in item.chapterCandidates)
             Padding(
@@ -1691,7 +2088,13 @@ class _ReviewDetailScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(width: 58, child: Text('${(cue.startMs / 1000).toStringAsFixed(1)}s', style: TextStyle(fontSize: 12, color: gc.accent))),
+                  SizedBox(
+                    width: 58,
+                    child: Text(
+                      '${(cue.startMs / 1000).toStringAsFixed(1)}s',
+                      style: TextStyle(fontSize: 12, color: gc.accent),
+                    ),
+                  ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1716,7 +2119,10 @@ class _ReviewDetailScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label.toUpperCase(), style: TextStyle(fontSize: 10, letterSpacing: 1.2, color: context.gc.textTertiary)),
+          Text(
+            label.toUpperCase(),
+            style: TextStyle(fontSize: 10, letterSpacing: 1.2, color: context.gc.textTertiary),
+          ),
           const SizedBox(height: 3),
           Text(value, style: const TextStyle(fontSize: 14, height: 1.45)),
         ],
