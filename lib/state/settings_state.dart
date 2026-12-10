@@ -173,6 +173,26 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int trainAgainMin = 0;
   bool smartReminder = false;
   bool onboarded = false;
+
+  /// The canonical account this installation's local fitness data belongs to.
+  /// Null means the data predates authentication or was never claimed.
+  String? ownerAccountId;
+
+  bool get hasLocalProgress =>
+      sessions.isNotEmpty ||
+      onboarded ||
+      routines.isNotEmpty ||
+      notes.isNotEmpty ||
+      measures.isNotEmpty ||
+      shots.isNotEmpty;
+
+  /// Associates the existing local records with [accountId] after the owner
+  /// explicitly confirms they own them.
+  void bindLocalOwner(String accountId) {
+    ownerAccountId = accountId;
+    _persist();
+    notifyListeners();
+  }
   bool alarmAllowed = true;
   int? alarmAskedAt;
   String language = 'en';

@@ -306,11 +306,23 @@ void main() {
 
     const allowed = {'YouCan', 'YOUCAN', 'GYM · MANE', 'M', 'F', 'kg', 'lb', 'cm', 'EN', 'ES', 'NFC'};
 
+    // SKIN-B10: the public video library and its 94 source records ship in
+    // English only for this launch. Localizing the catalog is a separate
+    // content task; no other screen is exempt.
+    // V20: the video-first landing and its editorial configuration are also
+    // English-only content surfaces for this relaunch.
+    const englishOnlyForLaunch = {
+      'skin_video_library.dart',
+      'skin_video_home.dart',
+      'skin_video_editorial.dart',
+    };
+
     final offenders = <String>[];
 
     final ui = [Directory('lib/screens'), Directory('lib/widgets'), Directory('lib/app')];
     for (final f in ui.expand((d) => d.listSync(recursive: true)).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
+      if (englishOnlyForLaunch.contains(f.uri.pathSegments.last)) continue;
       final src = f.readAsStringSync();
       for (final m in pattern.allMatches(src)) {
         final text = m.group(1)!;

@@ -104,10 +104,7 @@ class SkinPlayerState extends State<SkinPlayer> with WidgetsBindingObserver {
       return;
     }
     final ms = value.position.inMilliseconds;
-    final cue = widget.lesson.chapters.lastWhere(
-      (c) => c.startMs <= ms,
-      orElse: () => widget.lesson.chapters.first,
-    );
+    final cue = widget.lesson.chapterAt(ms) ?? widget.lesson.chapters.first;
     if (_step != cue.index) {
       _step = cue.index;
       widget.onAction(cue.index);
@@ -132,6 +129,15 @@ class SkinPlayerState extends State<SkinPlayer> with WidgetsBindingObserver {
     if (!widget.lesson.capabilities.contains(ContentCapability.seek)) return;
     final cue = widget.lesson.chapters.where((c) => c.index == index).firstOrNull;
     if (cue != null) _seek(cue.startMs);
+  }
+
+  /// Pauses playback without leaving the player (used when a guided step
+  /// boundary should hold the learner).
+  void pause() => _player?.pause();
+
+  /// Seeks back to the start of the chapter currently being followed.
+  void replayAction() {
+    if (_step case final step?) selectAction(step);
   }
 
   Future<void> _seek(int target) async {

@@ -6,10 +6,14 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import '../auth/youcan_auth.dart';
 import '../theme/app_colors.dart';
 import 'connect_api.dart';
+import 'connect_availability.dart';
 import 'connect_calls.dart';
 import 'connect_contact.dart';
+import 'connect_demo_data.dart';
+import 'connect_dev.dart';
 import 'connect_entry.dart';
 import 'connect_image.dart';
 import 'connect_push.dart';
@@ -20,26 +24,54 @@ import 'connect_thread.dart';
 class ConnectWorkspace extends StatefulWidget {
   const ConnectWorkspace({
     super.key,
-    required this.auth,
+    this.auth,
+    this.demoRole,
+    this.devIdentity,
     required this.preference,
     required this.onAccountChange,
     this.onExit,
-  });
-  final ClerkAuthState auth;
+  }) : assert(auth != null || demoRole != null || devIdentity != null,
+            'Connect needs a Clerk identity, a demo role or a development identity');
+  final ClerkAuthState? auth;
+
+  /// When set, the workspace runs against the isolated in-memory demo service
+  /// instead of the production Connect API.
+  final DemoRole? demoRole;
+
+  /// Development-only identity for a loopback Connect server (see [devConnectIdentity]).
+  final DevConnectIdentity? devIdentity;
   final String preference;
   final ValueChanged<bool> onAccountChange;
   final VoidCallback? onExit;
+
+  /// Landing tab after a first-time profile save.
+  ///
+  /// Trainer views are Today, Clients, Connect, Schedule, Profile; client views
+  /// are My trainer, Connect, Schedule, Profile. A pending trainer applicant is
+  /// still a client, so they land on Profile to see their review status.
+  @visibleForTesting
+  static int tabAfterProfile({required bool trainer, required String preference}) =>
+      trainer ? 4 : (preference == 'trainer' ? 3 : 0);
 
   @override
   State<ConnectWorkspace> createState() => _ConnectWorkspaceState();
 }
 
 class _ConnectWorkspaceState extends State<ConnectWorkspace> {
+  DemoIdentity? get _demo => widget.demoRole == null ? null : DemoIdentity(widget.demoRole!);
+
   late final _session = ConnectSession(
-    ConnectApi(
-      () async => (await widget.auth.sessionToken()).jwt,
-      ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${widget.auth.user!.id}'),
-    ),
+    _demo == null
+        ? widget.devIdentity != null
+            ? ConnectApi(
+                () async => widget.devIdentity!.token,
+                ConnectStorage('youcan.connect.dev.${widget.devIdentity!.userId}'),
+              )
+            : ConnectApi(
+                () async => (await widget.auth!.sessionToken()).jwt,
+                ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${widget.auth!.user!.id}'),
+              )
+        : DemoConnectApi(_demo!),
   );
   late final _push = ConnectPush(_session.api);
   int _tab = 0;
@@ -63,6 +95,11 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
 
   Future<void> _logout({bool? switchAccount}) async {
     if (_signingOut) return;
+    if (_demo != null || widget.devIdentity != null) {
+      await _session.clearPrivateData();
+      if (mounted) Navigator.of(context).maybePop();
+      return;
+    }
     if (_accountError == null && _session.outgoing.isNotEmpty) {
       final confirmed = await showDialog<bool>(
         context: context,
@@ -86,7 +123,7 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
       await _push.disable();
       await _session.clearPrivateData();
       widget.onAccountChange(_switching);
-      await widget.auth.signOut();
+      await signOutYouCan(widget.auth!);
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -200,7 +237,12 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
             preference: widget.preference,
             onLogout: _logout,
             onSwitch: () => _logout(switchAccount: true),
-            onCreated: () => setState(() => _tab = widget.preference == 'trainer' ? 3 : 0),
+            onCreated: () => setState(
+              () => _tab = ConnectWorkspace.tabAfterProfile(
+                trainer: _session.trainer,
+                preference: widget.preference,
+              ),
+            ),
             push: _push,
           ),
         );
@@ -261,8 +303,14 @@ class _ConnectWorkspaceState extends State<ConnectWorkspace> {
       return Scaffold(
         appBar: AppBar(
           leading: widget.onExit == null ? null : BackButton(onPressed: widget.onExit),
-          title: Text(trainer ? 'Trainer workspace' : 'YouCan Connect'),
+          title: Text('${trainer ? 'Trainer workspace' : 'YouCan Connect'}${_demo != null ? ' · demo' : ''}'),
           actions: [
+            if (_demo != null)
+              IconButton(
+                tooltip: 'Switch demo role',
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.swap_horiz),
+              ),
             if (!trainer)
               IconButton(
                 tooltip: 'Join with invitation',
@@ -673,8 +721,8 @@ class _ProfileEditorState extends State<_ProfileEditor> {
           ('experience', 'Coaching experience', 500),
           ('specialties', 'Specializations', 500),
           ('languages', 'Languages', 250),
-          ('availability', 'Coaching availability', 500),
-          ('working_hours', 'Working hours and time zone', 500),
+          ('availability', 'Availability note (public)', 500),
+          ('working_hours', 'Working-hours note (public)', 500),
         ])
           ConnectField(
             key,
@@ -792,8 +840,15 @@ class _ProfileEditorState extends State<_ProfileEditor> {
           ),
         const SizedBox(height: 15),
         FilledButton.tonal(onPressed: _edit, child: Text(name.isEmpty ? 'Add my name' : 'Edit profile')),
-        if (widget.session.trainer)
+        if (widget.session.trainer) ...[
           OutlinedButton(onPressed: _trainer, child: const Text('Edit professional details')),
+          OutlinedButton(
+            onPressed: () => Navigator.of(
+              context,
+            ).push<void>(MaterialPageRoute(builder: (_) => ConnectAvailability(session: widget.session))),
+            child: const Text('Weekly availability'),
+          ),
+        ],
         if (name.isNotEmpty && user['trainer_review'] == 'none')
           OutlinedButton(onPressed: _requestTrainerReview, child: const Text('Request trainer review')),
         if (user['trainer_review'] == 'pending')
@@ -1272,9 +1327,13 @@ class _ConnectFormState extends State<_ConnectForm> {
                       maxLength: field.max,
                       minLines: field.multiline ? 2 : 1,
                       maxLines: field.multiline ? 5 : 1,
-                      decoration: InputDecoration(labelText: field.promptAbove ? null : field.label, counterText: ''),
-                      validator: (value) =>
-                          field.requiredValue && (value ?? '').trim().isEmpty ? 'This field is required' : null,
+                      decoration: InputDecoration(
+                        labelText: field.promptAbove ? null : field.label,
+                        counterText: '',
+                      ),
+                      validator: (value) => field.requiredValue && (value ?? '').trim().isEmpty
+                          ? 'This field is required'
+                          : null,
                       onSaved: (value) => _values[field.key] = (value ?? '').trim(),
                     ),
                   ),

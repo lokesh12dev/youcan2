@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "忘記結束了？",
   "forgotEndBody": "你的最後一組在 {time}。如果你在那時就停了，請在那個時間結束訓練，這樣時長才正確。",
   "forgotEndAction": "在 {time} 結束",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 堂影片課程 · 免費"
 }

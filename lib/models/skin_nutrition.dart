@@ -202,6 +202,9 @@ class SkinLesson {
   final int revision;
   final String? assetHash;
   final List<ChapterInfo> chapters;
+
+  /// The verified chapter containing [positionMs].
+  ChapterInfo? chapterAt(int positionMs) => chapterAtPosition(chapters, positionMs);
   final LessonMediaAsset? media;
   final double? measuredServings;
   final double? finishedYieldGrams;
@@ -365,6 +368,19 @@ class PortionLine {
   final Macros per100;
 
   Macros get total => per100 * (grams / 100);
+}
+
+/// Resolves the chapter containing [positionMs]. Chapters are ordered by
+/// start time; a position before the first boundary belongs to the first
+/// chapter, and a position after the last belongs to the last.
+ChapterInfo? chapterAtPosition(List<ChapterInfo> chapters, int positionMs) {
+  if (chapters.isEmpty) return null;
+  var current = chapters.first;
+  for (final chapter in chapters) {
+    if (chapter.startMs > positionMs) break;
+    current = chapter;
+  }
+  return current;
 }
 
 /// Video chapter info

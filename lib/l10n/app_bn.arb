@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "শেষ করতে ভুলে গেছেন?",
   "forgotEndBody": "আপনার শেষ সেট ছিল {time}-এ। যদি সেখানেই থেমে থাকেন, সময়কাল ঠিক রাখতে ওয়ার্কআউট ওই সময়েই শেষ করুন।",
   "forgotEndAction": "{time}-এ শেষ করুন",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "৯৪টি ভিডিও পাঠ · বিনামূল্যে"
 }

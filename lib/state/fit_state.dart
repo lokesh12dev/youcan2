@@ -150,6 +150,7 @@ class FitState extends FitCore
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
+      ownerAccountId = data['owner'] as String?;
       favorites
         ..clear()
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -685,6 +686,7 @@ class FitState extends FitCore
         if (trainAgainMin > 0) 'trainAgain': trainAgainMin,
         'alarmAskedAt': alarmAskedAt,
         'onboarded': onboarded,
+        if (ownerAccountId != null) 'owner': ownerAccountId,
         'favorites': favorites,
         'notes': notes.map((n) => n.toJson()).toList(),
         if (noteFolders.isNotEmpty) 'noteFolders': noteFolders.map((f) => f.toJson()).toList(),
@@ -916,6 +918,7 @@ class FitState extends FitCore
     trainAgainMin = 0;
     TrainReminder.instance.cancel();
     onboarded = false;
+    ownerAccountId = null;
     strengthExerciseId = null;
     _photoBytes = null;
     _photoCacheKey = null;
@@ -986,6 +989,7 @@ class FitState extends FitCore
     heatTone = map['heatTone'] as String? ?? heatTone;
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
+    ownerAccountId ??= map['owner'] as String?;
     favorites
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));

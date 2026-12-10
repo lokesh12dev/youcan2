@@ -9,11 +9,16 @@ import 'package:youcan/catalog/skin_release.dart';
 import 'package:youcan/l10n/l10n.dart';
 import 'package:youcan/models/nutrition.dart';
 import 'package:youcan/models/skin_nutrition.dart';
-import 'package:youcan/screens/nutrition/skin_explore.dart';
-import 'package:youcan/screens/nutrition/skin_category.dart';
+import 'package:youcan/models/skin_video_candidate.dart';
 import 'package:youcan/screens/nutrition/skin_hub.dart';
 import 'package:youcan/screens/nutrition/skin_lesson.dart';
+import 'package:youcan/screens/nutrition/skin_library.dart';
+import 'package:youcan/screens/nutrition/skin_routine.dart';
+import 'package:youcan/screens/nutrition/skin_search.dart';
 import 'package:youcan/screens/nutrition/skin_setup.dart';
+import 'package:youcan/screens/nutrition/skin_video_home.dart';
+import 'package:youcan/screens/nutrition/skin_video_editorial.dart';
+import 'package:youcan/screens/nutrition/skin_video_library.dart';
 import 'package:youcan/services/backup_zip.dart';
 import 'package:youcan/services/food_library.dart';
 import 'package:youcan/services/local_store.dart';
@@ -27,6 +32,19 @@ import 'support/skin_catalog_samples.dart';
 void main() {
   final samples = sampleCatalog();
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  // SkinVideoHomeScreen reads the 94-record JSON from the asset bundle. Asset
+  // I/O needs the real event loop in widget tests, so pump it inside runAsync.
+  Future<void> pumpSkinHub(WidgetTester tester, Widget app) async {
+    await tester.pumpWidget(app);
+    await tester.runAsync(() async {
+      for (var attempt = 0; attempt < 80 && find.text('Start watching').evaluate().isEmpty; attempt++) {
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+        await tester.pump();
+      }
+    });
+    await tester.pumpAndSettle();
+  }
 
   setUpAll(() async {
     FoodLibrary.parse(File('assets/data/foods.tsv').readAsStringSync());
@@ -198,12 +216,13 @@ void main() {
     ('narrow dark RTL', AppTheme.dark, TextDirection.rtl, 320.0, 2.0),
     ('wide AMOLED', AppTheme.amoled, TextDirection.ltr, 1120.0, 1.0),
   ]) {
-    testWidgets('Explore → collection → back at $label', (tester) async {
+    testWidgets('video home → collection → lesson and back at $label', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 760);
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(
+      await pumpSkinHub(
+        tester,
         MaterialApp(
           theme: theme,
           builder: (context, child) => Directionality(
@@ -216,44 +235,164 @@ void main() {
           home: const SkinHub(),
         ),
       );
-      await tester.pumpAndSettle();
+      expect(find.byType(SkinVideoHomeScreen), findsOneWidget);
+      expect(find.text('The everyday wellness edit'.toUpperCase()), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text(t.skinDailyRoutines),
-        160,
+        find.text('Daily Routines'),
+        200,
         scrollable: find
-            .descendant(of: find.byType(SkinExploreScreen), matching: find.byType(Scrollable))
+            .descendant(of: find.byType(SkinVideoHomeScreen), matching: find.byType(Scrollable))
             .first,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(t.skinDailyRoutines));
+      final routinesBanner = find.ancestor(
+        of: find.text('Daily Routines'),
+        matching: find.byType(GestureDetector),
+      ).first;
+      await tester.ensureVisible(routinesBanner);
       await tester.pumpAndSettle();
-      expect(find.byType(SkinCategoryScreen), findsOneWidget);
-      final lessonTitle = find.text('Make sense of a morning and evening routine');
+      await tester.tap(routinesBanner);
+      await tester.pumpAndSettle();
+      expect(find.byType(SkinVideoCategoryScreen), findsOneWidget);
+      final lessonTitle = find.text('Parallel skincare routines for dry and oily skin').first;
       await tester.scrollUntilVisible(
         lessonTitle,
         160,
         scrollable: find
-            .descendant(of: find.byType(SkinCategoryScreen), matching: find.byType(Scrollable))
+            .descendant(of: find.byType(SkinVideoCategoryScreen), matching: find.byType(Scrollable))
             .first,
       );
       await tester.ensureVisible(lessonTitle);
       await tester.pumpAndSettle();
       expect(lessonTitle.hitTestable(), findsOneWidget);
       await tester.tap(lessonTitle);
-      await tester.pumpAndSettle();
-      expect(find.byType(SkinLessonScreen), findsOneWidget);
-      expect(lessonTitle, findsOneWidget);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.byType(SkinVideoLessonScreen), findsOneWidget);
+      expect(lessonTitle, findsWidgets);
 
-      await tester.tap(find.byTooltip('Back'));
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
-      expect(find.byType(SkinCategoryScreen), findsOneWidget);
-      await tester.scrollUntilVisible(find.byTooltip('Back'), -160, scrollable: find.byType(Scrollable).first);
+      expect(find.byType(SkinVideoCategoryScreen), findsOneWidget);
+      // The collection banner (and its back button) is scrolled off after
+      // opening a lesson; use the system back gesture instead.
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
-      expect(find.byType(SkinExploreScreen), findsOneWidget);
+      expect(find.byType(SkinVideoHomeScreen), findsOneWidget);
     });
   }
+
+  test('V20 editorial configuration partitions all 94 records exactly once', () {
+    final records = (jsonDecode(File('assets/skin/video_candidates.json').readAsStringSync()) as List<dynamic>)
+        .cast<Map<String, dynamic>>();
+    expect(records, hasLength(94));
+
+    final byCategory = <String, List<Map<String, dynamic>>>{};
+    for (final record in records) {
+      byCategory.putIfAbsent(record['category'] as String, () => []).add(record);
+    }
+    expect(byCategory.map((category, rows) => MapEntry(category, rows.length)), {
+      'Glow Drinks': 21,
+      'Food recipes': 28,
+      'Homemade face masks': 18,
+      'Skincare products': 11,
+      'Daily routines': 4,
+      'DIY topical': 6,
+      'Body care': 4,
+      'Hair care': 2,
+    });
+
+    expect(skinVideoCategories, hasLength(8));
+    expect({for (final editorial in skinVideoCategories) editorial.category}, byCategory.keys.toSet());
+    expect(skinVideoHero.videoId, 'V006');
+    expect(skinVideoHero.videoId, isNot('V001'));
+
+    for (final editorial in skinVideoCategories) {
+      final rows = byCategory[editorial.category]!;
+      final ids = {for (final row in rows) row['id'] as String};
+      expect(ids, isNotEmpty, reason: editorial.category);
+      expect(ids, contains(editorial.featuredId), reason: editorial.category);
+      expect(editorial.featuredId, isNot(rows.first['id']), reason: '${editorial.category} featured must not be the first record');
+
+      final subIds = [for (final sub in editorial.subCollections) ...sub.ids];
+      expect(subIds.toSet(), ids, reason: '${editorial.category} sub-collections must cover exactly its records');
+      expect(subIds.toSet(), hasLength(subIds.length), reason: '${editorial.category} lists no duplicate records');
+      expect(File(editorial.asset).existsSync(), isTrue, reason: editorial.asset);
+    }
+    expect(File(skinVideoHero.asset).existsSync(), isTrue);
+  });
+
+  testWidgets('video home is editorial and does not expose internal catalogue chrome', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 760);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await pumpSkinHub(tester, MaterialApp(theme: AppTheme.dark, home: const SkinHub()));
+
+    expect(find.byType(SkinVideoHomeScreen), findsOneWidget);
+    expect(find.text('THE EVERYDAY WELLNESS EDIT'), findsOneWidget);
+    expect(find.text('Start watching'), findsOneWidget);
+    expect(find.text('Explore'), findsNothing);
+    expect(find.text('Original video library'), findsNothing);
+    expect(find.text('Build my routine'), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget.runtimeType.toString().startsWith('SegmentedButton')), findsNothing);
+    expect(find.textContaining(RegExp(r'\bV\d{3}\b')), findsNothing);
+    expect(
+      File('lib/screens/nutrition/skin_video_library.dart').readAsStringSync(),
+      isNot(contains('LessonMode')),
+      reason: 'the Watch/Follow/Read selector must not return',
+    );
+  });
+
+  testWidgets('integrated lesson details stay readable at narrow large text', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 760);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final records = (jsonDecode(File('assets/skin/video_candidates.json').readAsStringSync()) as List<dynamic>)
+        .cast<Map<String, dynamic>>();
+    final candidate = SkinVideoCandidate.fromJson(records.firstWhere((row) => row['id'] == 'V006'));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: SkinVideoLessonScreen(candidate: candidate, playbackEnabled: false, mediaUrl: '', isSaved: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('What you will need'), 300);
+    await tester.ensureVisible(find.text('What you will need'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('What you will need'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ingredients & materials'), findsOneWidget);
+    expect(find.text('Beetroot'), findsOneWidget);
+    expect(find.text('seen on screen'), findsOneWidget);
+    expect(find.text('No measured amounts'), findsOneWidget);
+    expect(find.textContaining('[visual]'), findsNothing);
+
+    await tester.scrollUntilVisible(find.text('Good to know'), 200);
+    await tester.ensureVisible(find.text('Good to know'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Good to know'));
+    await tester.pumpAndSettle();
+    expect(find.text('Before you try this'), findsOneWidget);
+    expect(find.text('Keep hot liquids and steam away from the face.'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Descriptive transcript'), 200);
+    await tester.ensureVisible(find.text('Descriptive transcript'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Descriptive transcript'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sampled cues, not a verbatim caption track. Tap a moment to jump to it.'), findsOneWidget);
+
+    expect(tester.takeException(), isNull);
+  });
 
   test('member catalog excludes draft recipes, products and all source occurrences', () async {
     final catalog = SkinCatalog.instance;
@@ -335,15 +474,18 @@ void main() {
   });
 
   testWidgets('member can skip the assessment and enter a personal step before saving', (tester) async {
-    await tester.pumpWidget(
+    await pumpSkinHub(
+      tester,
       MaterialApp(
         theme: AppTheme.dark,
         home: const SkinHub(),
       ),
     );
+
+    await tester.tap(find.byTooltip('My Routine'));
     await tester.pumpAndSettle();
-    
-    await tester.tap(find.text(t.skinStartAssessment));
+    expect(find.byType(SkinRoutineScreen), findsOneWidget);
+    await tester.tap(find.text(t.buildMyRoutine));
     await tester.pumpAndSettle();
     expect(find.byType(SkinSetupScreen), findsOneWidget);
 
@@ -395,6 +537,23 @@ void main() {
         expect(known, contains(product.category), reason: product.id);
         expect(product.ingredients, isNotEmpty, reason: product.id);
       }
+    });
+
+    testWidgets('a search result ingredient opens its reviewed detail', (tester) async {
+      final ingredient = samples.ingredients.firstWhere((item) => item.name.isNotEmpty);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: SkinSearchScreen(initialQuery: ingredient.name, catalog: samples),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final result = find.descendant(of: find.byType(ListView), matching: find.text(ingredient.name)).first;
+      await tester.ensureVisible(result);
+      await tester.tap(result);
+      await tester.pumpAndSettle();
+      expect(find.byType(SkinIngredientScreen), findsOneWidget);
+      expect(find.text(ingredient.name), findsWidgets);
     });
   });
 

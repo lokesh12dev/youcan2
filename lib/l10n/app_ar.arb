@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "نسيت الإنهاء؟",
   "forgotEndBody": "كانت آخر مجموعة لك عند {time}. إذا توقفت هناك، فأنهِ التمرين في ذلك الوقت لتكون المدة صحيحة.",
   "forgotEndAction": "إنهاء عند {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 درس فيديو · مجانًا"
 }

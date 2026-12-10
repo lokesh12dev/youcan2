@@ -1,5 +1,28 @@
 # YouCan acceptance — December 9, 2026
 
+## V11.1 authentication checkpoint
+
+### Live development verification (V14)
+
+- **Email OTP sign-in: VERIFIED ON IOS SIMULATOR.** The configured app (Application A, `ins_3N8Hpt8jY8P1vOO9IFzoiR6dbvL`) signed in as the synthetic client account through the real Clerk API; the welcome screen was removed only after the session was established (`integration_test/live_auth_driver.dart`).
+- **Session restoration: VERIFIED ON IOS SIMULATOR.** After relaunch, the Keychain-backed session skipped the welcome screen (`integration_test/live_session_driver.dart`).
+- **Connect shared identity: VERIFIED ON IOS SIMULATOR.** Connect opened with the existing session and showed no client/trainer sign-in or session-required screen (`integration_test/live_connect_driver.dart`).
+- **Web:** the configured build renders the real Clerk environment and welcome at `http://localhost:8650/`. Full web sign-in is blocked by Clerk's development-instance browser check (`dev_browser_unauthenticated`), which requires a Clerk dev-browser cookie the Flutter beta SDK does not establish. `127.0.0.1` is also rejected by Clerk; use `localhost`.
+- **Google OAuth:** the button is enabled from the real environment, but interactive account selection was not executed. **Apple:** disabled in Application A.
+
+Authentication ownership moved to the application root. `YouCanApp` now starts an `AuthGate` that owns the single `ClerkAuthState`; the fitness shell is only built after a session is resolved. Connect consumes that shared identity through `YouCanAuthScope` and no longer starts its own Clerk flow (`lib/connect/connect_auth.dart` was removed).
+
+- Signed-out first launch shows the branded welcome screen with real Google/Apple OAuth actions through `ClerkAuthState.ssoSignIn`, phone and email code flows, registration and recovery.
+- Secure restoration uses the existing `SecureClerkPersistor` at the root. Restoring, slow restore, retry, recoverable failure, offline continuation and signed-out states are distinct; no dashboard is shown before resolution.
+- Native OAuth uses the external browser with the `youcan://auth-callback` redirect (registered on iOS and Android) and completes through the SDK deep-link parser. Web uses the page URL as the redirect. The Clerk instance must allow the redirect URL and enable Google/Apple.
+- Direct links to `/skin-nutrition` are guarded; the requested destination is resumed after sign-in. Server resources remain protected by the Connect API's own authorization.
+- Local records are bound to the first account. Unowned history requires explicit adoption, and another account is blocked from it rather than shown one user's data.
+- Connect's trainer workspace remains server-role-gated; a trainer is only granted Today/Clients tools after approval. Revocation and pending states stay in the Connect profile.
+
+**Verified locally (V11.2):** `flutter analyze` is clean and the full Flutter suite passes **1,378 tests with 3 optional-fixture skips and 0 failures**. The auth tests cover welcome-first launch, the signed-out deep-link guard through the real app tree, resumption of the requested destination after sign-in, restored sessions, removal of an open protected route when the session is lost, other-account isolation and explicit local-data adoption. The Skin video-library and Explore text now use the localization architecture, so the i18n suite is green. Connect backend type checking passes and its **4 PostgreSQL integration tests** pass, including account deletion and structured availability.
+
+**Blocked by external configuration:** no Clerk publishable key exists in this checkout, and the `youcan2` Vercel project has no environment variables, so production Google/Apple/phone/email delivery, the web OAuth callback and a real signed-in browser run cannot be executed here. The owner must add `CLERK_PUBLISHABLE_KEY`, `YOUCAN_CONNECT_URL`, the legal URLs and the Google/Apple provider configuration in Clerk. Physical-device microphone/camera checks and App Store signing remain hardware/signing items.
+
 **Local acceptance is partial.** Skin & Nutrition's member catalog, personal checklist and recipe diary workflow have app evidence. Connect passed native messaging with Clerk development accounts and OpenWA stopped. Production authentication, delivery and physical-device checks remain open.
 
 **December 9 interface update:** The shared Flutter typography now uses the bundled Inter 4.1 variable font, including headings, Connect, generated workout cards, widgets, share cards, PDFs and the web loading screen. Skin & Nutrition Explore now presents a responsive photo-led category grid using the supplied editorial references, with guide counts when a category has no structured products or plans. The app retains its graphite and warm peach palette.
@@ -81,7 +104,7 @@ Scores reflect observed acceptance coverage, with 10 requiring the relevant rele
 | Skin & Nutrition browsing and checklist | 8 | Browser and simulator journeys; no external accessibility review. |
 | Skin & Nutrition editorial depth | 6 | Seven written guides, eight articles and three structured ingredients; plan, media and product gates pending. |
 | Native Connect and access control | 8 | Real member/trainer development UI, cold-restart outbox recovery and API access checks; production provider verification pending. |
-| Training and structured coaching | 8 | Workout assignment, check-in, meal-plan save, timestamped form review and consultation confirmation have app evidence. Invitations still need a full UI run; availability is shown as trainer-entered profile text. |
+| Training and structured coaching | 8.5 | Workout assignment, check-in, meal-plan save, timestamped form review and consultation confirmation have app evidence. Invitations still need a full UI run. Structured availability (weekly windows, time zone, duration, buffer, blocked dates, bookable slots, server-side booking checks) is implemented and integration-tested; the trainer editor and client slot picker compile but still need an interactive two-account UI run. |
 | Private media, voice and calls | 7 | PDF, video and fixture audio rendered on iOS; two simulators joined a call. Live voice capture and physical-device call quality remain open. |
 | External delivery and release operations | 4 | Pinned OpenWA gateway and operator CLI exercised; live WhatsApp, push and signing pending. |
 

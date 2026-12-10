@@ -5,9 +5,12 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:clerk_flutter/clerk_flutter.dart' show ClerkAuthState;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../auth/account_actions.dart';
+import '../auth/youcan_auth.dart';
 import '../connect/connect_entry.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
@@ -69,6 +72,7 @@ import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
 import 'profile_screen.dart';
+import 'motion_lab_screen.dart';
 import 'strava_sheet.dart';
 
 import '../services/host.dart';
@@ -901,6 +905,8 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
           ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
         ];
+      case 'motion':
+        return const [MotionLabScreen(embedded: true)];
       default:
         return [
           _linkGroup(gc, [
@@ -954,6 +960,7 @@ class SettingsScreen extends StatelessWidget {
         'widgets' => t.sectionWidgets,
         'beta' => t.sectionBeta,
         'data' => t.sectionData,
+        'motion' => t.motionLabTitle,
         'about' => t.aboutYoucan,
         _ => titleCase(t.support),
       };
@@ -1052,6 +1059,9 @@ class SettingsScreen extends StatelessWidget {
         (t.stravaRow, PhosphorIconsRegular.export),
         (t.clearWorkouts, PhosphorIconsRegular.barbell),
         (t.resetData, PhosphorIconsRegular.trash),
+      ]),
+      _Category('motion', PhosphorIconsRegular.sparkle, _sectionTitle('motion'), [
+        (t.motionLab, PhosphorIconsRegular.sparkle),
       ]),
       _Category('support', PhosphorIconsRegular.heart, _sectionTitle('support'), [
         (t.reportBug, PhosphorIconsRegular.bug),
@@ -2908,6 +2918,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                           key: const ValueKey('cats'),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (YouCanAuthScope.maybeOf(context) case final auth?) ...[
+                              _AccountTile(auth: auth),
+                              const SizedBox(height: 10),
+                            ],
                             ListTile(
                               contentPadding: const EdgeInsets.symmetric(horizontal: 9),
                               leading: const Icon(Icons.forum_outlined),
@@ -2919,7 +2933,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                             const SizedBox(height: 15),
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
-                              (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),
+                              (const {'home', 'widgets', 'beta', 'motion'}, t.settingsGroupHome),
                               (const {'data', 'support', 'about'}, t.settingsGroupData),
                             ]) ...[
                               Padding(
@@ -3304,6 +3318,69 @@ class _SettingsHomeState extends State<_SettingsHome> {
           _helpGroup(gc, cats, asked),
         ],
       ],
+    );
+  }
+}
+
+class _AccountTile extends StatelessWidget {
+  const _AccountTile({required this.auth});
+
+  final ClerkAuthState auth;
+
+  String get _label {
+    final user = auth.user;
+    if (user == null) return t.accountLabel;
+    final email = user.emailAddresses?.where((item) => item.id == user.primaryEmailAddressId).firstOrNull;
+    if (email != null) return email.emailAddress;
+    final phone = user.phoneNumbers?.where((item) => item.id == user.primaryPhoneNumberId).firstOrNull;
+    if (phone != null) return phone.phoneNumber;
+    return user.username ?? t.accountLabel;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final initial = _label.characters.firstOrNull?.toUpperCase() ?? 'Y';
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: const ValueKey('settings-account'),
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => showAccountActions(context, auth),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border),
+          ),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 19,
+                backgroundColor: gc.accentSoft,
+                child: Text(initial, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.accent)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
+                    Text(t.accountLabel,
+                        style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: gc.textTertiary),
+              const SizedBox(width: 4),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

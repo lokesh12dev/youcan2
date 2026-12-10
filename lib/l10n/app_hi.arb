@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "ख़त्म करना भूल गए?",
   "forgotEndBody": "आपका आख़िरी सेट {time} पर था। अगर आप वहीं रुके थे, तो वर्कआउट उसी समय ख़त्म करें ताकि अवधि सही रहे।",
   "forgotEndAction": "{time} पर ख़त्म करें",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 वीडियो पाठ · निःशुल्क"
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clerk_flutter/clerk_flutter.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -144,10 +145,35 @@ class ConnectPush {
   }
 }
 
-StreamSubscription<RemoteMessage>? watchConnectPush(GlobalKey<NavigatorState> navigator) {
+/// Detaches this device's notification registration for [auth]'s account
+/// before a sign-out that does not go through the Connect workspace.
+///
+/// Sign-out still proceeds if the server cannot be reached; the device token
+/// is re-registered on the next explicit notification opt-in.
+Future<void> detachPushForAccount(ClerkAuthState auth) async {
+  final user = auth.user;
+  if (!connectPushConfigured || user == null) return;
+  final storage = ConnectStorage('youcan.connect.${Uri.encodeComponent(connectBackend)}.${user.id}');
+  final installation = await storage.read('push_installation');
+  if (installation == null) return;
+  final api = ConnectApi(() async => (await auth.sessionToken()).jwt, storage);
+  try {
+    await api.request('DELETE', '/push/$installation');
+    await storage.delete('push_installation');
+    final messaging = await _messaging;
+    await messaging?.setAutoInitEnabled(false);
+  } catch (_) {
+    // Never block sign-out on notification cleanup.
+  } finally {
+    api.close();
+  }
+}
+
+StreamSubscription<RemoteMessage>? watchConnectPush(GlobalKey<NavigatorState> navigator, {bool Function()? canOpen}) {
   if (!connectPushConfigured) return null;
   void open(RemoteMessage message) {
     if (message.data['type'] != 'youcan_connect') return;
+    if (canOpen != null && !canOpen()) return;
     final context = navigator.currentContext;
     if (context != null) unawaited(openConnect(context));
   }

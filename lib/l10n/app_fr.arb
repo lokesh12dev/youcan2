@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "Oublié de terminer ?",
   "forgotEndBody": "Ta dernière série était à {time}. Si tu t'es arrêté là, termine la séance à cette heure pour que la durée soit juste.",
   "forgotEndAction": "Terminer à {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 leçons vidéo · gratuites"
 }
