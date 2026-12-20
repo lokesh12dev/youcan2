@@ -1,6 +1,6 @@
 # YouCan bug register
 
-Last updated: 2026-12-09. Only record defects that are observed or explicitly unverified; never mark a fix verified without evidence. Historical detail for Skin & Nutrition is in `docs/skin-nutrition/MISTAKE_REGISTER.md` (SN-01…SN-15) and is not duplicated here.
+Last updated: 2026-12-20. Only record defects that are observed or explicitly unverified; never mark a fix verified without evidence. Historical detail for Skin & Nutrition is in `docs/skin-nutrition/MISTAKE_REGISTER.md` (SN-01…SN-15) and is not duplicated here.
 
 Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTIME-VERIFIED** · **OPEN** · **FIXED / AUTOMATED** · **FIXED / VERIFIED** · **BLOCKED** (external) · **NOT IMPLEMENTED**.
 
@@ -43,7 +43,9 @@ Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTI
 | SKIN-B04 | High | Reminder permission denial/DST/travel behavior and web private-data migration are unverified. | **OPEN** | Native platform checks pending; web session-only path needs a real browser check. |
 | SKIN-B05 | Medium | Reviewed diet-plan adoption UI has no populated evidence. | **OPEN** | No approved plan exists; add test data only in tests, never member catalog. |
 | SKIN-B06 | Medium | External accessibility review absent; width/theme/text-scale/RTL coverage is widget-level. | **OPEN** | Run VoiceOver and large-text review on iOS. |
-| SKIN-B10 | Medium | The public video-library screen chrome and its 94 lesson records are English-only in every app language. | **OPEN / DOCUMENTED EXEMPTION** | `test/i18n_test.dart` exempts `skin_video_library.dart`, `skin_video_home.dart` and `skin_video_editorial.dart` for the V20 launch; translate the chrome and catalog text, then remove the exemption. The explore entry point is localized. |
+| SKIN-B10 | Medium | The public video-library screen chrome and its 94 lesson records are English-only in every app language. | **OPEN / DOCUMENTED EXEMPTION** | `test/i18n_test.dart` exempts `skin_video_library.dart`, `skin_video_home.dart` and `skin_video_editorial.dart` for the V20 launch, and since V21 also `care_home.dart`, `care_category.dart`, `care_lesson.dart`, `care_style.dart` and `care_widgets.dart`. Translate the chrome and catalog text, then remove the exemption. The explore entry point is localized. |
+| SKIN-B12 | Medium | The 420 care videos stream only from the upstream `v1.pinimg.com` CDN; there is no controlled hosting or offline download, so a removed or region-blocked pin cannot play. | **OPEN / RUNTIME-VERIFIED (WEB)** | 420/420 source MP4s answered HTTP 206 `video/mp4` on 2026-12-20; Skin and Hair clips played in the browser with `readyState 4` and advancing `currentTime`. The lesson falls back to the bundled poster with Retry. A controlled media store or download option would close it. |
+| SKIN-B13 | Low | The bundled `assets/skin/care_catalogue.json` streams third-party pin media and the thumbnails were extracted from the 2.7.0 APK; rights provenance of the 420 clips is the pins' own and was not independently verified. | **OPEN / OWNER-CONFIRMED BASIS** | Same basis as SKIN-B01: the owner directed the relaunch; this library links the public pins instead of rehosting them. Independent rights review remains external. |
 | SKIN-B07 | Medium | Search-result ingredient tiles had a dead tap handler (`TODO`), so ingredient detail could not be opened from search. | **FIXED / AUTOMATED** | `skin_search.dart` now pushes `SkinIngredientScreen`; catalog injection added for tests. Regression: `skin_nutrition_test.dart` → "a search result ingredient opens its reviewed detail". iOS runtime check pending. |
 | SKIN-B11 | Low | Loading the 94-record catalogue with `rootBundle.loadString` offloaded UTF-8 decoding to an isolate (payload over the 50 KB threshold), so widget tests under fake async never completed the load and the video home stayed on its spinner. | **FIXED / AUTOMATED** | `SkinVideoCandidate.loadAll` reads the bundle bytes and decodes them inline; `skin_nutrition_test.dart` navigates home → collection → lesson at three widths and the lesson details at 320 px / 2× text. Runtime: the local web build renders the home and lesson in the browser. |
 
@@ -51,7 +53,8 @@ Status: **PLANNED** · **IMPLEMENTED** · **AUTOMATED-TEST VERIFIED** · **RUNTI
 
 | ID | Severity | Defect | Status | Evidence / next action |
 | --- | --- | --- | --- | --- |
-| OPS-B01 | High | The production Vercel alias serves a stale deployment; the latest verified V18 commits exist only as Preview deployments. | **OPEN** | `vercel inspect https://youcan2.vercel.app` → `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG`, target production, Ready, created 2026-12-08 23:03 IST. Latest preview `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` created 2026-12-09 15:25 IST. Promote only after owner authorization and a production-env check. |
+| OPS-B01 | High | The production Vercel alias serves a stale deployment; the latest verified V18 commits exist only as Preview deployments. | **FIXED / VERIFIED** | Superseded: on 2026-12-20 `https://youcan2.vercel.app` serves `dpl_BJRjXrGM2MeS2K4AQJwTMy7gqfh3` (production, Ready) built from `main` `cb34d6f`, with the V21 care library verified in the browser. |
+| OPS-B02 | Low | `motion_test.dart` → "RollingCounter rolls to the new value" failed once in a full-suite run while a web release build was compiling on the same machine, then passed in isolation and in the next clean full run (1,437 passed). | **OPEN / FLAKY** | Timing-sensitive animation assertion; reproduce under load before changing the test or the widget. |
 
 ## Product gaps (not defects, but required and unfinished)
 
