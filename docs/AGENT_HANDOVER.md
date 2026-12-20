@@ -1,19 +1,19 @@
 # YouCan agent handover
 
-Last updated: 2026-12-20, V21 care library relaunch (420 demonstrations) committed and the YouCan 2.7.0 APK published as release `v2.7.0`.
+Last updated: 2026-12-10, V20 video-first Skin & Nutrition relaunch deployed.
 
 **Read order:** `AGENTS.md` → `docs/PROJECT_STATE.md` → this file → `docs/PRODUCT_REQUIREMENTS.md` → the relevant detailed report.
 
 ## Current checkpoint
 
-- Repository: `lokesh12dev/youcan2`, local `/Users/m.lokesh/youcan2`.
-- Branch: `main` (PR #1 merged at `9de9115`).
-- Code checkpoint: **`cb34d6f`** (`feat(skin): V21 care library relaunch with 420 demonstrations`).
-- Previous checkpoint: `9de9115` (V20 video-first Skin & Nutrition relaunch merged).
+- Repository: `lokesh12dev/youcan2`, local `/Users/m.lokesh/newyoucan1/YouCan`.
+- Branch: `codex/skin-video-library-local-review`; PR #1 open against `main`.
+- Code checkpoint: **`323f7a5`** (`feat(skin): V20 video-first Skin & Nutrition relaunch`).
+- Previous checkpoint: `f0a1014` (`docs: record public video library launch and live evidence`).
+- Video publication: `7c3ec0c` (`feat(skin): publish all 94 video lessons with hosted media`).
 - V18 auth checkpoint: `792766f` (`feat(auth): V18 Google-only public authentication`).
-- Release: `v2.7.0` with `YouCan.apk` (338,179,914 bytes) at https://github.com/lokesh12dev/youcan2/releases/tag/v2.7.0.
-- Working tree: clean after `cb34d6f`; confirm with `git status` before editing.
-- Production: https://youcan2.vercel.app/ serves the V21 care library (Skin · 210 / Hair · 210 verified in the browser).
+- Working tree: docs-only update after `323f7a5`; confirm with `git status` before editing.
+- Production: `dpl_6XULr5v2YYZHZNqbectWohrYU6t4`, Ready, aliased to `https://youcan2.vercel.app`.
 
 ## What changed in this checkpoint (V18 Google-only)
 
@@ -174,11 +174,3 @@ See `docs/BUG_REGISTER.md`. Highest priority:
 - Commit: `323f7a5` on `codex/skin-video-library-local-review`. PR: #1.
 - Deployment: `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (`youcan2-6cqckp5yr-lokesh-online.vercel.app`), production, Ready, aliased to `https://youcan2.vercel.app`; the live V20 landing and lesson were opened in the browser.
 
-
-### 2026-12-20 — V21 care library relaunch (420 demonstrations) + YouCan 2.7.0 release
-- Changes: `lib/models/care_video.dart`, `lib/services/care_video_store.dart`, `lib/screens/nutrition/care_home.dart`, `care_category.dart`, `care_lesson.dart`, `care_style.dart`, `care_widgets.dart` (new); `skin_hub.dart` (loads the care catalogue, renders `CareHomeScreen`); `assets/skin/care_catalogue.json` + `assets/care_videos/` (420 JPGs); `pubspec.yaml`; `test/skin_nutrition_test.dart`; `test/i18n_test.dart`; `docs/skin-nutrition/V21_CARE_LIBRARY.md` (new).
-- Verification: `flutter analyze` clean; full suite **1,437 passed / 3 skipped / 0 failed**; targeted care/i18n/skin suites **67 passed**; local release web build + Playwright: home Skin · 210 / Hair · 210, category grid, Skin lesson 56.17 s (`readyState 4`, 0 → 5.95 s), Hair lesson 29.68 s (0 → 6.0 s), saved/recent/resume persisted, **420/420** thumbnails decoded, zero console errors. Production re-verified after deploy with the same flows.
-- Bugs fixed: OPS-B01 (production alias current). Bugs remaining: SKIN-B10 (English-only care surfaces), SKIN-B12 (upstream CDN dependency), SKIN-B13 (rights provenance), OPS-B02 (motion test flake under load); AUTH/CON/SKIN/GAP items unchanged.
-- Commit: `cb34d6f`  Release: `v2.7.0` (YouCan.apk, 338,179,914 bytes)  Deployment: `dpl_BJRjXrGM2MeS2K4AQJwTMy7gqfh3` → https://youcan2.vercel.app
-- Exact next action: run one care lesson on the iOS Simulator or the released APK to confirm native playback, then localize the care surfaces and remove the SKIN-B10 exemption.
-- Blockers: no Android emulator/aapt in this environment; APK Dart sources are AOT-compiled and not recoverable; upstream pin rights are the owner's basis, not independently verified.

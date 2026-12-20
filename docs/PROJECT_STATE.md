@@ -1,6 +1,6 @@
 # YouCan project state
 
-Snapshot: **2026-12-20** (V21 care library relaunch: 420 skin + hair demonstrations from the YouCan 2.7.0 APK live in the web app; YouCan 2.7.0 APK published as GitHub release `v2.7.0`). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/` (V21 library: `V21_CARE_LIBRARY.md`).
+Snapshot: **2026-12-10** (public 94-clip Skin & Nutrition video library live; V18 Google-only authentication committed; continuity docs current). This is the fast-recovery view; details and evidence are in `docs/youcan-acceptance.md`, `docs/youcan-connect-handover.md` and `docs/skin-nutrition/`.
 
 Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exists, no test/runtime proof) · **AUTOMATED-TEST VERIFIED** · **RUNTIME-VERIFIED** (actual UI/device evidence) · **PARTIAL** · **BLOCKED** (external dependency) · **NOT IMPLEMENTED**.
 
@@ -9,17 +9,16 @@ Status vocabulary: **PLANNED** (specified, no code) · **IMPLEMENTED** (code exi
 | Item | Value |
 | --- | --- |
 | Authorized repository | `lokesh12dev/youcan2` |
-| Local checkout | `/Users/m.lokesh/youcan2` |
-| Branch | `main` |
-| Code checkpoint | `cb34d6f` — `feat(skin): V21 care library relaunch with 420 demonstrations` |
-| Previous checkpoint | `9de9115` — merge of PR #1 (V20 video-first Skin & Nutrition relaunch) |
-| Previous checkpoint | `323f7a5` — `feat(skin): V20 video-first Skin & Nutrition relaunch` |
+| Local checkout | `/Users/m.lokesh/newyoucan1/YouCan` |
+| Branch | `codex/skin-video-library-local-review` |
+| Code checkpoint | `323f7a5` — `feat(skin): V20 video-first Skin & Nutrition relaunch` |
+| Previous checkpoint | `f0a1014` — `docs: record public video library launch and live evidence` |
 | Previous checkpoint | `7c3ec0c` — `feat(skin): publish all 94 video lessons with hosted media` |
 | V18 auth checkpoint | `792766f` — `feat(auth): V18 Google-only public authentication` |
-| Pull request | **PR #1 merged** into `main` at `9de9115` — https://github.com/lokesh12dev/youcan2/pull/1 |
-| Release | **`v2.7.0`** GitHub release with `YouCan.apk` (338,179,914 bytes) — https://github.com/lokesh12dev/youcan2/releases/tag/v2.7.0 |
-| Working tree | Clean after `cb34d6f`; confirm with `git status`. |
-| Live web | https://youcan2.vercel.app/ serves production `dpl_BJRjXrGM2MeS2K4AQJwTMy7gqfh3` with the V21 care library (Skin · 210 / Hair · 210, Skin and Hair playback verified in the browser 2026-12-20). |
+| Pull request | **PR #1**, OPEN, base `main` — https://github.com/lokesh12dev/youcan2/pull/1 |
+| Branch tip | `323f7a5`; remote confirmed equal to local after push |
+| Working tree | Docs update after `323f7a5`; confirm with `git status`. |
+| Live web | https://youcan2.vercel.app/ serves production `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (Ready 2026-12-10 11:02 IST) with the V20 video-first Skin & Nutrition landing (verified in browser). |
 
 ## What works (verified)
 
@@ -118,8 +117,7 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 
 ## Deployment status
 
-- **Production (2026-12-20, V21 care library)** `https://youcan2.vercel.app` serves deployment `dpl_BJRjXrGM2MeS2K4AQJwTMy7gqfh3` (`youcan2-1q9qd31q8-lokesh-online.vercel.app`, target `production`, **Ready** 2026-12-20), built from `main` `cb34d6f`. Browser verification on the alias: Skin · 210 / Hair · 210 home, category grid, Skin and Hair lesson playback (`readyState 4`, advancing `currentTime`), saved/recent/resume persistence, zero console errors.
-- **Production (2026-12-10, V20)** `https://youcan2.vercel.app` served deployment `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (`youcan2-6cqckp5yr-lokesh-online.vercel.app`, target `production`, **Ready** 2026-12-10 11:02 IST), built from branch tip `323f7a5` (V20). The live V20 landing was opened in the browser: editorial hero, `THE COLLECTIONS`, eight photographic category banners and `94 demonstrations`; opening a lesson shows the integrated player and detail sections.
+- **Production** `https://youcan2.vercel.app` serves deployment `dpl_6XULr5v2YYZHZNqbectWohrYU6t4` (`youcan2-6cqckp5yr-lokesh-online.vercel.app`, target `production`, **Ready** 2026-12-10 11:02 IST), built from branch tip `323f7a5` (V20). The live V20 landing was opened in the browser: editorial hero, `THE COLLECTIONS`, eight photographic category banners and `94 demonstrations`; opening a lesson shows the integrated player and detail sections.
 - **Previous production:** `dpl_Bc3MqbVBjvquypEtuuvRDmvBPDGH` (`youcan2-924l3ybos-lokesh-online.vercel.app`) served the public 94-clip library from `b1c53d1`; it is superseded by the V20 deployment. The 2026-12-09 preview `dpl_Dd1jURYfs7ubLDYrcxVojTTNpq2n` and the 2026-12-08 production `dpl_4wF9GFBKG7wc1fsUQRCNATnuiMAG` are also superseded.
 - **Runtime proof for the public video launch:** the pre-V20 library showed `94 video lessons · free to watch`; 35 real Blob posters rendered on the first screen; `V003` loaded `clips/V003.mp4` (readyState 4, duration 45.7 s) and played past 0:03 with no login. Evidence: `build/evidence/public-video-V003.jpeg` and `build/vercel-public-videos.log`.
 - **V20 runtime proof:** home and lesson checked in the live production browser; the deployed DOM contains no `127.0.0.1`/`localhost:8651`; local evidence for responsive widths and `currentTime` playback is under `build/evidence/v20/`.
@@ -159,13 +157,3 @@ See `docs/PRODUCT_REQUIREMENTS.md` §Editorial imagery and §Required product su
 - Connect gained an isolated demo service (`connect_demo_data.dart`, `connect_demo.dart`): synthetic Member and Trainer identities, in-memory conversations, bidirectional messaging, read receipts, client list, practice dashboard, availability, appointments and profile editing. It never contacts Clerk or the production Connect service and is only reachable in builds compiled with `YOUCAN_DEV_AUTH` / `YOUCAN_DEV_BYPASS_AUTH`.
 - Browser-verified at `http://localhost:8650`: entry without Clerk; Member/Trainer demo entry; trainer workspace with five destinations; trainer-to-member and member-to-trainer messages; direct `#/skin-nutrition`; actual video playback (position advancing on the media element), pause, chapter seek and NOW SHOWING synchronization.
 - Remaining: individually authored lesson detail for all 94 records, Recipe Studio, the Skin Coach flow, demo attachments/voice/calls, and the WhatsApp workflow demonstration.
-
-## 2026-12-20 - V21 care library relaunch (420 demonstrations from YouCan 2.7.0)
-
-- The Skin & Nutrition landing now serves the 420-demonstration care library extracted from the YouCan 2.7.0 APK: 210 skin and 210 hair videos across 25 categories (13 skin, 12 hair), each record paired to its source pin MP4 and bundled thumbnail. Catalogue: `assets/skin/care_catalogue.json`; thumbnails: `assets/care_videos/` (420 JPGs, 27 MB). Details: `docs/skin-nutrition/V21_CARE_LIBRARY.md`.
-- New surfaces: `care_home.dart` (domain switch Skin · 210 / Hair · 210, search, per-domain hero, category chips, continue watching, per-category carousels, saved sheet, privacy menu), `care_category.dart` (in-category search, portrait grid), `care_lesson.dart` (playback, resume, speed 0.75x-2x, fullscreen, save, original pin, related videos), plus `care_style.dart`, `care_widgets.dart`, `models/care_video.dart` and `services/care_video_store.dart` (`care_videos_saved_v1`, `care_videos_recent_v1`, `care_videos_resume_v1`). `skin_hub.dart` loads the care catalogue and renders `CareHomeScreen`; the V20 screens remain in the tree.
-- APK: `/Users/m.lokesh/YouCan.apk` (338,179,914 bytes, SHA-256 `8fefb355c3115ccfb77a67408dacfad0d1e06d2a3e061c1ff58434a94699badb`) published as GitHub release `v2.7.0`. The release artifact is the compiled APK; the care library in this repository is a source reimplementation from the APK's bundled thumbnails and resolved pin metadata.
-- Verification: `flutter analyze` clean; full suite **1,437 passed / 3 skipped / 0 failed**; targeted care/i18n/skin suites **67 passed**; local release web build rendered the library and all **420/420** bundled thumbnails decoded in the browser; Skin lesson played 56.17 s 576x1024 clip (`readyState 4`, `currentTime` 0 -> 5.95 s) and Hair lesson played 29.68 s 720x1280 clip (`readyState 4`, 0 -> 6.0 s); saved/recent/resume persisted; zero console errors. Production re-verified the same way (107 care thumbnails loaded during the run, no failed care asset requests).
-- Deployment: `dpl_BJRjXrGM2MeS2K4AQJwTMy7gqfh3` (`youcan2-1q9qd31q8-lokesh-online.vercel.app`), target production, Ready 2026-12-20, aliased to `https://youcan2.vercel.app`.
-- Limits: playback depends on the upstream `v1.pinimg.com` CDN (no controlled hosting, no offline download); category assignment and titles are editorial; rights provenance is the pins' own and not independently verified; the care surfaces are English-only (SKIN-B10 exemption extended). iOS/APK runtime playback not re-run.
-- Bugs: SKIN-B12, SKIN-B13 recorded; OPS-B01 closed (production alias current); OPS-B02 recorded as a load-related test flake.
