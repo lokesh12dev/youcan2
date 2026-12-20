@@ -46,6 +46,9 @@ class Store {
 
   SharedPreferences? get prefs => _prefs;
 
+  /// Whether this installation already holds local YouCan records.
+  bool get hasSavedState => (_prefs?.getString(_key) ?? '').isNotEmpty;
+
   Future<void> save(Map<String, dynamic> data, {Map<String, String> raw = const {}}) async {
     try {
       var text = encode(data);

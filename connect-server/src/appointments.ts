@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { RequestError, uuid } from './contracts.ts';
 import { transaction } from './db.ts';
 import { access, notify } from './native.ts';
+import { assertBookable } from './availability.ts';
 
 const slot = z.object({ start: z.iso.datetime({ offset: true }), minutes: z.int().min(15).max(90) });
 
@@ -47,6 +48,7 @@ export function appointments(pool: Pool) {
     const actor: string = res.locals.actor;
     const result = await transaction(pool, async (db) => {
       const room = await access(db, input.conversation, actor, true);
+      await assertBookable(db, room.trainer_id, start, ends);
       await noConflict(db, [room.trainer_id, room.client_id], start, ends);
       const quota = await db.query(`SELECT 1 FROM appointment WHERE conversation_id=$1 AND status='requested'
         AND starts_at>now() OFFSET 4 LIMIT 1`, [input.conversation]);
@@ -87,6 +89,7 @@ export function appointments(pool: Pool) {
         await db.query("UPDATE appointment SET status='canceled',version=version+1,updated_at=now() WHERE id=$1", [id]);
       } else {
         const { start, ends } = parseSlot(slot.parse(req.body));
+        await assertBookable(db, room.trainer_id, start, ends);
         await noConflict(db, [room.trainer_id, room.client_id], start, ends, id);
         const duplicate = await db.query(`SELECT 1 FROM appointment WHERE conversation_id=$1
           AND starts_at=$2 AND id<>$3 AND status<>'canceled'`, [target.conversation_id, start, id]);

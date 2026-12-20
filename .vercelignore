@@ -6,3 +6,7 @@ ios/Pods/
 android/.gradle/
 android/app/build/
 **/.DS_Store
+.env
+.env.*
+**/.env
+**/.env.*

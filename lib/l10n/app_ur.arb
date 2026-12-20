@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "ختم کرنا بھول گئے؟",
   "forgotEndBody": "آپ کا آخری سیٹ {time} پر تھا۔ اگر آپ وہیں رکے تھے تو ورزش اسی وقت ختم کریں تاکہ دورانیہ درست ہو۔",
   "forgotEndAction": "{time} پر ختم کریں",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 ویڈیو اسباق · مفت"
 }

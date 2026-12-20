@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "Lupa mengakhiri?",
   "forgotEndBody": "Set terakhirmu pukul {time}. Kalau kamu berhenti di situ, akhiri latihan pada jam itu agar durasinya benar.",
   "forgotEndAction": "Akhiri pukul {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 pelajaran video · gratis"
 }

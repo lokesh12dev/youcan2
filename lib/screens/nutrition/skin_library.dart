@@ -128,22 +128,25 @@ class _IngredientTile extends StatelessWidget {
 }
 
 class SkinIngredientScreen extends StatelessWidget {
-  const SkinIngredientScreen({super.key, required this.ingredientId});
+  const SkinIngredientScreen({super.key, required this.ingredientId, this.catalog});
 
   final String ingredientId;
+
+  /// Test/embedding override; the app uses the loaded singleton.
+  final SkinCatalog? catalog;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final catalog = SkinCatalog.instance;
-    final ingredient = catalog.ingredientById(ingredientId);
+    final activeCatalog = catalog ?? SkinCatalog.instance;
+    final ingredient = activeCatalog.ingredientById(ingredientId);
     final lessons = ingredient == null
         ? const <SkinLesson>[]
-        : ingredient.linkedLessonIds.map(catalog.lessonById).whereType<SkinLesson>().toList();
+        : ingredient.linkedLessonIds.map(activeCatalog.lessonById).whereType<SkinLesson>().toList();
     final products = ingredient == null
         ? const <ProductVariant>[]
-        : catalog.products
-              .where((p) => catalog.productReview(p.id)?.ingredientLinks.containsValue(ingredient.id) == true)
+        : activeCatalog.products
+              .where((p) => activeCatalog.productReview(p.id)?.ingredientLinks.containsValue(ingredient.id) == true)
               .toList();
 
     return Scaffold(

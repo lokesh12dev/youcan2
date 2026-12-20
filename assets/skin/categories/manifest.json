@@ -1,0 +1,79 @@
+{
+  "version": "V20",
+  "generated": "2026-12-10",
+  "note": "Eight real category banner assets for the video-first Skin & Nutrition landing. No generated placeholders.",
+  "assets": [
+    {
+      "path": "assets/skin/categories/glow-drinks.jpg",
+      "category": "Glow Drinks",
+      "source": "Owner-supplied editorial photograph assets/skin/editorial/glow-drinks.jpg",
+      "permissionBasis": "Owner-supplied asset for the YOUCAN Skin & Nutrition surface; use confirmed in the private member demo (2026-12-09).",
+      "altText": "A layered beetroot, carrot and orange drink in a tall glass with fresh beetroot and parsley on a dark slate table.",
+      "crop": "Content-box center crop 1121x631 at +6+6, resized and centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/food-recipes.jpg",
+      "category": "Food Recipes",
+      "source": "Owner-supplied editorial photograph assets/skin/editorial/food-recipes.jpg",
+      "permissionBasis": "Owner-supplied asset for the YOUCAN Skin & Nutrition surface; use confirmed in the private member demo (2026-12-09).",
+      "altText": "A stack of beetroot chilla pancakes with a bowl of green herb dip on a warm wooden board.",
+      "crop": "Content-box center crop 1023x575 at +87+34, resized and centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/homemade-face-masks.jpg",
+      "category": "Homemade Face Masks",
+      "source": "Owner-supplied editorial photograph assets/skin/editorial/homemade-masks.jpg",
+      "permissionBasis": "Owner-supplied asset for the YOUCAN Skin & Nutrition surface; use confirmed in the private member demo (2026-12-09).",
+      "altText": "Hands mixing a pale yellow face-mask paste in a marble bowl beside oats and honey.",
+      "crop": "Central portrait crop 640x360 at +240+140, resized and centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/skincare-products.jpg",
+      "category": "Skincare Products",
+      "source": "Frame at 55% of source clip V088 (720x1280), from the private source library",
+      "permissionBasis": "Owner-confirmed written permission 2026-12-09 recorded in assets/skin/video_candidates.json (rightsStatus); not independently verified.",
+      "altText": "A close-up of a white skincare mist nozzle releasing a fine spray against a warm grey background.",
+      "crop": "720x405 crop at +0+220, upscaled to 1200x675, then centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/daily-routines.jpg",
+      "category": "Daily Routines",
+      "source": "Owner-supplied editorial photograph assets/skin/editorial/daily-routines.jpg",
+      "permissionBasis": "Owner-supplied asset for the YOUCAN Skin & Nutrition surface; use confirmed in the private member demo (2026-12-09).",
+      "altText": "A woman applying cream to her cheek in warm window light, a towel wrapped around her hair.",
+      "crop": "Content-box center crop 1118x629 at +18+7, resized and centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/diy-topical.jpg",
+      "category": "DIY Topical",
+      "source": "Owner-supplied editorial photograph assets/skin/editorial/ingredients.jpg",
+      "permissionBasis": "Owner-supplied asset for the YOUCAN Skin & Nutrition surface; use confirmed in the private member demo (2026-12-09).",
+      "altText": "A slate surface arranged with beetroot, cucumber, avocado, herbs, curd and seeds.",
+      "crop": "Content-box center crop 1049x590 at +57+26, resized and centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/body-care.jpg",
+      "category": "Body Care",
+      "source": "Frame at 60% of source clip V010 (720x1280), from the private source library",
+      "permissionBasis": "Owner-confirmed written permission 2026-12-09 recorded in assets/skin/video_candidates.json (rightsStatus); not independently verified.",
+      "altText": "Dark honey poured over a pink rose-petal sugar scrub in a clear jar on a wooden table.",
+      "crop": "720x405 crop at +0+430 with editorial grade, upscaled to 1200x675, then centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    },
+    {
+      "path": "assets/skin/categories/hair-care.jpg",
+      "category": "Hair Care",
+      "source": "Frame at 86% of source clip V020 (720x1280), from the private source library",
+      "permissionBasis": "Owner-confirmed written permission 2026-12-09 recorded in assets/skin/video_candidates.json (rightsStatus); not independently verified.",
+      "altText": "A botanical hair rinse being strained into a small floral spray bottle, with green plants behind.",
+      "crop": "720x405 crop at +0+260 with editorial grade, upscaled to 1200x675, then centre-extended to 1600x900",
+      "dimensions": "1600x900"
+    }
+  ]
+}

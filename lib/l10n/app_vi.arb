@@ -2619,5 +2619,6 @@
   "progLevelReadyBody": "Bạn đã đạt đủ mục tiêu của {currentLevel}. Hãy thử nâng cấp ở buổi tập tiếp theo.",
   "progLevelMasteredTitle": "Hoàn thành {level}",
   "progLevelMasteredBody": "Bạn đã chạm mốc cấp cao nhất. Tiếp tục tăng số lần lặp chuẩn hoặc thêm tạ.",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 bài học video · miễn phí"
 }

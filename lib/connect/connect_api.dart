@@ -52,6 +52,14 @@ class ConnectStorage {
       await _secure.delete(key: key);
     }
   }
+
+  /// Whether any value for this scope is stored (used to decide whether an
+  /// offline continuation after a failed restore is legitimate).
+  Future<bool> hasKeys() async {
+    if (kIsWeb) return _memory.isNotEmpty;
+    final keys = (await _secure.readAll()).keys;
+    return keys.any((key) => key.startsWith('$prefix.'));
+  }
 }
 
 class SecureClerkPersistor implements Persistor {

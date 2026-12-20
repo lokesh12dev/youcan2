@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "یادت رفت تمام کنی؟",
   "forgotEndBody": "آخرین ستت ساعت {time} بود. اگر همان‌جا تمام کردی، تمرین را در همان ساعت تمام کن تا مدت درست باشد.",
   "forgotEndAction": "پایان در {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "۹۴ درس ویدیویی · رایگان"
 }

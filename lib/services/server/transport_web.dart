@@ -5,9 +5,21 @@ import 'package:web/web.dart' as web;
 
 import 'transport.dart';
 
-bool get transportAvailable => true;
+String? get _syncBase {
+  // Static web deployments do not provide the optional self-hosted sync API.
+  // Opt in only when the host explicitly configures it; otherwise every page
+  // load would issue failing /api/state requests against the static site.
+  final configured = web.document
+      .querySelector('meta[name="youcan-sync-endpoint"]')
+      ?.getAttribute('content')
+      ?.trim();
+  if (configured == null || configured.isEmpty) return null;
+  return Uri.parse(web.document.baseURI).resolve(configured).toString();
+}
 
-String _url(String path) => Uri.parse(web.document.baseURI).resolve(path).toString();
+bool get transportAvailable => _syncBase != null;
+
+String _url(String path) => Uri.parse(_syncBase ?? web.document.baseURI).resolve(path).toString();
 
 String? get personName {
   final tag = web.document.querySelector('meta[name="youcan-person"]');
@@ -17,7 +29,12 @@ String? get personName {
 
 String mediaUrl(String name) => _url('api/media/${Uri.encodeComponent(name)}');
 
-Future<Reply> send(String method, String path, {Uint8List? body, Map<String, String> headers = const {}}) async {
+Future<Reply> send(
+  String method,
+  String path, {
+  Uint8List? body,
+  Map<String, String> headers = const {},
+}) async {
   try {
     final h = web.Headers();
     headers.forEach((k, v) => h.append(k, v));

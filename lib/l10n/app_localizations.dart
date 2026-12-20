@@ -18031,6 +18031,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Evidence and review'**
   String get skinEvidence;
+
+  /// No description provided for @accountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'YouCan account'**
+  String get accountLabel;
+
+  /// No description provided for @accountSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will return to the welcome screen. Your local workout and nutrition records stay on this device.'**
+  String get accountSignOutBody;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get signInToContinue;
+
+  /// No description provided for @signInRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This destination needs a verified YouCan account. Sign in and we will take you there.'**
+  String get signInRequiredBody;
+
+  /// No description provided for @goToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to sign in'**
+  String get goToSignIn;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @skinVideoLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Video lessons'**
+  String get skinVideoLessons;
+
+  /// No description provided for @skinVideoLocalReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scripts/serve_skin_review_media.py on port 8651 to review the originals locally.'**
+  String get skinVideoLocalReviewHint;
+
+  /// No description provided for @skinVideoSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search titles, ingredients and notes'**
+  String get skinVideoSearchHint;
+
+  /// No description provided for @skinVideoPlaybackDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Member playback is not enabled for this source.'**
+  String get skinVideoPlaybackDisabled;
+
+  /// No description provided for @skinVideoRightsNotApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Redistribution rights, editorial text and safety have not been approved. This record has no public video URL.'**
+  String get skinVideoRightsNotApproved;
+
+  /// No description provided for @skinVideoSourceShows.
+  ///
+  /// In en, this message translates to:
+  /// **'What the source shows'**
+  String get skinVideoSourceShows;
+
+  /// No description provided for @skinVideoMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials visible or named'**
+  String get skinVideoMaterials;
+
+  /// No description provided for @skinVideoQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity and timing evidence'**
+  String get skinVideoQuantity;
+
+  /// No description provided for @skinVideoCreatorClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator claim · unverified'**
+  String get skinVideoCreatorClaim;
+
+  /// No description provided for @skinVideoEditorialReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial and safety review'**
+  String get skinVideoEditorialReview;
+
+  /// No description provided for @skinVideoChapterAnchors.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate chapter anchors'**
+  String get skinVideoChapterAnchors;
+
+  /// No description provided for @skinVideoSampledRanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampled time ranges only. These cues are not verified lesson steps.'**
+  String get skinVideoSampledRanges;
+
+  /// No description provided for @skinExploreOriginalVideoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Original video library'**
+  String get skinExploreOriginalVideoLibrary;
+
+  /// No description provided for @skinExplorePublishedLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'94 video lessons · free to watch'**
+  String get skinExplorePublishedLessons;
+
+  /// No description provided for @skinExploreSourceLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'94 source lessons · member playback awaits review'**
+  String get skinExploreSourceLessons;
+
+  /// No description provided for @skinReplayStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay this step'**
+  String get skinReplayStep;
+
+  /// No description provided for @skinPauseAtStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause at each step'**
+  String get skinPauseAtStep;
+
+  /// No description provided for @skinVideoComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.'**
+  String get skinVideoComingSoon;
+
+  /// No description provided for @motionLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion lab'**
+  String get motionLab;
+
+  /// No description provided for @motionLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get motionLabTitle;
+
+  /// No description provided for @motionPressMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Press me'**
+  String get motionPressMe;
+
+  /// No description provided for @motionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get motionOpen;
+
+  /// No description provided for @motionExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get motionExpand;
+
+  /// No description provided for @motionMorphedCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Morphed card'**
+  String get motionMorphedCard;
+
+  /// No description provided for @motionOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get motionOrigin;
+
+  /// No description provided for @motionSharedElement.
+  ///
+  /// In en, this message translates to:
+  /// **'Same element, new route'**
+  String get motionSharedElement;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

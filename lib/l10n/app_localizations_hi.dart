@@ -10162,4 +10162,105 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get skinEvidence => 'Evidence and review';
+
+  @override
+  String get accountLabel => 'YouCan account';
+
+  @override
+  String get accountSignOutBody =>
+      'You will return to the welcome screen. Your local workout and nutrition records stay on this device.';
+
+  @override
+  String get signInToContinue => 'Sign in to continue';
+
+  @override
+  String get signInRequiredBody =>
+      'This destination needs a verified YouCan account. Sign in and we will take you there.';
+
+  @override
+  String get goToSignIn => 'Go to sign in';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get skinVideoLessons => 'Video lessons';
+
+  @override
+  String get skinVideoLocalReviewHint =>
+      'Start scripts/serve_skin_review_media.py on port 8651 to review the originals locally.';
+
+  @override
+  String get skinVideoSearchHint => 'Search titles, ingredients and notes';
+
+  @override
+  String get skinVideoPlaybackDisabled => 'Member playback is not enabled for this source.';
+
+  @override
+  String get skinVideoRightsNotApproved =>
+      'Redistribution rights, editorial text and safety have not been approved. This record has no public video URL.';
+
+  @override
+  String get skinVideoSourceShows => 'What the source shows';
+
+  @override
+  String get skinVideoMaterials => 'Materials visible or named';
+
+  @override
+  String get skinVideoQuantity => 'Quantity and timing evidence';
+
+  @override
+  String get skinVideoCreatorClaim => 'Creator claim · unverified';
+
+  @override
+  String get skinVideoEditorialReview => 'Editorial and safety review';
+
+  @override
+  String get skinVideoChapterAnchors => 'Candidate chapter anchors';
+
+  @override
+  String get skinVideoSampledRanges => 'Sampled time ranges only. These cues are not verified lesson steps.';
+
+  @override
+  String get skinExploreOriginalVideoLibrary => 'Original video library';
+
+  @override
+  String get skinExplorePublishedLessons => '94 वीडियो पाठ · निःशुल्क';
+
+  @override
+  String get skinExploreSourceLessons => '94 source lessons · member playback awaits review';
+
+  @override
+  String get skinReplayStep => 'Replay this step';
+
+  @override
+  String get skinPauseAtStep => 'Pause at each step';
+
+  @override
+  String get skinVideoComingSoon =>
+      'A video demonstration for this lesson isn’t available yet. The written guidance below is reviewed member content.';
+
+  @override
+  String get motionLab => 'Motion lab';
+
+  @override
+  String get motionLabTitle => 'Motion';
+
+  @override
+  String get motionPressMe => 'Press me';
+
+  @override
+  String get motionOpen => 'Open';
+
+  @override
+  String get motionExpand => 'Expand';
+
+  @override
+  String get motionMorphedCard => 'Morphed card';
+
+  @override
+  String get motionOrigin => 'Origin';
+
+  @override
+  String get motionSharedElement => 'Same element, new route';
 }

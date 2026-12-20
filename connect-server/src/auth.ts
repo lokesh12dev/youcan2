@@ -1,5 +1,6 @@
 import { verifyToken } from '@clerk/backend';
 import type { Pool } from 'pg';
+import { RequestError } from './contracts.ts';
 
 export interface Identity {
   subject: string;
@@ -28,8 +29,11 @@ export function clerkAuthentication(
 }
 
 export async function userFor(pool: Pool, identity: Identity) {
-  const { rows: [known] } = await pool.query('SELECT id FROM connect_user WHERE clerk_id=$1', [identity.subject]);
-  if (known) return known.id as string;
+  const { rows: [known] } = await pool.query('SELECT id, deleted_at FROM connect_user WHERE clerk_id=$1', [identity.subject]);
+  if (known) {
+    if (known.deleted_at) throw new RequestError(401, 'This account was deleted. Sign in with another account.');
+    return known.id as string;
+  }
   const { rows: [created] } = await pool.query(`INSERT INTO connect_user (clerk_id) VALUES ($1)
     ON CONFLICT (clerk_id) DO UPDATE SET clerk_id=EXCLUDED.clerk_id RETURNING id`, [identity.subject]);
   return created.id as string;

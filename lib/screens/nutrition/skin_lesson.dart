@@ -1,6 +1,8 @@
 // Skin & Nutrition — Lesson Screen
 // Read/Guide mode with optional video, step cards, and log actions
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -50,11 +52,47 @@ class _SkinLessonScreenState extends State<SkinLessonScreen> {
   bool _logging = false;
   final _checkedIngredients = <int>{};
   _LessonMode _mode = _LessonMode.read;
+  bool _pauseAtStep = false;
+  bool _timerRunning = false;
+  Duration _elapsed = Duration.zero;
+  Timer? _stepTimer;
 
   @override
   void initState() {
     super.initState();
     _loadLesson();
+  }
+
+  @override
+  void dispose() {
+    _stepTimer?.cancel();
+    super.dispose();
+  }
+
+  void _toggleTimer() {
+    if (_timerRunning) {
+      _stepTimer?.cancel();
+      setState(() => _timerRunning = false);
+      return;
+    }
+    setState(() => _timerRunning = true);
+    _stepTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() => _elapsed += const Duration(seconds: 1));
+    });
+  }
+
+  void _resetTimer() {
+    _stepTimer?.cancel();
+    setState(() {
+      _timerRunning = false;
+      _elapsed = Duration.zero;
+    });
+  }
+
+  String get _elapsedLabel {
+    final minutes = _elapsed.inMinutes.toString().padLeft(2, '0');
+    final seconds = (_elapsed.inSeconds % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
   }
 
   void _loadLesson() {
@@ -244,7 +282,10 @@ class _SkinLessonScreenState extends State<SkinLessonScreen> {
                     key: _player,
                     lesson: lesson,
                     initialStep: _currentStep,
-                    onAction: (step) => setState(() => _currentStep = step),
+                    onAction: (step) {
+                      setState(() => _currentStep = step);
+                      if (_pauseAtStep) _player.currentState?.pause();
+                    },
                   ),
                 ),
               if (_mode == _LessonMode.read) ...[
@@ -296,13 +337,65 @@ class _SkinLessonScreenState extends State<SkinLessonScreen> {
                   ),
                 ),
                 SliverToBoxAdapter(child: _LessonNotes(lesson: lesson)),
-              ] else
+              ] else ...[
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: _StepCard(lesson: lesson, stepIndex: _currentStep),
                   ),
                 ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                    child: Wrap(
+                      spacing: 10,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                          decoration: BoxDecoration(
+                            color: gc.bgRaised,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: gc.border),
+                          ),
+                          child: Text(
+                            _elapsedLabel,
+                            style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text).copyWith(
+                              fontFeatures: const [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: _timerRunning ? t.skinPause : t.skinPlay,
+                          onPressed: _toggleTimer,
+                          icon: Icon(_timerRunning ? Icons.pause_circle_outline : Icons.play_circle_outline),
+                        ),
+                        IconButton(
+                          tooltip: t.skinRetry,
+                          onPressed: _resetTimer,
+                          icon: const Icon(Icons.restart_alt_rounded),
+                        ),
+                        TextButton.icon(
+                          onPressed: () => _player.currentState?.replayAction(),
+                          icon: const Icon(Icons.replay_rounded, size: 18),
+                          label: Text(t.skinReplayStep),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Switch(
+                              value: _pauseAtStep,
+                              onChanged: (value) => setState(() => _pauseAtStep = value),
+                            ),
+                            Text(t.skinPauseAtStep, style: AppTheme.f(13, color: gc.textSecondary)),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               // Confirmation after a verified serving log
               if (_lastLog != null)
                 SliverToBoxAdapter(

@@ -17,4 +17,17 @@ if [[ "$(git -C "$flutter_sdk" rev-parse HEAD)" != "$flutter_revision" ]]; then
 fi
 
 "$flutter_sdk/bin/flutter" pub get --enforce-lockfile
-"$flutter_sdk/bin/flutter" build web --release --no-pub --no-web-resources-cdn
+
+defines=()
+for name in \
+  CLERK_PUBLISHABLE_KEY \
+  YOUCAN_CONNECT_URL \
+  YOUCAN_CONNECT_TERMS_URL \
+  YOUCAN_CONNECT_PRIVACY_URL \
+  YOUCAN_SKIN_VIDEO_BASE; do
+  if [[ -n "${!name:-}" ]]; then
+    defines+=("--dart-define=$name=${!name}")
+  fi
+done
+
+"$flutter_sdk/bin/flutter" build web --release --no-pub --no-web-resources-cdn --no-wasm-dry-run "${defines[@]}"

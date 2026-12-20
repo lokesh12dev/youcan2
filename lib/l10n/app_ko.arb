@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "종료하는 걸 잊으셨나요?",
   "forgotEndBody": "마지막 세트는 {time}였어요. 거기서 멈췄다면 그 시간에 운동을 종료해야 시간이 정확해요.",
   "forgotEndAction": "{time}에 종료",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94개의 비디오 레슨 · 무료"
 }

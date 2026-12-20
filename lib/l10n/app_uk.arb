@@ -2582,5 +2582,6 @@
   "forgotEndTitle": "Забув завершити?",
   "forgotEndBody": "Твій останній підхід був о {time}. Якщо ти закінчив тоді, заверши тренування в цей час, щоб тривалість була правильною.",
   "forgotEndAction": "Завершити о {time}",
-  "connect": "Connect"
+  "connect": "Connect",
+  "skinExplorePublishedLessons": "94 відеоуроки · безкоштовно"
 }
