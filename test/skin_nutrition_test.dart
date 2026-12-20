@@ -7,19 +7,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:youcan/catalog/skin_release.dart';
 import 'package:youcan/l10n/l10n.dart';
+import 'package:youcan/models/care_video.dart';
 import 'package:youcan/models/nutrition.dart';
 import 'package:youcan/models/skin_nutrition.dart';
 import 'package:youcan/models/skin_video_candidate.dart';
+import 'package:youcan/screens/nutrition/care_category.dart';
+import 'package:youcan/screens/nutrition/care_home.dart';
+import 'package:youcan/screens/nutrition/care_lesson.dart';
+import 'package:youcan/screens/nutrition/care_style.dart';
+import 'package:youcan/screens/nutrition/care_widgets.dart';
 import 'package:youcan/screens/nutrition/skin_hub.dart';
 import 'package:youcan/screens/nutrition/skin_lesson.dart';
 import 'package:youcan/screens/nutrition/skin_library.dart';
 import 'package:youcan/screens/nutrition/skin_routine.dart';
 import 'package:youcan/screens/nutrition/skin_search.dart';
 import 'package:youcan/screens/nutrition/skin_setup.dart';
-import 'package:youcan/screens/nutrition/skin_video_home.dart';
 import 'package:youcan/screens/nutrition/skin_video_editorial.dart';
 import 'package:youcan/screens/nutrition/skin_video_library.dart';
 import 'package:youcan/services/backup_zip.dart';
+import 'package:youcan/services/care_video_store.dart';
 import 'package:youcan/services/food_library.dart';
 import 'package:youcan/services/local_store.dart';
 import 'package:youcan/services/skin_catalog.dart';
@@ -33,12 +39,13 @@ void main() {
   final samples = sampleCatalog();
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  // SkinVideoHomeScreen reads the 94-record JSON from the asset bundle. Asset
-  // I/O needs the real event loop in widget tests, so pump it inside runAsync.
+  // The care home reads the 420-record JSON from the asset bundle alongside
+  // the skin catalog. Asset I/O needs the real event loop in widget tests, so
+  // pump inside runAsync until the care home is mounted.
   Future<void> pumpSkinHub(WidgetTester tester, Widget app) async {
     await tester.pumpWidget(app);
     await tester.runAsync(() async {
-      for (var attempt = 0; attempt < 80 && find.text('Start watching').evaluate().isEmpty; attempt++) {
+      for (var attempt = 0; attempt < 120 && find.byType(CareHomeScreen).evaluate().isEmpty; attempt++) {
         await Future<void>.delayed(const Duration(milliseconds: 25));
         await tester.pump();
       }
@@ -235,50 +242,49 @@ void main() {
           home: const SkinHub(),
         ),
       );
-      expect(find.byType(SkinVideoHomeScreen), findsOneWidget);
-      expect(find.text('The everyday wellness edit'.toUpperCase()), findsOneWidget);
+      expect(find.byType(CareHomeScreen), findsOneWidget);
+      expect(find.text('Glass skin,\nstep by step'), findsOneWidget);
+      expect(find.text('Skin · 210'), findsOneWidget);
+      expect(find.text('Hair · 210'), findsOneWidget);
+      final chip = find.byKey(const ValueKey('care-chip-cleanse'));
       await tester.scrollUntilVisible(
-        find.text('Daily Routines'),
+        chip,
         200,
-        scrollable: find
-            .descendant(of: find.byType(SkinVideoHomeScreen), matching: find.byType(Scrollable))
-            .first,
+        scrollable: find.descendant(of: find.byType(CareHomeScreen), matching: find.byType(Scrollable)).first,
       );
       await tester.pumpAndSettle();
-      final routinesBanner = find.ancestor(
-        of: find.text('Daily Routines'),
-        matching: find.byType(GestureDetector),
-      ).first;
-      await tester.ensureVisible(routinesBanner);
+      await tester.tap(chip);
       await tester.pumpAndSettle();
-      await tester.tap(routinesBanner);
+      expect(find.byType(CareCategoryScreen), findsOneWidget);
+      expect(find.text('Cleansing & makeup removal'), findsOneWidget);
+      final categoryScroll = find.descendant(of: find.byType(CareCategoryScreen), matching: find.byType(Scrollable)).first;
+      for (var i = 0; i < 12 && find.byType(CareVideoTile).evaluate().isEmpty; i++) {
+        await tester.drag(categoryScroll, const Offset(0, -240));
+        await tester.pumpAndSettle();
+      }
+      final firstTile = find.byType(CareVideoTile).first;
+      await tester.ensureVisible(firstTile);
       await tester.pumpAndSettle();
-      expect(find.byType(SkinVideoCategoryScreen), findsOneWidget);
-      final lessonTitle = find.text('Parallel skincare routines for dry and oily skin').first;
-      await tester.scrollUntilVisible(
-        lessonTitle,
-        160,
-        scrollable: find
-            .descendant(of: find.byType(SkinVideoCategoryScreen), matching: find.byType(Scrollable))
-            .first,
-      );
-      await tester.ensureVisible(lessonTitle);
-      await tester.pumpAndSettle();
-      expect(lessonTitle.hitTestable(), findsOneWidget);
-      await tester.tap(lessonTitle);
+      await tester.tap(firstTile);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
-      expect(find.byType(SkinVideoLessonScreen), findsOneWidget);
-      expect(lessonTitle, findsWidgets);
+      await tester.pumpAndSettle();
+      expect(find.byType(CareLessonScreen), findsOneWidget);
+      expect(find.textContaining('could not be loaded'), findsOneWidget);
+      final saveButton = find.text('Save video');
+      await tester.scrollUntilVisible(saveButton, 200, scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
+      expect(saveButton, findsOneWidget);
+      expect(find.text('Original pin'), findsOneWidget);
 
       await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
-      expect(find.byType(SkinVideoCategoryScreen), findsOneWidget);
-      // The collection banner (and its back button) is scrolled off after
-      // opening a lesson; use the system back gesture instead.
+      expect(find.byType(CareCategoryScreen), findsOneWidget);
+      // The category header's back button is scrolled off after opening the
+      // lesson; use the system back gesture instead.
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(SkinVideoHomeScreen), findsOneWidget);
+      expect(find.byType(CareHomeScreen), findsOneWidget);
     });
   }
 
@@ -322,26 +328,132 @@ void main() {
     expect(File(skinVideoHero.asset).existsSync(), isTrue);
   });
 
-  testWidgets('video home is editorial and does not expose internal catalogue chrome', (tester) async {
+  testWidgets('care home is editorial and does not expose internal catalogue chrome', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 760);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await pumpSkinHub(tester, MaterialApp(theme: AppTheme.dark, home: const SkinHub()));
 
-    expect(find.byType(SkinVideoHomeScreen), findsOneWidget);
-    expect(find.text('THE EVERYDAY WELLNESS EDIT'), findsOneWidget);
-    expect(find.text('Start watching'), findsOneWidget);
+    expect(find.byType(CareHomeScreen), findsOneWidget);
+    expect(find.text('YOUCAN'), findsOneWidget);
+    expect(find.text('Skin & Nutrition'), findsOneWidget);
+    expect(find.text('Glass skin,\nstep by step'), findsOneWidget);
+    expect(find.text('Start with glass skin'), findsOneWidget);
     expect(find.text('Explore'), findsNothing);
     expect(find.text('Original video library'), findsNothing);
     expect(find.text('Build my routine'), findsNothing);
     expect(find.byWidgetPredicate((widget) => widget.runtimeType.toString().startsWith('SegmentedButton')), findsNothing);
     expect(find.textContaining(RegExp(r'\bV\d{3}\b')), findsNothing);
+    expect(find.textContaining('pinimg.com'), findsNothing);
+    expect(find.textContaining('in.pinterest.com'), findsNothing);
     expect(
       File('lib/screens/nutrition/skin_video_library.dart').readAsStringSync(),
       isNot(contains('LessonMode')),
       reason: 'the Watch/Follow/Read selector must not return',
     );
+
+    // Switch to the Hair domain and confirm the domain hero, counts and
+    // search all follow the active library.
+    await tester.tap(find.text('Hair · 210'));
+    await tester.pumpAndSettle();
+    expect(find.text('Healthy hair,\nwash day to finish'), findsOneWidget);
+    expect(find.text('Start with wash day'), findsOneWidget);
+    expect(find.text('Hair wash routine'), findsWidgets);
+
+    await tester.enterText(find.byType(TextField), 'curly');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('for “curly”'), findsOneWidget);
+    expect(find.byType(CareVideoTile), findsWidgets);
+
+    await tester.enterText(find.byType(TextField), 'zzzz-no-such-video');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No hair videos match'), findsOneWidget);
+    await tester.tap(find.text('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start with wash day'), findsOneWidget);
+  });
+
+  test('care catalogue ships 420 paired videos across 25 populated categories', () async {
+    final catalogue = await CareCatalogue.load();
+    expect(catalogue.total, 420);
+    expect(catalogue.videos, hasLength(420));
+    expect(catalogue.categoriesFor('skin'), hasLength(13));
+    expect(catalogue.categoriesFor('hair'), hasLength(12));
+    expect(catalogue.videosInDomain('skin'), hasLength(210));
+    expect(catalogue.videosInDomain('hair'), hasLength(210));
+
+    final ids = <String>{};
+    final mp4s = <String>{};
+    final pins = <String>{};
+    for (final video in catalogue.videos) {
+      expect(ids.add(video.id), isTrue, reason: video.id);
+      expect(mp4s.add(video.mp4), isTrue, reason: video.mp4);
+      expect(pins.add(video.pinId), isTrue, reason: video.pinId);
+      expect(video.id, '${video.domain}-${video.pinId}');
+      expect(video.title.trim(), isNotEmpty, reason: video.id);
+      expect(video.mp4, startsWith('https://v1.pinimg.com/videos/'), reason: video.id);
+      expect(video.mp4, endsWith('.mp4'), reason: video.id);
+      expect(video.pinUrl, 'https://in.pinterest.com/pin/${video.pinId}/');
+      expect(catalogue.hasCategory(video.domain, video.categoryId), isTrue, reason: video.id);
+      expect(catalogue.category(video.domain, video.categoryId)!.name, video.category);
+      expect(catalogue.byId(video.id), same(video));
+      final expectedThumb = ['assets', 'care_videos', '${video.domain}-${video.pinId}.jpg'].join('/');
+      expect(video.thumb, expectedThumb);
+      expect(File(video.thumb).existsSync(), isTrue, reason: video.thumb);
+    }
+
+    for (final domain in const ['skin', 'hair']) {
+      var total = 0;
+      for (final category in catalogue.categoriesFor(domain)) {
+        final items = catalogue.videosIn(domain, category.id);
+        expect(items, isNotEmpty, reason: '$domain/${category.id}');
+        expect(items.every((video) => video.domain == domain && video.categoryId == category.id), isTrue);
+        total += items.length;
+      }
+      expect(total, 210, reason: domain);
+    }
+
+    for (final entry in careHeroes.entries) {
+      final hero = catalogue.byId(entry.value.videoId);
+      expect(hero, isNotNull, reason: entry.key);
+      expect(hero!.domain, entry.key);
+    }
+  });
+
+  test('care store keeps saved, recent and resume state in its own keys', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = CareStore.instance;
+    await store.load();
+    await store.clearPrivate();
+    await store.toggleSaved('skin-1');
+    await store.toggleSaved('hair-2');
+    await store.markOpened('skin-1');
+    await store.markOpened('hair-2');
+    await store.markOpened('skin-1');
+    await store.saveResume('skin-1', 42000);
+    await store.saveResume('hair-2', 1500, notify: true);
+
+    expect(store.isSaved('skin-1'), isTrue);
+    expect(store.isSaved('hair-2'), isTrue);
+    expect(store.recent, ['skin-1', 'hair-2']);
+    expect(store.resumeMs('skin-1'), 42000);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList(careSavedKey), ['hair-2', 'skin-1']);
+    expect(prefs.getStringList(careRecentKey), ['skin-1', 'hair-2']);
+    expect(jsonDecode(prefs.getString(careResumeKey)!), {'skin-1': 42000, 'hair-2': 1500});
+    expect(prefs.getKeys().any((key) => key.startsWith('skin_video')), isFalse);
+    expect(jsonEncode(SkinState.instance.exportData()), isNot(contains('skin-1')));
+    expect(store.exportData()['saved'], ['hair-2', 'skin-1']);
+
+    await store.toggleSaved('skin-1');
+    expect(store.isSaved('skin-1'), isFalse);
+    await store.clearPrivate();
+    expect(store.saved, isEmpty);
+    expect(store.recent, isEmpty);
+    expect(store.resume, isEmpty);
+    expect(prefs.getKeys().where((key) => key.startsWith('care_videos_')), isEmpty);
   });
 
   testWidgets('integrated lesson details stay readable at narrow large text', (tester) async {

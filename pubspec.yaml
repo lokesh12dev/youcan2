@@ -79,6 +79,8 @@ flutter:
     - assets/skin/editorial/
     - assets/skin/categories/
     - assets/skin/video_candidates.json
+    - assets/skin/care_catalogue.json
+    - assets/care_videos/
     - assets/icon/variants/
     - assets/exercise_videos/
 
