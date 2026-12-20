@@ -315,11 +315,6 @@ void main() {
       'skin_video_library.dart',
       'skin_video_home.dart',
       'skin_video_editorial.dart',
-      'care_home.dart',
-      'care_category.dart',
-      'care_lesson.dart',
-      'care_style.dart',
-      'care_widgets.dart',
     };
 
     final offenders = <String>[];
